@@ -8,7 +8,7 @@
    "nameEn": "Meadow",
    "feature": "basic",
    "waves": 10,
-   "hpMultiplier": 13.335,
+   "hpMultiplier": 13.226,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.14,
    "enemiesPerWave": 12,
@@ -24,7 +24,7 @@
    },
    "bossId": "bossOgreKing",
    "chapterBossId": "bossDemon",
-   "bossHpMultiplier": 0.04,
+   "bossHpMultiplier": 0.25,
    "eliteEvery": 0,
    "eliteId": "ogre",
    "curseEvery": 0,
@@ -329,6 +329,11 @@
    "chapter": 1,
    "stage": 3,
    "hpScale": 0.8
+  },
+  {
+   "chapter": 1,
+   "stage": 15,
+   "hpScale": 0.563
   }
  ],
  "endlessUnlockChapter": 3,
