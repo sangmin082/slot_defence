@@ -403,7 +403,8 @@ final class BattleScene: SKScene {
         }
     }
 
-    func jackpot() {
+    /// hold: 스크린샷 모드에서 연출이 사라지지 않게 멈춰 둔다
+    func jackpot(hold: Bool = false) {
         shake(intensity: 8)
         let center = CGPoint(x: size.width / 2, y: size.height / 2)
         for index in 0..<16 {
@@ -412,6 +413,12 @@ final class BattleScene: SKScene {
             sprite.zPosition = 50
             addChild(sprite)
             let angle = CGFloat(index) / 16 * .pi * 2
+            if hold {
+                sprite.setScale(1.6)
+                sprite.run(.group([.moveBy(x: cos(angle) * 150, y: sin(angle) * 120, duration: 0.8),
+                                   .rotate(byAngle: .pi * 2, duration: 0.8)]))
+                continue
+            }
             sprite.run(.sequence([.group([.moveBy(x: cos(angle) * 160, y: sin(angle) * 140, duration: 0.8),
                                           .rotate(byAngle: .pi * 2, duration: 0.8), .fadeOut(withDuration: 0.8)]),
                                   .removeFromParent()]))

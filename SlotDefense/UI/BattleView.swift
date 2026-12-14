@@ -34,10 +34,11 @@ struct BattleView: View {
                 }
             }
             .padding(.horizontal, 8)
+            Spacer(minLength: 0)
             SelectionBar(session: session)
             SlotPanel(session: session, rewardedReady: ads.isRewardedReady)
                 .padding(.horizontal, 10)
-            Spacer(minLength: 0)
+                .padding(.bottom, 4)
         }
         .padding(.top, 6)
         .overlay {

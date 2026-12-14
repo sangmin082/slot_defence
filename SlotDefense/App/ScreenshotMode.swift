@@ -80,11 +80,13 @@ struct ScreenshotMode {
         // 적을 미리 깔아 둔다
         let enemies = ["goblin", "wolf", "orc", "bat"]
         for (index, enemy) in enemies.enumerated() {
-            battle.debugSpawn(enemy, count: demo == "boss" ? 4 : 7, spread: 37 + Double(index) * 5)
+            // 스크린샷 동안 바로 죽지 않도록 체력을 크게 올린다
+            battle.debugSpawn(enemy, count: demo == "boss" ? 5 : 9, spread: 30 + Double(index) * 4, hpScale: 60)
         }
         for _ in 0..<Int(4.0 / Battle.tick) { battle.step() }
         if demo == "boss" {
-            battle.debugSpawn("bossOgreKing", count: 1)
+            battle.debugSpawn("bossOgreKing", count: 1, hpScale: 60)
+            session.holdBanner = true
             session.showBanner(String(localized: "⚠️ 보스 등장!"))
         }
         if demo == "merge" {

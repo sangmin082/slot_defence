@@ -191,7 +191,7 @@ final class BattleSession: ObservableObject {
             AudioManager.shared.play(.jackpot)
             Haptics.heavyImpact()
             scene?.jackpot()
-            showBanner(String(localized: "🎰 777 잭팟! 신화 소환!"))
+            showBanner(String(localized: "🔥 777 잭팟! 신화 소환!"))
         } else if outcome.isTriple {
             AudioManager.shared.play(.merge)
             Haptics.success()
@@ -225,8 +225,12 @@ final class BattleSession: ObservableObject {
         }
     }
 
+    /// 스크린샷 모드: 배너를 지우지 않는다
+    var holdBanner = false
+
     func showBanner(_ text: String) {
         withAnimation(.spring(response: 0.3)) { banner = text }
+        if holdBanner { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) { [weak self] in
             withAnimation { if self?.banner == text { self?.banner = nil } }
         }
@@ -297,7 +301,11 @@ final class BattleSession: ObservableObject {
                                   summons: [.randomMythic], gold: 0, match: .triple, jackpot: true, fromPity: false)
         reels = outcome.reels
         lastOutcome = outcome
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in self?.announce(outcome) }
+        holdBanner = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+            self?.scene?.jackpot(hold: true)
+            self?.showBanner(String(localized: "🔥 777 잭팟! 신화 소환!"))
+        }
     }
 
     // MARK: - 끝
