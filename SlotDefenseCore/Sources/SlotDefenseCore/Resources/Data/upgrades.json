@@ -1,7 +1,7 @@
 {
  "unit": {
   "maxLevel": 30,
-  "damagePerLevel": 0.1,
+  "damagePerLevel": 0.05,
   "speedPerLevel": 0.01,
   "costBase": 10,
   "costGrowth": 1.15

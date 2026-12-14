@@ -10,13 +10,16 @@ import argparse, csv, json, math, pathlib, shutil, subprocess, tempfile
 HERE = pathlib.Path(__file__).resolve().parent
 DATA = HERE.parent.parent / "SlotDefenseCore/Sources/SlotDefenseCore/Resources/Data"
 SIM = HERE / ".build/release/BalanceSim"
-TARGET = {1: 0.95, 2: 0.85, 3: 0.82, 4: 0.72, 5: 0.80, 6: 0.80, 7: 0.72, 8: 0.80, 9: 0.72, 10: 0.78}
+# 1~4챕터는 PLAN §5 '강화 0 기준 Ch1 95% → Ch4 50%' 를 강화 0(none)으로 맞추고,
+# 5챕터부터는 적정 강화(fair) 기준 70~85% 로 맞춘다
+TARGET = {1: 0.95, 2: 0.80, 3: 0.65, 4: 0.50, 5: 0.80, 6: 0.80, 7: 0.72, 8: 0.80, 9: 0.72, 10: 0.78}
+PROFILE = {c: ("none" if c <= 4 else "fair") for c in range(1, 11)}
 BOSS_TARGET = 0.55
 BOSS_HP = 0.25  # 보스 체력 = 기본 체력 × 스테이지 배율 × 0.25 (일반 적 약 15마리분)
 
 def run(tmp, chapter, seeds):
     out = tmp / "r.csv"
-    subprocess.run([str(SIM), "--seeds", str(seeds), "--chapters", f"{chapter}-{chapter}", "--profile", "fair",
+    subprocess.run([str(SIM), "--seeds", str(seeds), "--chapters", f"{chapter}-{chapter}", "--profile", PROFILE[chapter],
                     "--data", str(tmp / "Data"), "--out", str(out)], check=True, capture_output=True)
     rows = list(csv.DictReader(open(out)))
     # 튜토리얼 보정(overrides)이 걸린 1-1~1-3 은 평균에서 뺀다
@@ -68,7 +71,7 @@ def main():
         for _ in range(a.iters):
             mid = (lo + hi) / 2
             normal, boss = set_scale(math.exp(mid))
-            if boss > BOSS_TARGET: lo = mid
+            if boss > min(BOSS_TARGET, TARGET[chapter] - 0.1): lo = mid
             else: hi = mid
         normal, boss = set_scale(math.exp((lo + hi) / 2))
         print(f"ch{chapter}: hp {ch['hpMultiplier']} 15스테이지 배율 {ov['hpScale']} → 일반 {normal:.0%} 보스 {boss:.0%}", flush=True)
