@@ -223,7 +223,7 @@ First release of Slot Defense! Spin, summon and merge heroes to defend your cast
 | 의학/치료 정보 | 없음 (None) |
 | 공포/호러 테마 | 없음 (None) |
 | 성인/선정적 테마 | 없음 (None) |
-| **모의 도박 (Simulated Gambling)** | **없음 (None)** — 아래 근거 참고 |
+| **모의 도박 (Simulated Gambling)** | **드물게/약하게 (Infrequent/Mild)** — 아래 참고 |
 | 실제 도박 (Gambling, 실제 돈) | 아니요 (No) |
 | 콘테스트 (Contests) | 없음 (None) |
 | 무제한 웹 접근 | 아니요 (No) |
@@ -231,12 +231,15 @@ First release of Slot Defense! Spin, summon and merge heroes to defend your cast
 | 광고 포함 | 예 (Yes) |
 | 인앱 구입 | 예 (광고 제거 1종) |
 
-**"모의 도박: 없음" 근거 (심사 메모용)**
+**모의 도박 답변에 대해**
+- `scripts/release.py` 의 `AGE_RATING` 은 보수적으로 **드물게/약하게**로 넣는다. 화면에 릴이 도는 슬롯이 있어 심사에서 "없음"이 거절 사유가 될 수 있기 때문. 등급이 오르는 게 싫으면 `gamblingSimulated` 를 `"NONE"` 으로 바꾸고 아래 근거를 심사 메모에 적어 제출할 수 있다.
+
+**슬롯이 도박이 아닌 근거 (심사 메모용)**
 - 슬롯은 디펜스 유닛을 **소환하는 판타지 게임 메커니즘**입니다. 심볼은 검사·궁수·마법사·폭탄병·WILD 등 유닛/능력이며, 결과는 전장에 배치될 유닛을 결정할 뿐입니다.
 - **베팅(배팅) 금액, 배당률, 칩, 카드, 룰렛 등 카지노 요소가 없습니다.** 슬롯을 돌리기 위해 재화를 걸고 배수로 돌려받는 구조가 아닙니다.
 - 슬롯 스핀과 보석 등 게임 내 재화는 **현금으로 판매하지 않으며**, 현실 가치가 있는 것을 얻을 수 없습니다. 유일한 유료 상품은 "광고 제거"입니다.
 - 아이콘·스크린샷에도 카지노 이미지(칩, 카드, 현금, 카지노 코인 등)를 사용하지 않습니다.
-- 예상 등급: 9+ (만화/판타지 폭력: 약함). 위 메커니즘에도 불구하고 심사 과정에서 모의 도박으로 판단될 경우 "드물게/약하게"로 수정하여 재제출 (등급 상승 가능).
+- 예상 등급: 모의 도박 "드물게/약하게"를 넣으면 12+ 전후, "없음"이면 9+.
 
 **English summary for App Review notes**
-The "slot" is a fantasy summoning mechanic for a tower-defense game: the reels pick which defender units (Swordsman, Archer, Mage, Bomber, WILD) are placed on the grid. There is no wagering, no payout multipliers, no casino imagery (chips, cards, roulette), and spins and in-game currency are never sold for real money — the only IAP is "Remove Ads". Therefore we answered "Simulated Gambling: None".
+The "slot" is a fantasy summoning mechanic for a tower-defense game: the reels pick which defender units (Swordsman, Archer, Mage, Bomber, WILD) are placed on the grid. There is no wagering, no payout multipliers, no casino imagery (chips, cards, roulette), and spins and in-game currency are never sold for real money — the only IAP is "Remove Ads". We still declared "Simulated Gambling: Infrequent/Mild" to be conservative.

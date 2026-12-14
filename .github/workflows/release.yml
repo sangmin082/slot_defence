@@ -1,0 +1,49 @@
+name: App Store 출시 준비
+
+# App Store Connect 에 스토어 정보·가격·판매 지역·연령 등급·스크린샷·인앱결제 심사 정보를 올린다.
+# submit 을 켜면 심사 제출까지 한다. 먼저 iOS TestFlight 워크플로로 빌드를 올려 두어야 한다.
+on:
+  workflow_dispatch:
+    inputs:
+      screenshots:
+        description: "docs/screenshots/iphone 스크린샷을 (다시) 올린다"
+        type: boolean
+        default: true
+      submit:
+        description: "준비가 끝나면 심사에 제출한다"
+        type: boolean
+        default: false
+      require_iaps:
+        description: "인앱결제를 함께 넣지 못하면 앱도 제출하지 않는다"
+        type: boolean
+        default: true
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload to App Store Connect
+        run: |
+          key_path="$RUNNER_TEMP/AuthKey.p8"
+          if printf '%s' "$ASC_KEY_P8" | grep -q "BEGIN PRIVATE KEY"; then
+            printf '%s\n' "$ASC_KEY_P8" > "$key_path"
+          else
+            printf '%s' "$ASC_KEY_P8" | base64 --decode > "$key_path"
+          fi
+          export ASC_KEY_PATH="$key_path"
+          pip install --quiet pyjwt cryptography
+          args=(--bundle-id com.slotdefense.game)
+          [ "${{ inputs.screenshots }}" = "true" ] || args+=(--no-screenshots)
+          [ "${{ inputs.submit }}" = "true" ] && args+=(--submit)
+          [ "${{ inputs.require_iaps }}" = "true" ] && args+=(--require-iaps)
+          python3 scripts/release.py "${args[@]}"
