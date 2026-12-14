@@ -8,7 +8,7 @@
    "nameEn": "Meadow",
    "feature": "basic",
    "waves": 10,
-   "hpMultiplier": 13.226,
+   "hpMultiplier": 11.741,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.14,
    "enemiesPerWave": 12,
@@ -37,7 +37,7 @@
    "nameEn": "Wolf Woods",
    "feature": "hold",
    "waves": 13,
-   "hpMultiplier": 20.627,
+   "hpMultiplier": 14.119,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.14,
    "enemiesPerWave": 13,
@@ -66,7 +66,7 @@
    "nameEn": "Lucky Canyon",
    "feature": "seven",
    "waves": 16,
-   "hpMultiplier": 32.428,
+   "hpMultiplier": 19.492,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.14,
    "enemiesPerWave": 14,
@@ -95,7 +95,7 @@
    "nameEn": "Bat Cave",
    "feature": "flying",
    "waves": 19,
-   "hpMultiplier": 56.157,
+   "hpMultiplier": 28.384,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 15,
@@ -125,7 +125,7 @@
    "nameEn": "Turtle Fort",
    "feature": "shield",
    "waves": 22,
-   "hpMultiplier": 56.979,
+   "hpMultiplier": 45.388,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 16,
@@ -156,7 +156,7 @@
    "nameEn": "Slime Swamp",
    "feature": "split",
    "waves": 25,
-   "hpMultiplier": 58.022,
+   "hpMultiplier": 48.265,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 17,
@@ -188,7 +188,7 @@
    "nameEn": "Troll Peaks",
    "feature": "regen",
    "waves": 28,
-   "hpMultiplier": 74.784,
+   "hpMultiplier": 64.962,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 18,
@@ -220,7 +220,7 @@
    "nameEn": "Cursed Temple",
    "feature": "curse",
    "waves": 31,
-   "hpMultiplier": 90.565,
+   "hpMultiplier": 67.603,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 18,
@@ -253,7 +253,7 @@
    "nameEn": "Storm Plains",
    "feature": "speed",
    "waves": 35,
-   "hpMultiplier": 122.492,
+   "hpMultiplier": 99.71,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 18,
@@ -286,7 +286,7 @@
    "nameEn": "Demon Castle",
    "feature": "all",
    "waves": 40,
-   "hpMultiplier": 144.903,
+   "hpMultiplier": 101.358,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 18,
@@ -333,52 +333,52 @@
   {
    "chapter": 1,
    "stage": 15,
-   "hpScale": 0.563
+   "hpScale": 0.599
   },
   {
    "chapter": 2,
    "stage": 15,
-   "hpScale": 0.509
+   "hpScale": 0.49
   },
   {
    "chapter": 3,
    "stage": 15,
-   "hpScale": 0.592
+   "hpScale": 0.454
   },
   {
    "chapter": 4,
    "stage": 15,
-   "hpScale": 0.563
+   "hpScale": 0.478
   },
   {
    "chapter": 5,
    "stage": 15,
-   "hpScale": 0.688
+   "hpScale": 0.714
   },
   {
    "chapter": 6,
    "stage": 15,
-   "hpScale": 0.978
+   "hpScale": 0.733
   },
   {
    "chapter": 7,
    "stage": 15,
-   "hpScale": 0.654
+   "hpScale": 0.614
   },
   {
    "chapter": 8,
    "stage": 15,
-   "hpScale": 0.761
+   "hpScale": 0.662
   },
   {
    "chapter": 9,
    "stage": 15,
-   "hpScale": 0.885
+   "hpScale": 0.662
   },
   {
    "chapter": 10,
    "stage": 15,
-   "hpScale": 0.688
+   "hpScale": 0.63
   }
  ],
  "endlessUnlockChapter": 3,
