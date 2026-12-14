@@ -1,0 +1,106 @@
+name: iOS TestFlight
+
+# Actions 탭에서 "Run workflow" 를 누르거나, v 로 시작하는 태그(v1.0.0)를 푸시하거나,
+# 커밋 메시지에 [testflight] 를 넣어 푸시하면 서명된 .ipa 를 만들어 TestFlight 에 올린다.
+# App Store Connect 에 앱 레코드가 아직 없으면 서명 빌드까지만 하고 업로드는 건너뛴다.
+#
+# 필요한 저장소 Secrets (sangmin082/ios-certificates 의 "Provision app secrets" 워크플로를
+# repo=slot_defence 로 실행하면 자동으로 들어간다):
+#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8, MATCH_PASSWORD, MATCH_GIT_BASIC_AUTHORIZATION
+# 선택 Secrets (없으면 Google 테스트 광고 ID 로 빌드):
+#   ADMOB_APP_ID_IOS, ADMOB_REWARDED_IOS, ADMOB_INTERSTITIAL_IOS, ADMOB_BANNER_IOS
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+    branches: ['**']
+
+concurrency:
+  group: ios-release
+  cancel-in-progress: false
+
+jobs:
+  testflight:
+    if: github.event_name != 'push' || startsWith(github.ref, 'refs/tags/') || contains(github.event.head_commit.message, '[testflight]')
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+
+      - name: 시크릿 확인
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
+          MATCH_GIT_BASIC_AUTHORIZATION: ${{ secrets.MATCH_GIT_BASIC_AUTHORIZATION }}
+        run: |
+          missing=""
+          for name in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 MATCH_PASSWORD MATCH_GIT_BASIC_AUTHORIZATION; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::시크릿이 없습니다:$missing — ios-certificates 의 'Provision app secrets' 를 repo=slot_defence 로 실행하세요"
+            exit 1
+          fi
+
+      # 빌드 전에 App Store Connect 를 확인: 번들 ID 등록, 앱 레코드 확인, 내부 테스터,
+      # 인앱결제(광고 제거) 생성, Game Center 리더보드 생성, 다음 빌드 번호
+      - name: App Store Connect 준비
+        id: asc
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          key_path="$RUNNER_TEMP/AuthKey.p8"
+          if printf '%s' "$ASC_KEY_P8" | grep -q "BEGIN PRIVATE KEY"; then
+            printf '%s\n' "$ASC_KEY_P8" > "$key_path"
+          else
+            printf '%s' "$ASC_KEY_P8" | base64 --decode > "$key_path"
+          fi
+          export ASC_KEY_PATH="$key_path"
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
+          "$RUNNER_TEMP/venv/bin/python" scripts/asc.py \
+            --bundle-id com.slotdefense.game --name "슬롯디펜스" \
+            --english-name "Slot Defense" --allow-missing-app \
+            --min-build "${{ github.run_number }}"
+
+      - name: AdMob 실 광고 ID 주입 (Release 전용)
+        env:
+          ADMOB_APP_ID_IOS: ${{ secrets.ADMOB_APP_ID_IOS }}
+          ADMOB_REWARDED_IOS: ${{ secrets.ADMOB_REWARDED_IOS }}
+          ADMOB_INTERSTITIAL_IOS: ${{ secrets.ADMOB_INTERSTITIAL_IOS }}
+          ADMOB_BANNER_IOS: ${{ secrets.ADMOB_BANNER_IOS }}
+        run: |
+          f=SlotDefense/Config/Release.xcconfig
+          set_id() { [ -n "$2" ] && sed -i '' "s|^$1 = .*|$1 = $2|" "$f" && echo "$1 설정됨" || echo "$1: 테스트 ID 유지"; }
+          set_id ADMOB_APP_ID "$ADMOB_APP_ID_IOS"
+          set_id ADMOB_REWARDED_ID "$ADMOB_REWARDED_IOS"
+          set_id ADMOB_INTERSTITIAL_ID "$ADMOB_INTERSTITIAL_IOS"
+          set_id ADMOB_BANNER_ID "$ADMOB_BANNER_IOS"
+
+      - name: 서명 + TestFlight 업로드
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
+          MATCH_GIT_BASIC_AUTHORIZATION: ${{ secrets.MATCH_GIT_BASIC_AUTHORIZATION }}
+          BUILD_NUMBER: ${{ steps.asc.outputs.build_number }}
+          UPLOAD_TESTFLIGHT: ${{ steps.asc.outputs.app_exists == 'true' && '1' || '0' }}
+        run: bundle exec fastlane beta
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-ipa
+          path: build/ipa/*.ipa
+          if-no-files-found: ignore
