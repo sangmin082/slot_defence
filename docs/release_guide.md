@@ -8,7 +8,7 @@
 작업은 `claude/funny-pascal-3r8636` 브랜치에 있습니다. 확인 후 `main` 에 병합하세요.
 (Actions 탭의 "Run workflow" 버튼은 `main` 에 워크플로 파일이 있어야 나타납니다.)
 
-## 2. 배포 시크릿 복사 (1분)
+## 2. 배포 시크릿 복사 — ✅ 완료 (2026-12-14)
 
 `sangmin082/ios-certificates` → Actions → **Provision app secrets** → Run workflow → repo 에 `slot_defence` 입력.
 ASC 키, match 암호, 인증서 저장소 접근 토큰이 이 저장소 Secrets 로 복사됩니다.
