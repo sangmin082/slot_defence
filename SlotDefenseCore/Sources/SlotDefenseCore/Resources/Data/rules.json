@@ -22,7 +22,7 @@
   "freeSpinsPerStage": 2,
   "reviveKill": 30,
   "reviveGold": 100,
-  "finalWaveTimeLimit": 60,
+  "finalWaveTimeLimit": 120,
   "parTimeBuffer": 30,
   "twoStarRatio": 0.5,
   "threeStarRatio": 0.25,
