@@ -13,7 +13,7 @@
 `sangmin082/ios-certificates` → Actions → **Provision app secrets** → Run workflow → repo 에 `slot_defence` 입력.
 ASC 키, match 암호, 인증서 저장소 접근 토큰이 이 저장소 Secrets 로 복사됩니다.
 
-## 3. 첫 TestFlight 실행 (번들 ID 등록) (자동, 약 20분)
+## 3. 첫 TestFlight 실행 (번들 ID 등록) — ✅ 완료 (2026-12-14: 번들 ID·Game Center 기능 등록, 배포 프로파일 생성, 서명된 .ipa 빌드 성공)
 
 `slot_defence` → Actions → **iOS TestFlight** → Run workflow.
 (또는 커밋 메시지에 `[testflight]` 를 넣어 푸시, 또는 `v1.0.0` 태그 푸시)
