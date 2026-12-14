@@ -1,0 +1,517 @@
+import SlotDefenseCore
+import SwiftUI
+
+// MARK: - 스테이지 맵
+
+struct StageMapView: View {
+    @EnvironmentObject private var app: AppState
+
+    var body: some View {
+        let chapter = app.selectedChapter
+        let params = app.data.chapter(chapter)
+        let progression = app.progression
+        VStack(spacing: 10) {
+            ScreenHeader(title: String(localized: "스테이지"), onBack: { app.go(.lobby) },
+                         trailing: AnyView(GemLabel(amount: progression.save.gems)))
+            HStack {
+                Button {
+                    app.selectedChapter = max(1, chapter - 1)
+                } label: {
+                    Image(systemName: "chevron.left.circle.fill").font(.system(size: 30))
+                }
+                .disabled(chapter <= 1)
+                Spacer()
+                VStack(spacing: 2) {
+                    Text("챕터 \(chapter)").font(.system(size: 14, weight: .bold, design: .rounded)).foregroundStyle(.white.opacity(0.7))
+                    Text(params.localizedName).font(.system(size: 24, weight: .black, design: .rounded))
+                    Text("⭐ \(progression.chapterStars(chapter))/\(app.data.stagesPerChapter * 3)")
+                        .font(.system(size: 13, weight: .bold, design: .rounded)).foregroundStyle(Theme.gold)
+                }
+                Spacer()
+                Button {
+                    app.selectedChapter = min(app.data.chapterCount, chapter + 1)
+                } label: {
+                    Image(systemName: "chevron.right.circle.fill").font(.system(size: 30))
+                }
+                .disabled(chapter >= app.data.chapterCount)
+            }
+            .foregroundStyle(.white)
+            .padding(.horizontal, 20)
+
+            if let tip = featureText(params.feature) {
+                Text(tip).font(.system(size: 12, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.8)).padding(.horizontal, 24).multilineTextAlignment(.center)
+            }
+
+            ScrollView {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: 14) {
+                    ForEach(1...app.data.stagesPerChapter, id: \.self) { stage in
+                        StageNode(chapter: chapter, stage: stage)
+                    }
+                }
+                .padding(16)
+            }
+            BannerAdView()
+        }
+        .gesture(DragGesture(minimumDistance: 40).onEnded { value in
+            if value.translation.width < -60 { app.selectedChapter = min(app.data.chapterCount, chapter + 1) }
+            if value.translation.width > 60 { app.selectedChapter = max(1, chapter - 1) }
+        })
+        .animation(.easeInOut(duration: 0.2), value: app.selectedChapter)
+    }
+
+    private func featureText(_ feature: String) -> String? {
+        switch feature {
+        case "basic": return String(localized: "기본: 스핀으로 소환하고 3개를 합성하세요")
+        case "hold": return String(localized: "새 요소: HOLD — 릴 하나를 고정하고 다시 돌리기")
+        case "seven": return String(localized: "새 요소: 행운의 7 — 777 이면 신화 소환")
+        case "flying": return String(localized: "새 요소: 비행 적 — 검사는 공격 불가")
+        case "shield": return String(localized: "새 요소: 방어막 적 — 광역 공격이 효과적")
+        case "split": return String(localized: "새 요소: 분열 적 — 처치하면 나뉘어요")
+        case "regen": return String(localized: "새 요소: 재생 보스 — 빠르게 처치하세요")
+        case "curse": return String(localized: "새 요소: 심볼 저주 — 일부 심볼이 봉인돼요")
+        case "speed": return String(localized: "새 요소: 폭풍 웨이브 — 적이 빨라져요")
+        case "all": return String(localized: "최종 챕터: 모든 위협이 한꺼번에!")
+        default: return nil
+        }
+    }
+}
+
+struct StageNode: View {
+    @EnvironmentObject private var app: AppState
+    let chapter: Int
+    let stage: Int
+
+    var body: some View {
+        let unlocked = app.progression.isUnlocked(chapter, stage)
+        let stars = app.progression.stars(chapter, stage)
+        let boss = app.generator.isBossStage(stage)
+        let next = app.progression.nextStage
+        let isNext = next.chapter == chapter && next.stage == stage
+        Button {
+            app.startCampaign(chapter: chapter, stage: stage)
+        } label: {
+            VStack(spacing: 4) {
+                ZStack {
+                    Circle()
+                        .fill(unlocked ? (boss ? Theme.danger.opacity(0.8) : Theme.panelLight) : Color.black.opacity(0.35))
+                        .frame(width: 62, height: 62)
+                        .overlay(Circle().strokeBorder(isNext ? Theme.gold : .white.opacity(0.2), lineWidth: isNext ? 3 : 1))
+                    if unlocked {
+                        VStack(spacing: 0) {
+                            if boss { Text(stage == app.data.stagesPerChapter ? "👑" : "💀").font(.system(size: 16)) }
+                            Text("\(chapter)-\(stage)").font(.system(size: boss ? 14 : 18, weight: .black, design: .rounded))
+                        }
+                    } else {
+                        Image(systemName: "lock.fill").font(.system(size: 20))
+                    }
+                }
+                HStack(spacing: 1) {
+                    ForEach(0..<3, id: \.self) { index in
+                        Image(systemName: index < stars ? "star.fill" : "star")
+                            .font(.system(size: 11, weight: .bold))
+                            .foregroundStyle(index < stars ? Theme.gold : .white.opacity(0.25))
+                    }
+                }
+            }
+            .foregroundStyle(.white)
+        }
+        .disabled(!unlocked)
+        .accessibilityLabel(Text("스테이지 \(chapter)-\(stage), 별 \(stars)개"))
+    }
+}
+
+// MARK: - 강화
+
+struct UpgradeView: View {
+    @EnvironmentObject private var app: AppState
+    @State private var tab = 0
+
+    var body: some View {
+        VStack(spacing: 10) {
+            ScreenHeader(title: String(localized: "강화"), onBack: { app.go(.lobby) },
+                         trailing: AnyView(GemLabel(amount: app.progression.save.gems)))
+            Picker("", selection: $tab) {
+                Text("유닛").tag(0)
+                Text("슬롯").tag(1)
+            }
+            .pickerStyle(.segmented)
+            .padding(.horizontal, 16)
+            ScrollView {
+                VStack(spacing: 10) {
+                    if tab == 0 {
+                        ForEach(app.data.units) { unit in
+                            UnitUpgradeRow(unit: unit)
+                        }
+                    } else {
+                        ForEach(app.data.upgrades.slot) { params in
+                            SlotUpgradeRow(params: params)
+                        }
+                    }
+                }
+                .padding(16)
+            }
+            BannerAdView()
+        }
+        .foregroundStyle(.white)
+    }
+}
+
+struct UnitUpgradeRow: View {
+    @EnvironmentObject private var app: AppState
+    let unit: UnitDef
+
+    var body: some View {
+        let progression = app.progression
+        let level = progression.unitLevel(unit.id)
+        let cost = progression.unitUpgradeCost(unit.id)
+        let locked = unit.mythic && !progression.unlockedMythics.contains(unit.id)
+        HStack(spacing: 12) {
+            Text(locked ? "🔒" : unit.emoji).font(.system(size: 32))
+                .frame(width: 54, height: 54)
+                .background(RoundedRectangle(cornerRadius: 12).fill(Theme.grade(unit.mythic ? 5 : 1).opacity(0.3)))
+            VStack(alignment: .leading, spacing: 2) {
+                Text("\(unit.localizedName)  Lv.\(level)").font(.system(size: 16, weight: .heavy, design: .rounded))
+                Text(roleText).font(.system(size: 11, weight: .semibold)).foregroundStyle(.white.opacity(0.65))
+                Text("공격력 +\(Int((progression.unitDamageMultiplier(unit.id) - 1) * 100))% · 공속 +\(Int((progression.unitSpeedMultiplier(unit.id) - 1) * 100))%")
+                    .font(.system(size: 11, weight: .bold)).foregroundStyle(Theme.good)
+                if locked, let chapter = unit.unlockChapter {
+                    Text("챕터 \(chapter) 보스 처치 시 해금").font(.system(size: 11, weight: .bold)).foregroundStyle(Theme.gold)
+                }
+            }
+            Spacer()
+            UpgradeButton(cost: cost, gems: progression.save.gems) {
+                app.mutate { try? $0.upgradeUnit(unit.id) }
+                AudioManager.shared.play(.merge)
+                Haptics.success()
+            }
+        }
+        .padding(12)
+        .panel()
+    }
+
+    private var roleText: String {
+        switch unit.role {
+        case .melee: return String(localized: "단일 근접 · 높은 DPS · 비행 적 공격 불가")
+        case .ranged: return String(localized: "단일 원거리 · 긴 사거리 · 빠른 공속")
+        case .splash: return String(localized: "광역 마법 · 방어막에 2배")
+        case .slowSplash: return String(localized: "광역 폭발 + 이동 속도 감소")
+        case .mythicNuke: return String(localized: "신화 · 주기적으로 필드 전체 화염")
+        case .mythicBuff: return String(localized: "신화 · 모든 아군 공속 +30%")
+        case .mythicFreeze: return String(localized: "신화 · 주기적으로 모든 적 빙결")
+        case .mythicExecute: return String(localized: "신화 · 체력 20% 미만 적 즉시 처형")
+        }
+    }
+}
+
+struct SlotUpgradeRow: View {
+    @EnvironmentObject private var app: AppState
+    let params: SlotUpgradeParams
+
+    var body: some View {
+        let progression = app.progression
+        let level = progression.slotLevel(params.id)
+        HStack(spacing: 12) {
+            Text(params.emoji).font(.system(size: 30)).frame(width: 54, height: 54)
+                .background(RoundedRectangle(cornerRadius: 12).fill(.white.opacity(0.1)))
+            VStack(alignment: .leading, spacing: 2) {
+                Text("\(params.localizedName)  \(level)/\(params.maxLevel)").font(.system(size: 16, weight: .heavy, design: .rounded))
+                Text(effect(progression.slotValue(params.id))).font(.system(size: 12, weight: .bold)).foregroundStyle(Theme.good)
+            }
+            Spacer()
+            UpgradeButton(cost: progression.slotUpgradeCost(params.id), gems: progression.save.gems) {
+                app.mutate { try? $0.upgradeSlot(params.id) }
+                AudioManager.shared.play(.merge)
+                Haptics.success()
+            }
+        }
+        .padding(12)
+        .panel()
+    }
+
+    private func effect(_ value: Int) -> String {
+        switch params.id {
+        case .startGold: return String(localized: "시작 골드 +\(value)")
+        case .spinDiscount: return String(localized: "스핀 비용 -\(value)")
+        case .pityReduce: return String(localized: "천장 -\(value)회")
+        case .coinBonus: return String(localized: "🪙 심볼 골드 +\(value)")
+        }
+    }
+}
+
+struct UpgradeButton: View {
+    let cost: Int?
+    let gems: Int
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            if let cost {
+                VStack(spacing: 0) {
+                    Text("강화").font(.system(size: 13, weight: .heavy))
+                    Text("💎\(cost)").font(.system(size: 12, weight: .bold)).monospacedDigit()
+                }
+                .frame(width: 70, height: 46)
+                .background(RoundedRectangle(cornerRadius: 12).fill(gems >= cost ? Theme.gold : Color.gray.opacity(0.4)))
+                .foregroundStyle(gems >= cost ? .black : .white.opacity(0.7))
+            } else {
+                Text("MAX").font(.system(size: 14, weight: .black)).frame(width: 70, height: 46)
+                    .background(RoundedRectangle(cornerRadius: 12).fill(Theme.grade(4)))
+            }
+        }
+        .disabled(cost == nil || gems < (cost ?? 0))
+    }
+}
+
+// MARK: - 상점
+
+struct ShopView: View {
+    @EnvironmentObject private var app: AppState
+    @ObservedObject private var iap = IAPManager.shared
+    @ObservedObject private var ads = AdManager.shared
+
+    var body: some View {
+        let left = app.progression.freeGemAdsLeft(day: app.today)
+        VStack(spacing: 12) {
+            ScreenHeader(title: String(localized: "상점"), onBack: { app.go(.lobby) },
+                         trailing: AnyView(GemLabel(amount: app.progression.save.gems)))
+            ScrollView {
+                VStack(spacing: 14) {
+                    VStack(spacing: 10) {
+                        Text("🚫📺").font(.system(size: 40))
+                        Text("광고 제거").font(.system(size: 22, weight: .black, design: .rounded))
+                        Text("전면 광고와 배너가 사라지고, 무료 스핀을 스테이지마다 1회 광고 없이 받아요. 부활·보상 2배 같은 선택형 광고는 그대로 쓸 수 있어요.")
+                            .font(.system(size: 13, weight: .semibold)).multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.8))
+                        if iap.adsRemoved || app.progression.save.adsRemoved {
+                            Text("✅ 구매 완료").font(.system(size: 17, weight: .heavy)).foregroundStyle(Theme.good)
+                        } else {
+                            Button {
+                                Task { await iap.buyRemoveAds() }
+                            } label: {
+                                Text(iap.removeAdsProduct.map { "구매 \($0.displayPrice)" } ?? String(localized: "구매"))
+                            }
+                            .buttonStyle(GameButtonStyle())
+                            .disabled(iap.isPurchasing)
+                        }
+                    }
+                    .padding(18)
+                    .panel()
+
+                    VStack(spacing: 10) {
+                        Text("💎").font(.system(size: 40))
+                        Text("무료 보석").font(.system(size: 22, weight: .black, design: .rounded))
+                        Text("광고를 보고 보석 \(app.data.upgrades.gems.freeGemsAd)개 받기 · 오늘 \(left)회 남음")
+                            .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white.opacity(0.8))
+                        Button {
+                            ads.showRewarded { earned in
+                                guard earned else { return }
+                                var gained = 0
+                                app.mutate { gained = $0.grantFreeGems(day: app.today) }
+                                if gained > 0 { app.showToast(String(localized: "💎 +\(gained)")) }
+                            }
+                        } label: {
+                            Label(ads.isRewardedReady ? String(localized: "광고 보기") : String(localized: "광고 준비 중…"),
+                                  systemImage: "play.rectangle.fill")
+                        }
+                        .buttonStyle(GameButtonStyle(color: Theme.good))
+                        .disabled(left <= 0 || !ads.isRewardedReady)
+                    }
+                    .padding(18)
+                    .panel()
+
+                    Button("구매 복원") { Task { await iap.restore() } }
+                        .buttonStyle(GameButtonStyle(color: Theme.panelLight, textColor: .white))
+                        .disabled(iap.isPurchasing)
+                    Text("보석은 판매하지 않아요. 플레이와 광고 보상으로만 얻을 수 있어요.")
+                        .font(.system(size: 11, weight: .semibold)).foregroundStyle(.white.opacity(0.5)).multilineTextAlignment(.center)
+                }
+                .padding(16)
+            }
+        }
+        .foregroundStyle(.white)
+        .onChange(of: iap.message) { _, message in
+            if let message {
+                app.showToast(message)
+                iap.message = nil
+            }
+        }
+    }
+}
+
+// MARK: - 일일 미션
+
+struct MissionsView: View {
+    @EnvironmentObject private var app: AppState
+
+    var body: some View {
+        VStack(spacing: 12) {
+            ScreenHeader(title: String(localized: "일일 미션"), onBack: { app.go(.lobby) },
+                         trailing: AnyView(GemLabel(amount: app.progression.save.gems)))
+            Text("매일 자정에 새 미션 3개가 나와요").font(.system(size: 13, weight: .semibold)).foregroundStyle(.white.opacity(0.7))
+            ScrollView {
+                VStack(spacing: 10) {
+                    ForEach(app.progression.save.missions.entries) { entry in
+                        if let def = app.progression.mission(entry.id) {
+                            MissionRow(entry: entry, def: def)
+                        }
+                    }
+                }
+                .padding(16)
+            }
+            BannerAdView()
+        }
+        .foregroundStyle(.white)
+        .onAppear { app.mutate { $0.refreshMissions(day: app.today) } }
+    }
+}
+
+struct MissionRow: View {
+    @EnvironmentObject private var app: AppState
+    let entry: MissionProgress
+    let def: MissionDef
+
+    var body: some View {
+        let done = entry.progress >= def.target
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(def.localizedText).font(.system(size: 15, weight: .heavy, design: .rounded))
+                ProgressView(value: Double(entry.progress), total: Double(def.target)).tint(Theme.gold)
+                Text("\(entry.progress)/\(def.target)").font(.system(size: 11, weight: .bold)).foregroundStyle(.white.opacity(0.7))
+            }
+            Spacer()
+            Button {
+                var gained = 0
+                app.mutate { gained = $0.claimMission(entry.id) }
+                if gained > 0 {
+                    AudioManager.shared.play(.coin)
+                    Haptics.success()
+                    app.showToast(String(localized: "💎 +\(gained)"))
+                }
+            } label: {
+                Text(entry.claimed ? String(localized: "완료") : "💎\(def.reward)")
+                    .font(.system(size: 14, weight: .heavy))
+                    .frame(width: 72, height: 44)
+                    .background(RoundedRectangle(cornerRadius: 12).fill(done && !entry.claimed ? Theme.gold : .white.opacity(0.12)))
+                    .foregroundStyle(done && !entry.claimed ? .black : .white.opacity(0.7))
+            }
+            .disabled(!done || entry.claimed)
+        }
+        .padding(14)
+        .panel()
+    }
+}
+
+// MARK: - 설정
+
+struct SettingsView: View {
+    @EnvironmentObject private var app: AppState
+    @ObservedObject private var iap = IAPManager.shared
+    @ObservedObject private var ads = AdManager.shared
+    @State private var confirmReset = false
+
+    var body: some View {
+        let settings = app.save.settings
+        VStack(spacing: 12) {
+            ScreenHeader(title: String(localized: "설정"), onBack: { app.go(.lobby) })
+            ScrollView {
+                VStack(spacing: 10) {
+                    SettingToggle(title: String(localized: "효과음"), icon: "speaker.wave.2.fill", on: settings.sound) {
+                        app.updateSettings { $0.sound.toggle() }
+                    }
+                    SettingToggle(title: String(localized: "배경음악"), icon: "music.note", on: settings.music) {
+                        app.updateSettings { $0.music.toggle() }
+                    }
+                    SettingToggle(title: String(localized: "진동"), icon: "iphone.radiowaves.left.and.right", on: settings.haptics) {
+                        app.updateSettings { $0.haptics.toggle() }
+                    }
+                    SettingButton(title: String(localized: "구매 복원"), icon: "arrow.clockwise") {
+                        Task { await iap.restore() }
+                    }
+                    if ads.privacyOptionsRequired {
+                        SettingButton(title: String(localized: "개인정보 옵션 (광고 동의)"), icon: "hand.raised.fill") {
+                            ads.presentPrivacyOptions()
+                        }
+                    }
+                    SettingButton(title: String(localized: "Game Center 순위"), icon: "trophy.fill") {
+                        GameCenterManager.shared.showLeaderboards()
+                    }
+                    Link(destination: URL(string: "https://github.com/sangmin082/slot_defence/blob/main/docs/privacy_policy.md")!) {
+                        SettingRowLabel(title: String(localized: "개인정보처리방침"), icon: "lock.doc.fill")
+                    }
+                    Link(destination: URL(string: "https://github.com/sangmin082/slot_defence/blob/main/docs/support.md")!) {
+                        SettingRowLabel(title: String(localized: "문의·도움말"), icon: "questionmark.circle.fill")
+                    }
+                    SettingButton(title: String(localized: "진행 상황 초기화"), icon: "trash.fill") { confirmReset = true }
+                    Text("버전 \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""))")
+                        .font(.system(size: 12, weight: .semibold)).foregroundStyle(.white.opacity(0.5)).padding(.top, 8)
+                }
+                .padding(16)
+            }
+        }
+        .foregroundStyle(.white)
+        .alert("진행 상황을 모두 지울까요?", isPresented: $confirmReset) {
+            Button("지우기", role: .destructive) {
+                let adsRemoved = app.progression.save.adsRemoved
+                app.mutate { progression in
+                    progression.save = SaveData()
+                    progression.save.adsRemoved = adsRemoved
+                    progression.refreshMissions(day: app.today)
+                }
+                app.selectedChapter = 1
+                app.go(.lobby)
+            }
+            Button("취소", role: .cancel) {}
+        } message: {
+            Text("별·보석·강화가 모두 사라지고 되돌릴 수 없어요. 광고 제거 구매는 유지돼요.")
+        }
+        .onChange(of: iap.message) { _, message in
+            if let message {
+                app.showToast(message)
+                iap.message = nil
+            }
+        }
+    }
+}
+
+struct SettingRowLabel: View {
+    let title: String
+    let icon: String
+    var trailing: AnyView? = nil
+
+    var body: some View {
+        HStack {
+            Image(systemName: icon).frame(width: 28)
+            Text(title).font(.system(size: 16, weight: .bold, design: .rounded))
+            Spacer()
+            if let trailing { trailing } else { Image(systemName: "chevron.right").opacity(0.5) }
+        }
+        .foregroundStyle(.white)
+        .padding(14)
+        .panel()
+    }
+}
+
+struct SettingButton: View {
+    let title: String
+    let icon: String
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) { SettingRowLabel(title: title, icon: icon) }
+    }
+}
+
+struct SettingToggle: View {
+    let title: String
+    let icon: String
+    let on: Bool
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            SettingRowLabel(title: title, icon: icon, trailing: AnyView(
+                Text(on ? "ON" : "OFF").font(.system(size: 14, weight: .black))
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .background(Capsule().fill(on ? Theme.good : .white.opacity(0.15)))
+            ))
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{
+  "identifier" : "6C1F7E2A",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "5500",
+      "familyShareable" : false,
+      "internalID" : "6739000001",
+      "localizations" : [
+        {"description" : "전면 광고와 배너 광고를 없애고 무료 스핀을 광고 없이 받아요", "displayName" : "광고 제거", "locale" : "ko"},
+        {"description" : "Removes interstitial and banner ads; free spins without ads", "displayName" : "Remove Ads", "locale" : "en_US"}
+      ],
+      "productID" : "com.slotdefense.game.no_ads",
+      "referenceName" : "광고 제거",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {"_locale" : "ko", "_storefront" : "KOR"},
+  "subscriptionGroups" : [],
+  "version" : {"major" : 4, "minor" : 0}
+}

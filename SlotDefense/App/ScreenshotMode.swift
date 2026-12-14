@@ -1,0 +1,99 @@
+import SlotDefenseCore
+import SwiftUI
+
+/// 스토어 스크린샷용 디버그 모드: `-screenshot <장면>` 인자로 실행하면 원하는 상황을 바로 연출한다.
+/// 저장 데이터는 건드리지 않고(데모 데이터 사용), 광고도 쓰지 않는다.
+/// 장면: lobby, stagemap, upgrade, shop, missions, battle, merge, jackpot, boss
+struct ScreenshotMode {
+    let scene: String
+
+    static func fromLaunchArguments() -> ScreenshotMode? {
+        let arguments = CommandLine.arguments
+        guard let index = arguments.firstIndex(of: "-screenshot"), index + 1 < arguments.count else { return nil }
+        return ScreenshotMode(scene: arguments[index + 1])
+    }
+
+    static func demoSave(data: GameData) -> SaveData {
+        var save = SaveData()
+        save.gems = 1280
+        save.tutorialDone = true
+        save.attPrompted = true
+        for chapter in 1...3 {
+            for stage in 1...data.stagesPerChapter {
+                save.stars["\(chapter)-\(stage)"] = (chapter * 7 + stage) % 4 == 0 ? 2 : 3
+            }
+        }
+        for stage in 1...6 { save.stars["4-\(stage)"] = stage % 3 == 0 ? 2 : 3 }
+        for unit in data.units { save.unitLevels[unit.id] = 8 }
+        for kind in SlotUpgradeKind.allCases { save.slotLevels[kind.rawValue] = 4 }
+        save.endlessBestWave = 37
+        return save
+    }
+
+    @MainActor
+    func apply(to app: AppState) {
+        app.mutate { progression in
+            progression.refreshMissions(day: app.today)
+            for index in progression.save.missions.entries.indices {
+                if let def = progression.mission(progression.save.missions.entries[index].id) {
+                    progression.save.missions.entries[index].progress = index == 0 ? def.target : def.target / 2
+                }
+            }
+        }
+        switch scene {
+        case "stagemap":
+            app.selectedChapter = 4
+            app.route = .stageMap
+        case "upgrade": app.route = .upgrade
+        case "shop": app.route = .shop
+        case "missions": app.route = .missions
+        case "battle", "merge", "jackpot", "boss":
+            let stage = scene == "boss" ? app.generator.campaign(chapter: 4, stage: 5) : app.generator.campaign(chapter: 4, stage: 7)
+            app.route = .battle(BattleConfig(stage: stage, seed: 2026, demo: scene))
+            AudioManager.shared.playMusic(.battle)
+        default:
+            app.route = .lobby
+        }
+    }
+
+    /// 전투 장면 꾸미기
+    @MainActor
+    static func prepare(session: BattleSession, demo: String) {
+        let battle = session.battle
+        session.paused = false
+        let layout: [(String, Int)] = [
+            ("archer", 3), ("mage", 2), ("sword", 4), ("dragon", 5), ("bomber", 2), ("archer", 2),
+            ("sword", 1), ("mage", 3), ("archer", 1), ("bomber", 3), ("mage", 1), ("sword", 2),
+            ("bomber", 1), ("archer", 3), ("sword", 1), ("mage", 2), ("archer", 1),
+        ]
+        for (index, (unit, grade)) in layout.enumerated() where index < battle.grid.count - 1 {
+            battle.debugPlace(unitId: unit, grade: grade, cell: index)
+        }
+        if demo == "merge" {
+            // 같은 유닛 3개를 모아 합성 직전 장면
+            battle.sell(cell: 6)
+            battle.sell(cell: 14)
+            battle.debugPlace(unitId: "archer", grade: 1, cell: 6)
+            battle.debugPlace(unitId: "archer", grade: 1, cell: 14)
+        }
+        battle.debugAddGold(640)
+        // 적을 미리 깔아 둔다
+        let enemies = ["goblin", "wolf", "orc", "bat"]
+        for (index, enemy) in enemies.enumerated() {
+            battle.debugSpawn(enemy, count: demo == "boss" ? 4 : 7, spread: 37 + Double(index) * 5)
+        }
+        for _ in 0..<Int(4.0 / Battle.tick) { battle.step() }
+        if demo == "boss" {
+            battle.debugSpawn("bossOgreKing", count: 1)
+            session.showBanner(String(localized: "⚠️ 보스 등장!"))
+        }
+        if demo == "merge" {
+            session.select(8)
+        }
+        if demo == "jackpot" {
+            session.debugShowJackpot()
+        }
+        _ = battle.drainEvents()
+        session.refreshHUD()
+    }
+}

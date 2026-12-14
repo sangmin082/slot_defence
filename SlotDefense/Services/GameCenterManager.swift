@@ -1,0 +1,63 @@
+import GameKit
+import UIKit
+
+/// Game Center 로그인·점수 제출. 실패해도 게임은 그대로 진행한다.
+@MainActor
+final class GameCenterManager: ObservableObject {
+    static let shared = GameCenterManager()
+
+    enum Board: String {
+        case endless = "com.slotdefense.game.endless_wave"
+        case daily = "com.slotdefense.game.daily_wave"
+    }
+
+    @Published private(set) var isAuthenticated = false
+
+    func authenticate() {
+        GKLocalPlayer.local.authenticateHandler = { [weak self] viewController, _ in
+            Task { @MainActor in
+                if let viewController, let root = UIApplication.shared.topViewController {
+                    root.present(viewController, animated: true)
+                }
+                self?.isAuthenticated = GKLocalPlayer.local.isAuthenticated
+            }
+        }
+    }
+
+    func submit(_ score: Int, to board: Board) {
+        guard GKLocalPlayer.local.isAuthenticated, score > 0 else { return }
+        Task {
+            try? await GKLeaderboard.submitScore(score, context: 0, player: GKLocalPlayer.local,
+                                                 leaderboardIDs: [board.rawValue])
+        }
+    }
+
+    func showLeaderboards() {
+        guard GKLocalPlayer.local.isAuthenticated else {
+            authenticate()
+            return
+        }
+        let controller = GKGameCenterViewController(state: .leaderboards)
+        controller.gameCenterDelegate = GameCenterDismisser.shared
+        UIApplication.shared.topViewController?.present(controller, animated: true)
+    }
+}
+
+final class GameCenterDismisser: NSObject, GKGameCenterControllerDelegate {
+    static let shared = GameCenterDismisser()
+
+    func gameCenterViewControllerDidFinish(_ gameCenterViewController: GKGameCenterViewController) {
+        gameCenterViewController.dismiss(animated: true)
+    }
+}
+
+extension UIApplication {
+    /// 지금 화면 맨 위의 뷰 컨트롤러 (광고·Game Center 표시용)
+    var topViewController: UIViewController? {
+        let scenes = connectedScenes.compactMap { $0 as? UIWindowScene }
+        let window = scenes.flatMap(\.windows).first { $0.isKeyWindow } ?? scenes.first?.windows.first
+        var top = window?.rootViewController
+        while let presented = top?.presentedViewController { top = presented }
+        return top
+    }
+}

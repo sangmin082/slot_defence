@@ -1,0 +1,63 @@
+name: CI
+
+# 푸시할 때마다: Core 단위 테스트(리눅스) + iOS 시뮬레이터 빌드 + 스토어용 스크린샷(macOS)
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    container: swift:6.2-noble
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Core 단위 테스트
+        working-directory: SlotDefenseCore
+        run: swift test
+      - name: 밸런스 시뮬레이터 (빠른 확인)
+        working-directory: Tools/BalanceSim
+        run: |
+          swift build -c release
+          .build/release/BalanceSim --seeds 6 --profile both --out out/report.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: balance-report
+          path: Tools/BalanceSim/out/report.csv
+
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode 버전
+        run: xcodebuild -version
+      - name: 시뮬레이터 빌드
+        run: |
+          set -o pipefail
+          xcodebuild -project SlotDefense.xcodeproj -scheme SlotDefense -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build/xcodebuild.log | grep -E "error:|warning: .*(deprecated|never)|BUILD" || true
+          grep -q "BUILD SUCCEEDED" build/xcodebuild.log
+      - name: 빌드 오류 요약
+        if: failure()
+        run: grep -E "error:" build/xcodebuild.log | sort -u | head -80 || true
+      - name: 스크린샷 (6.9형)
+        run: python3 scripts/screenshots.py build/dd
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: build/screenshots
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: build-log
+          path: build/xcodebuild.log
+          if-no-files-found: ignore
