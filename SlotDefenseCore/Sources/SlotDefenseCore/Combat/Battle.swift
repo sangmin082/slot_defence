@@ -623,10 +623,10 @@ public final class Battle {
     }
 
     /// 스크린샷용: 적 수를 원하는 만큼 채운다
-    public func debugSpawn(_ enemyId: String, count: Int, spread: Double = 30, hpScale: Double = 1) {
+    public func debugSpawn(_ enemyId: String, count: Int, spread: Double = 30, hpScale: Double = 1, offset: Double = 0) {
         for index in 0..<count {
             spawn(SpawnEntry(enemyId: enemyId, hpMultiplier: (currentWave?.spawns.first?.hpMultiplier ?? 1) * hpScale),
-                  at: Double(index) * spread)
+                  at: offset + Double(index) * spread)
         }
     }
 
