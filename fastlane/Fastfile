@@ -32,24 +32,49 @@ platform :ios do
     setup_ci
     api_key = asc_api_key
 
-    unless Spaceship::ConnectAPI::BundleId.find(APP_ID)
+    bundle_id = Spaceship::ConnectAPI::BundleId.find(APP_ID)
+    unless bundle_id
       UI.message("번들 ID #{APP_ID} 등록")
-      Spaceship::ConnectAPI::BundleId.create(
+      bundle_id = Spaceship::ConnectAPI::BundleId.create(
         name: APP_NAME,
         identifier: APP_ID,
         platform: Spaceship::ConnectAPI::BundleIdPlatform::IOS
       )
     end
 
-    match(
-      type: "appstore",
-      app_identifier: APP_ID,
-      git_url: CERTS_REPO,
-      git_branch: "master",
-      git_basic_authorization: ENV["MATCH_GIT_BASIC_AUTHORIZATION"],
-      api_key: api_key,
-      readonly: false
-    )
+    # Game Center 기능을 App ID 에 켠다 (앱의 entitlements 에 game-center 가 있다).
+    # 새로 켰으면 기존 프로파일에는 이 기능이 없으므로 match 가 프로파일을 다시 만들게 한다.
+    capabilities = bundle_id.get_capabilities.map(&:capability_type)
+    regenerate = ENV["FORCE_PROFILE"] == "1"
+    unless capabilities.include?(Spaceship::ConnectAPI::BundleIdCapability::Type::GAME_CENTER)
+      UI.message("App ID 에 Game Center 기능을 켭니다")
+      bundle_id.create_capability(Spaceship::ConnectAPI::BundleIdCapability::Type::GAME_CENTER)
+      regenerate = true
+    end
+
+    run_match = lambda do |force|
+      match(
+        type: "appstore",
+        app_identifier: APP_ID,
+        git_url: CERTS_REPO,
+        git_branch: "master",
+        git_basic_authorization: ENV["MATCH_GIT_BASIC_AUTHORIZATION"],
+        api_key: api_key,
+        readonly: false,
+        force: force
+      )
+    end
+    run_match.call(regenerate)
+
+    # 기능이 켜지기 전에 만들어진 프로파일이면 Game Center 권한이 빠져 있다 → 한 번 다시 만든다
+    profile_path = ENV["sigh_#{APP_ID}_appstore_profile-path"]
+    if !regenerate && profile_path && File.exist?(profile_path)
+      decoded = `security cms -D -i "#{profile_path}" 2>/dev/null`
+      unless decoded.include?("com.apple.developer.game-center")
+        UI.message("프로파일에 Game Center 권한이 없어 다시 만듭니다")
+        run_match.call(true)
+      end
+    end
     api_key
   end
 
