@@ -25,6 +25,17 @@ public struct SlotOutcome: Equatable, Sendable {
     public var fromPity: Bool
 
     public var isTriple: Bool { match == .triple }
+
+    public init(reels: [String], resolved: [String], summons: [Summon], gold: Int, match: MatchKind,
+                jackpot: Bool, fromPity: Bool) {
+        self.reels = reels
+        self.resolved = resolved
+        self.summons = summons
+        self.gold = gold
+        self.match = match
+        self.jackpot = jackpot
+        self.fromPity = fromPity
+    }
 }
 
 /// 릴 3개의 심볼을 보상으로 바꾼다. WILD 는 가장 유리한 조합으로 자동 판정한다.
