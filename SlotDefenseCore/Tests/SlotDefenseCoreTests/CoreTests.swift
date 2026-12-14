@@ -1,0 +1,566 @@
+import Foundation
+import Testing
+@testable import SlotDefenseCore
+
+let gameData: GameData = {
+    do { return try GameData.bundled() } catch { fatalError("\(error)") }
+}()
+
+@Suite("RNG")
+struct RNGTests {
+    @Test func sameSeedSameSequence() {
+        var a = SeededRandom(seed: 42)
+        var b = SeededRandom(seed: 42)
+        for _ in 0..<1000 { #expect(a.next() == b.next()) }
+    }
+
+    @Test func differentSeedsDiffer() {
+        var a = SeededRandom(seed: 1)
+        var b = SeededRandom(seed: 2)
+        #expect((0..<10).map { _ in a.next() } != (0..<10).map { _ in b.next() })
+    }
+
+    @Test func knownSplitMix64Values() {
+        // SplitMix64 표준 구현의 seed 0 첫 값
+        var rng = SeededRandom(seed: 0)
+        #expect(rng.next() == 0xE220_A839_7B1D_CDAF)
+    }
+
+    @Test func doubleRange() {
+        var rng = SeededRandom(seed: 7)
+        for _ in 0..<10000 {
+            let value = rng.nextDouble()
+            #expect(value >= 0 && value < 1)
+        }
+    }
+}
+
+@Suite("Payout")
+struct PayoutTests {
+    let resolver = PayoutResolver(data: gameData)
+    var all: [String] { gameData.symbols.map(\.id) }
+
+    @Test func tripleUnitGivesGrade2() {
+        let outcome = resolver.resolve(reels: ["sword", "sword", "sword"], candidates: all)
+        #expect(outcome.match == .triple)
+        #expect(outcome.summons == [.unit(id: "sword", grade: 2)])
+        #expect(outcome.gold == 0)
+    }
+
+    @Test func pairUnitPlusCoin() {
+        let outcome = resolver.resolve(reels: ["archer", "coin", "archer"], candidates: all)
+        #expect(outcome.match == .pair)
+        #expect(outcome.summons == [.unit(id: "archer", grade: 1)])
+        #expect(outcome.gold == gameData.rules.coinGold)
+    }
+
+    @Test func allDifferentGivesMiddleUnit() {
+        let outcome = resolver.resolve(reels: ["sword", "mage", "bomber"], candidates: all)
+        #expect(outcome.match == .none)
+        #expect(outcome.summons == [.unit(id: "mage", grade: 1)])
+    }
+
+    @Test func allDifferentMiddleCoinUsesFirstUnit() {
+        let outcome = resolver.resolve(reels: ["bomber", "coin", "archer"], candidates: all)
+        #expect(outcome.summons == [.unit(id: "bomber", grade: 1)])
+        #expect(outcome.gold == gameData.rules.coinGold)
+    }
+
+    @Test func coinTriple() {
+        let outcome = resolver.resolve(reels: ["coin", "coin", "coin"], candidates: all)
+        #expect(outcome.match == .triple)
+        #expect(outcome.gold == gameData.rules.coinTripleGold)
+        #expect(outcome.summons.isEmpty)
+    }
+
+    @Test func sevenTripleIsJackpot() {
+        let outcome = resolver.resolve(reels: ["seven", "seven", "seven"], candidates: all)
+        #expect(outcome.jackpot)
+        #expect(outcome.summons == [.randomMythic])
+    }
+
+    @Test func wildCompletesUnitTriple() {
+        let noSeven = all.filter { $0 != "seven" }
+        let outcome = resolver.resolve(reels: ["mage", "wild", "mage"], candidates: noSeven)
+        #expect(outcome.match == .triple)
+        #expect(outcome.summons == [.unit(id: "mage", grade: 2)])
+        #expect(outcome.reels == ["mage", "wild", "mage"])
+        #expect(outcome.resolved == ["mage", "mage", "mage"])
+    }
+
+    @Test func wildPrefersJackpotWhenSevenAvailable() {
+        let outcome = resolver.resolve(reels: ["seven", "wild", "seven"], candidates: all)
+        #expect(outcome.jackpot)
+    }
+
+    @Test func wildPrefersUnitTripleOverCoinTriple() {
+        // 검사 + 골드 + WILD: 검사 3개 (등급2) 가 골드 보상보다 유리
+        let noSeven = all.filter { $0 != "seven" }
+        let outcome = resolver.resolve(reels: ["coin", "wild", "coin"], candidates: noSeven)
+        // 골드 2 + WILD 는 골드 3개(100) 대신 유닛을 고를 수 없음: 골드 페어 + 유닛 vs 골드 트리플 비교
+        let best = resolver.value(of: outcome)
+        for option in noSeven where option != "wild" {
+            let alternative = resolver.evaluate(["coin", option, "coin"])
+            #expect(resolver.value(of: alternative) <= best + 1e-9)
+        }
+    }
+
+    @Test func wildIsOptimalExhaustive() {
+        // 모든 조합에서 WILD 판정이 가능한 대체 중 최댓값인지 확인
+        let ids = all
+        let concrete = ids.filter { $0 != "wild" }
+        for a in ids { for b in ids { for c in ids {
+            let reels = [a, b, c]
+            let outcome = resolver.resolve(reels: reels, candidates: ids)
+            var best = -1.0
+            func expand(_ i: Int, _ current: [String]) {
+                if i == 3 { best = max(best, resolver.value(of: resolver.evaluate(current))); return }
+                if current[i] == "wild" {
+                    for option in concrete { var n = current; n[i] = option; expand(i + 1, n) }
+                } else { expand(i + 1, current) }
+            }
+            expand(0, reels)
+            #expect(abs(resolver.value(of: outcome) - best) < 1e-9)
+        }}}
+    }
+
+    @Test func coinBonusUpgrade() {
+        let boosted = PayoutResolver(data: gameData, coinBonus: 4)
+        let outcome = boosted.resolve(reels: ["coin", "sword", "mage"], candidates: all)
+        #expect(outcome.gold == gameData.rules.coinGold + 4)
+    }
+}
+
+@Suite("SlotMachine")
+struct SlotMachineTests {
+    @Test func sameSeedSameReels() {
+        var a = SlotMachine(data: gameData, seed: 99, chapter: 10)
+        var b = SlotMachine(data: gameData, seed: 99, chapter: 10)
+        for _ in 0..<200 { #expect(a.spin().reels == b.spin().reels) }
+    }
+
+    @Test func nthSpinIndependentOfHoldHistory() {
+        // 데일리: n 번째 스핀의 난수는 이전 행동과 무관하다 (HOLD 안 한 릴 기준)
+        var a = SlotMachine(data: gameData, seed: 20261214, chapter: 10)
+        var b = SlotMachine(data: gameData, seed: 20261214, chapter: 10)
+        for _ in 0..<5 { _ = a.spin(); _ = b.spin() }
+        #expect(a.spin().reels == b.spin().reels)
+    }
+
+    @Test func costIncreasesAndCaps() {
+        var slot = SlotMachine(data: gameData, seed: 1, chapter: 1)
+        let rules = gameData.rules
+        #expect(slot.spinCost == rules.spinBaseCost)
+        _ = slot.spin()
+        #expect(slot.spinCost == rules.spinBaseCost + rules.spinCostStep)
+        for _ in 0..<100 { _ = slot.spin() }
+        #expect(slot.spinCost == rules.spinCostMax)
+        #expect(slot.holdCost == Int((Double(rules.spinCostMax) * rules.holdCostMultiplier).rounded()))
+    }
+
+    @Test func discountApplies() {
+        let slot = SlotMachine(data: gameData, seed: 1, chapter: 1, spinDiscount: 5)
+        #expect(slot.spinCost == gameData.rules.spinBaseCost - 5)
+    }
+
+    @Test func holdKeepsReel() {
+        var slot = SlotMachine(data: gameData, seed: 5, chapter: 10)
+        let first = slot.spin()
+        for _ in 0..<30 {
+            let next = slot.spin(hold: 1)
+            #expect(next.reels[1] == first.reels[1])
+        }
+    }
+
+    @Test func sevenLockedBeforeChapter3() {
+        var slot = SlotMachine(data: gameData, seed: 3, chapter: 2)
+        for _ in 0..<2000 { #expect(!slot.spin().reels.contains("seven")) }
+        var later = SlotMachine(data: gameData, seed: 3, chapter: 3)
+        var found = false
+        for _ in 0..<2000 where later.spin().reels.contains("seven") { found = true }
+        #expect(found)
+    }
+
+    @Test func pityGuaranteesTripleWithin16Spins() {
+        for seed in UInt64(0)..<300 {
+            var slot = SlotMachine(data: gameData, seed: seed, chapter: 1)
+            var misses = 0
+            for _ in 0..<200 {
+                let outcome = slot.spin()
+                if outcome.isTriple {
+                    misses = 0
+                } else {
+                    misses += 1
+                }
+                #expect(misses <= gameData.rules.pityThreshold)
+            }
+        }
+    }
+
+    @Test func pityFiresExactlyAfterThreshold() {
+        var pity = PityCounter(threshold: 15)
+        for _ in 0..<14 { pity.record(triple: false) }
+        #expect(!pity.isGuaranteed)
+        pity.record(triple: false)
+        #expect(pity.isGuaranteed)
+        #expect(pity.progress == 1)
+        pity.record(triple: true)
+        #expect(pity.misses == 0)
+    }
+
+    @Test func pityReduceUpgrade() {
+        let slot = SlotMachine(data: gameData, seed: 1, chapter: 1, pityReduce: 5)
+        #expect(slot.pity.threshold == gameData.rules.pityThreshold - 5)
+    }
+
+    @Test func sealedSymbolNeverAppears() {
+        var slot = SlotMachine(data: gameData, seed: 8, chapter: 10)
+        slot.sealed = ["sword"]
+        for _ in 0..<1000 {
+            let outcome = slot.spin()
+            #expect(!outcome.reels.contains("sword"))
+            #expect(!outcome.summons.contains(.unit(id: "sword", grade: 1)))
+        }
+    }
+
+    @Test func scriptedFirstSpin() {
+        var slot = SlotMachine(data: gameData, seed: 1, chapter: 1)
+        slot.scripted = [["sword", "sword", "sword"]]
+        let outcome = slot.spin()
+        #expect(outcome.summons == [.unit(id: "sword", grade: 2)])
+    }
+}
+
+@Suite("Grid & Merge")
+struct MergeTests {
+    func filledGrid(_ units: [(Int, String, Int)]) -> (Grid, Int) {
+        var grid = Grid(columns: 6, rows: 3)
+        var id = 1
+        for (cell, unit, grade) in units {
+            grid.place(UnitInstance(id: id, unitId: unit, grade: grade), at: cell)
+            id += 1
+        }
+        return (grid, id)
+    }
+
+    @Test func mergeRaisesGradeByOne() {
+        var (grid, nextId) = filledGrid([(0, "sword", 1), (1, "sword", 1), (2, "sword", 1), (3, "mage", 1)])
+        let rules = MergeRules(data: gameData, unlockedMythics: [])
+        var rng = SeededRandom(seed: 1)
+        let result = rules.merge(from: 0, onto: 1, grid: &grid, nextId: &nextId, rng: &rng)
+        guard case .success(let merged) = result else { Issue.record("merge failed"); return }
+        #expect(merged.unit.grade == 2)
+        #expect(merged.cell == 1)
+        #expect(grid[0] == nil && grid[2] == nil)
+        #expect(grid[3]?.unitId == "mage")
+        #expect(grid.units.count == 2)
+    }
+
+    @Test func needsThree() {
+        var (grid, nextId) = filledGrid([(0, "sword", 1), (1, "sword", 1)])
+        let rules = MergeRules(data: gameData, unlockedMythics: [])
+        var rng = SeededRandom(seed: 1)
+        #expect(rules.merge(from: 0, onto: 1, grid: &grid, nextId: &nextId, rng: &rng) == .failure(.notEnough))
+    }
+
+    @Test func differentGradeFails() {
+        var (grid, nextId) = filledGrid([(0, "sword", 1), (1, "sword", 2), (2, "sword", 1), (3, "sword", 2)])
+        let rules = MergeRules(data: gameData, unlockedMythics: [])
+        var rng = SeededRandom(seed: 1)
+        #expect(rules.merge(from: 0, onto: 1, grid: &grid, nextId: &nextId, rng: &rng) == .failure(.different))
+    }
+
+    @Test func legendNeedsMythicUnlocked() {
+        var (grid, nextId) = filledGrid([(0, "archer", 4), (1, "archer", 4), (2, "archer", 4)])
+        var rng = SeededRandom(seed: 1)
+        let locked = MergeRules(data: gameData, unlockedMythics: [])
+        #expect(locked.merge(from: 0, onto: 1, grid: &grid, nextId: &nextId, rng: &rng) == .failure(.noMythicUnlocked))
+        let unlocked = MergeRules(data: gameData, unlockedMythics: ["dragon"])
+        guard case .success(let merged) = unlocked.merge(from: 0, onto: 1, grid: &grid, nextId: &nextId, rng: &rng) else {
+            Issue.record("merge failed"); return
+        }
+        #expect(merged.unit.unitId == "dragon")
+        #expect(merged.unit.grade == 5)
+    }
+
+    @Test func mythicCannotMerge() {
+        let (grid, _) = filledGrid([(0, "dragon", 5), (1, "dragon", 5), (2, "dragon", 5)])
+        let rules = MergeRules(data: gameData, unlockedMythics: ["dragon"])
+        #expect(rules.check(0, in: grid) == .maxGrade)
+    }
+
+    @Test func gridFullHandling() {
+        var grid = Grid(columns: 6, rows: 3)
+        for cell in 0..<18 { grid.place(UnitInstance(id: cell, unitId: "sword", grade: 1), at: cell) }
+        #expect(grid.isFull)
+        #expect(grid.place(UnitInstance(id: 99, unitId: "mage", grade: 1)) == nil)
+        #expect(grid.preferredEmptyCell() == nil)
+    }
+
+    @Test func battleBlocksSpinWhenFull() {
+        let stage = StageGenerator(data: gameData).campaign(chapter: 1, stage: 1)
+        let battle = Battle(data: gameData, stage: stage, seed: 1)
+        var spins = 0
+        while battle.spinBlockReason() == nil && spins < 500 {
+            _ = try? battle.spin()
+            spins += 1
+            // 골드는 시험을 위해 계속 공급
+            if battle.gold < 100 { battle.debugAddGold(1000) }
+        }
+        #expect(battle.grid.isFull)
+        #expect(battle.spinBlockReason() == .gridFull)
+        #expect(throws: BattleActionError.gridFull) { try battle.spin() }
+    }
+
+    @Test func preferredCellIsCentral() {
+        let grid = Grid(columns: 6, rows: 3)
+        let cell = grid.preferredEmptyCell()!
+        #expect(cell / 6 == 1)
+        #expect([2, 3].contains(cell % 6))
+    }
+}
+
+@Suite("Stages")
+struct StageTests {
+    let generator = StageGenerator(data: gameData)
+
+    @Test func hundredFiftyStages() {
+        var count = 0
+        for chapter in 1...gameData.chapterCount {
+            for stage in 1...gameData.stagesPerChapter {
+                let def = generator.campaign(chapter: chapter, stage: stage)
+                #expect(!def.waves.isEmpty)
+                count += 1
+            }
+        }
+        #expect(count == 150)
+    }
+
+    @Test func waveCountsGrow() {
+        #expect(generator.campaign(chapter: 1, stage: 1).waves.count == 10)
+        #expect(generator.campaign(chapter: 10, stage: 1).waves.count == 40)
+    }
+
+    @Test func bossStages() {
+        #expect(generator.campaign(chapter: 1, stage: 5).isBossStage)
+        #expect(!generator.campaign(chapter: 1, stage: 4).isBossStage)
+        let finale = generator.campaign(chapter: 1, stage: 15)
+        #expect(finale.isChapterBoss)
+        #expect(finale.waves.last!.spawns.contains { $0.enemyId == gameData.chapter(1).chapterBossId })
+    }
+
+    @Test func deterministic() {
+        #expect(generator.campaign(chapter: 4, stage: 7) == generator.campaign(chapter: 4, stage: 7))
+    }
+
+    @Test func flyingOnlyFromChapter4() {
+        for chapter in 1...3 {
+            for stage in 1...15 {
+                let def = generator.campaign(chapter: chapter, stage: stage)
+                for wave in def.waves {
+                    for spawn in wave.spawns { #expect(gameData.enemy(spawn.enemyId)?.flying == false) }
+                }
+            }
+        }
+    }
+
+    @Test func curseAndSpeedChapters() {
+        #expect(generator.campaign(chapter: 8, stage: 1).waves.contains { $0.sealedSymbol != nil })
+        #expect(!generator.campaign(chapter: 7, stage: 1).waves.contains { $0.sealedSymbol != nil })
+        #expect(generator.campaign(chapter: 9, stage: 1).waves.contains { $0.isSpeedWave })
+    }
+
+    @Test func starRating() {
+        let rules = gameData.rules
+        #expect(StarRating.stars(victory: false, maxFieldRatio: 0, time: 0, parTime: 100, rules: rules) == 0)
+        #expect(StarRating.stars(victory: true, maxFieldRatio: 0.8, time: 0, parTime: 100, rules: rules) == 1)
+        #expect(StarRating.stars(victory: true, maxFieldRatio: 0.4, time: 0, parTime: 100, rules: rules) == 2)
+        #expect(StarRating.stars(victory: true, maxFieldRatio: 0.2, time: 90, parTime: 100, rules: rules) == 3)
+        #expect(StarRating.stars(victory: true, maxFieldRatio: 0.2, time: 120, parTime: 100, rules: rules) == 2)
+    }
+}
+
+@Suite("Battle")
+struct BattleTests {
+    @Test func stage1ClearableByAutoPlayer() {
+        let stage = StageGenerator(data: gameData).campaign(chapter: 1, stage: 1)
+        let battle = HeadlessRunner.run(data: gameData, stage: stage, modifiers: BattleModifiers(), seed: 7)
+        #expect(battle.status == .victory)
+        #expect(battle.stars >= 1)
+    }
+
+    @Test func noUnitsMeansDefeat() {
+        let stage = StageGenerator(data: gameData).campaign(chapter: 1, stage: 1)
+        let battle = Battle(data: gameData, stage: stage, seed: 1)
+        battle.recordsEvents = false
+        var ticks = 0
+        while battle.status == .running && ticks < 60 * 60 * 30 { battle.step(); ticks += 1 }
+        #expect(battle.status == .defeat)
+        #expect(battle.fieldCount > gameData.rules.enemyLimit || battle.finalTimer ?? 1 <= 0)
+    }
+
+    @Test func reviveOnce() {
+        let stage = StageGenerator(data: gameData).campaign(chapter: 1, stage: 1)
+        let battle = Battle(data: gameData, stage: stage, seed: 1)
+        battle.recordsEvents = false
+        while battle.status == .running { battle.step() }
+        let goldBefore = battle.gold
+        let countBefore = battle.fieldCount
+        battle.revive()
+        #expect(battle.status == .running)
+        #expect(battle.gold == goldBefore + gameData.rules.reviveGold)
+        #expect(battle.fieldCount <= countBefore - gameData.rules.reviveKill)
+        #expect(!battle.canRevive)
+    }
+
+    @Test func tutorialFirstSpinTriple() {
+        let stage = StageGenerator(data: gameData).campaign(chapter: 1, stage: 1)
+        var modifiers = BattleModifiers()
+        modifiers.tutorialFirstSpin = true
+        let battle = Battle(data: gameData, stage: stage, modifiers: modifiers, seed: 123)
+        let outcome = try! battle.spin()
+        #expect(outcome.isTriple)
+        #expect(battle.grid.units.first?.unit.grade == 2)
+    }
+
+    @Test func freeSpinsLimited() {
+        let stage = StageGenerator(data: gameData).campaign(chapter: 1, stage: 1)
+        let battle = Battle(data: gameData, stage: stage, seed: 1)
+        let gold = battle.gold
+        for _ in 0..<gameData.rules.freeSpinsPerStage { _ = try! battle.freeSpin() }
+        #expect(battle.gold >= gold)
+        #expect(throws: BattleActionError.noFreeSpins) { try battle.freeSpin() }
+    }
+
+    @Test func dailySameResultsAcrossDevices() {
+        let seed = SeededRandom.dailySeed(year: 2026, month: 12, day: 14)
+        let stage = StageGenerator(data: gameData).daily(seed: seed)
+        let a = Battle(data: gameData, stage: stage, seed: 111)
+        let b = Battle(data: gameData, stage: stage, seed: 999)
+        for _ in 0..<4 {
+            let ra = try! a.spin().reels
+            let rb = try! b.spin().reels
+            #expect(ra == rb)
+        }
+    }
+
+    @Test func endlessKeepsGoing() {
+        let stage = StageGenerator(data: gameData).endless(seed: 5)
+        let battle = HeadlessRunner.run(data: gameData, stage: stage, modifiers: BattleModifiers(), seed: 5,
+                                        maxSeconds: 1200)
+        #expect(battle.status == .defeat)
+        #expect(battle.stats.wavesCleared >= 3)
+    }
+
+    @Test func meleeCannotHitFlying() {
+        let stage = StageDefinition(
+            mode: .campaign(chapter: 4, stage: 1), chapter: 4, isBossStage: false, isChapterBoss: false,
+            waves: [WaveDefinition(number: 1, spawns: [SpawnEntry(enemyId: "bat", hpMultiplier: 1)], spawnInterval: 1,
+                                   duration: 20, speedMultiplier: 1, goldMultiplier: 1, sealedSymbol: nil,
+                                   hasBoss: false, isSpeedWave: false)],
+            endless: nil, seed: 1)
+        let battle = Battle(data: gameData, stage: stage, seed: 1)
+        battle.debugPlace(unitId: "sword", grade: 4)
+        for _ in 0..<(60 * 20) { battle.step() }
+        #expect(battle.stats.kills == 0)
+    }
+}
+
+@Suite("Progression")
+struct ProgressionTests {
+    @Test func unlockFlow() {
+        var progression = Progression(data: gameData, save: SaveData())
+        #expect(progression.isUnlocked(1, 1))
+        #expect(!progression.isUnlocked(1, 2))
+        let reward = progression.recordCampaign(chapter: 1, stage: 1, victory: true, stars: 2, stats: BattleStats())
+        #expect(reward.firstClear)
+        #expect(reward.gems > 0)
+        #expect(progression.isUnlocked(1, 2))
+        let again = progression.recordCampaign(chapter: 1, stage: 1, victory: true, stars: 3, stats: BattleStats())
+        #expect(!again.firstClear)
+        #expect(again.newStars == 1)
+    }
+
+    @Test func mythicUnlocksOnChapterBoss() {
+        var progression = Progression(data: gameData, save: SaveData())
+        for stage in 1...14 { _ = progression.recordCampaign(chapter: 1, stage: stage, victory: true, stars: 1, stats: BattleStats()) }
+        #expect(progression.unlockedMythics.isEmpty)
+        let reward = progression.recordCampaign(chapter: 1, stage: 15, victory: true, stars: 1, stats: BattleStats())
+        #expect(reward.mythicUnlocked == "dragon")
+        #expect(reward.chapterUnlocked == 2)
+        #expect(progression.isUnlocked(2, 1))
+    }
+
+    @Test func upgradesAffectBattle() throws {
+        var save = SaveData()
+        save.gems = 100_000
+        var progression = Progression(data: gameData, save: save)
+        try progression.upgradeUnit("sword")
+        try progression.upgradeSlot(.startGold)
+        let stage = StageGenerator(data: gameData).campaign(chapter: 1, stage: 2)
+        let modifiers = progression.modifiers(for: stage)
+        #expect(modifiers.unitDamage["sword"]! > 1)
+        let battle = Battle(data: gameData, stage: stage, modifiers: modifiers, seed: 1)
+        #expect(battle.gold == gameData.rules.startGold + progression.slotValue(.startGold))
+    }
+
+    @Test func notEnoughGems() {
+        var progression = Progression(data: gameData, save: SaveData())
+        #expect(throws: UpgradeError.notEnoughGems) { try progression.upgradeUnit("sword") }
+    }
+
+    @Test func saveRoundTripAndMigration() throws {
+        var save = SaveData()
+        save.gems = 42
+        save.stars["1-1"] = 3
+        let decoded = try SaveData.decode(try save.encoded())
+        #expect(decoded == save)
+        // 예전 버전(키 일부만 있음)도 읽힌다
+        let old = try SaveData.decode(Data(#"{"gems": 7, "stars": {"1-1": 1}}"#.utf8))
+        #expect(old.gems == 7)
+        #expect(old.settings.sound)
+    }
+
+    @Test func dailyMissionsSameForEveryone() {
+        var a = Progression(data: gameData, save: SaveData())
+        var b = Progression(data: gameData, save: SaveData())
+        a.refreshMissions(day: 20261214)
+        b.refreshMissions(day: 20261214)
+        #expect(a.save.missions.entries.map(\.id) == b.save.missions.entries.map(\.id))
+        #expect(a.save.missions.entries.count == gameData.missions.dailyCount)
+    }
+
+    @Test func missionClaim() {
+        var progression = Progression(data: gameData, save: SaveData())
+        progression.refreshMissions(day: 1)
+        let entry = progression.save.missions.entries[0]
+        let def = progression.mission(entry.id)!
+        let early = progression.claimMission(entry.id)
+        #expect(early == 0)
+        progression.save.missions.entries[0].progress = def.target
+        let claimed = progression.claimMission(entry.id)
+        #expect(claimed == def.reward)
+        let twice = progression.claimMission(entry.id)
+        #expect(twice == 0)
+    }
+
+    @Test func dailyAttempts() {
+        var progression = Progression(data: gameData, save: SaveData())
+        do { let ok = progression.startDailyAttempt(day: 5); #expect(ok) }
+        do { let ok = progression.startDailyAttempt(day: 5); #expect(!ok) }
+        #expect(progression.canUnlockDailyExtra(day: 5))
+        progression.unlockDailyExtra(day: 5)
+        do { let ok = progression.startDailyAttempt(day: 5); #expect(ok) }
+        do { let ok = progression.startDailyAttempt(day: 5); #expect(!ok) }
+        do { let ok = progression.startDailyAttempt(day: 6); #expect(ok) }
+    }
+
+    @Test func freeGemsCapped() {
+        var progression = Progression(data: gameData, save: SaveData())
+        for _ in 0..<gameData.upgrades.gems.freeGemsAdPerDay { let g = progression.grantFreeGems(day: 3); #expect(g > 0) }
+        let none = progression.grantFreeGems(day: 3)
+        #expect(none == 0)
+        let next = progression.grantFreeGems(day: 4)
+        #expect(next > 0)
+    }
+}

@@ -1,0 +1,61 @@
+{
+ "unit": {
+  "maxLevel": 30,
+  "damagePerLevel": 0.1,
+  "speedPerLevel": 0.01,
+  "costBase": 10,
+  "costGrowth": 1.15
+ },
+ "slot": [
+  {
+   "id": "startGold",
+   "emoji": "💰",
+   "nameKo": "시작 골드",
+   "nameEn": "Starting Gold",
+   "maxLevel": 10,
+   "valuePerLevel": 20,
+   "costBase": 15,
+   "costGrowth": 1.35
+  },
+  {
+   "id": "spinDiscount",
+   "emoji": "🏷️",
+   "nameKo": "스핀 할인",
+   "nameEn": "Spin Discount",
+   "maxLevel": 10,
+   "valuePerLevel": 1,
+   "costBase": 20,
+   "costGrowth": 1.4
+  },
+  {
+   "id": "pityReduce",
+   "emoji": "🎯",
+   "nameKo": "천장 감소",
+   "nameEn": "Lucky Streak",
+   "maxLevel": 10,
+   "valuePerLevel": 0.5,
+   "costBase": 25,
+   "costGrowth": 1.4
+  },
+  {
+   "id": "coinBonus",
+   "emoji": "🪙",
+   "nameKo": "골드 심볼 보상",
+   "nameEn": "Coin Bonus",
+   "maxLevel": 10,
+   "valuePerLevel": 2,
+   "costBase": 15,
+   "costGrowth": 1.35
+  }
+ ],
+ "gems": {
+  "firstClearBase": 10,
+  "firstClearPerChapter": 4,
+  "perNewStar": 3,
+  "bossStageBonus": 10,
+  "freeGemsAd": 15,
+  "freeGemsAdPerDay": 5,
+  "endlessPerWave": 1.0,
+  "dailyChallengePerWave": 1.5
+ }
+}

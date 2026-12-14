@@ -1,0 +1,16 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.ipa
+*.dSYM.zip
+fastlane/report.xml
+fastlane/README.md
+fastlane/test_output/
+Tools/BalanceSim/out/
+__pycache__/
+vendor/bundle/
+.bundle/

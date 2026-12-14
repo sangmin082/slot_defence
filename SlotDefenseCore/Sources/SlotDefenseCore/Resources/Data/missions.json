@@ -1,0 +1,93 @@
+{
+ "dailyCount": 3,
+ "pool": [
+  {
+   "id": "spins30",
+   "kind": "spins",
+   "target": 30,
+   "reward": 10,
+   "textKo": "스핀 30회",
+   "textEn": "Spin 30 times"
+  },
+  {
+   "id": "spins80",
+   "kind": "spins",
+   "target": 80,
+   "reward": 20,
+   "textKo": "스핀 80회",
+   "textEn": "Spin 80 times"
+  },
+  {
+   "id": "triples3",
+   "kind": "triples",
+   "target": 3,
+   "reward": 15,
+   "textKo": "3개 일치 3회",
+   "textEn": "Hit 3-of-a-kind 3 times"
+  },
+  {
+   "id": "triples8",
+   "kind": "triples",
+   "target": 8,
+   "reward": 25,
+   "textKo": "3개 일치 8회",
+   "textEn": "Hit 3-of-a-kind 8 times"
+  },
+  {
+   "id": "stage2",
+   "kind": "stageClears",
+   "target": 2,
+   "reward": 15,
+   "textKo": "스테이지 2회 클리어",
+   "textEn": "Clear 2 stages"
+  },
+  {
+   "id": "stage4",
+   "kind": "stageClears",
+   "target": 4,
+   "reward": 25,
+   "textKo": "스테이지 4회 클리어",
+   "textEn": "Clear 4 stages"
+  },
+  {
+   "id": "merge15",
+   "kind": "merges",
+   "target": 15,
+   "reward": 15,
+   "textKo": "합성 15회",
+   "textEn": "Merge 15 times"
+  },
+  {
+   "id": "merge40",
+   "kind": "merges",
+   "target": 40,
+   "reward": 25,
+   "textKo": "합성 40회",
+   "textEn": "Merge 40 times"
+  },
+  {
+   "id": "kill500",
+   "kind": "kills",
+   "target": 500,
+   "reward": 15,
+   "textKo": "적 500마리 처치",
+   "textEn": "Defeat 500 enemies"
+  },
+  {
+   "id": "kill1500",
+   "kind": "kills",
+   "target": 1500,
+   "reward": 25,
+   "textKo": "적 1500마리 처치",
+   "textEn": "Defeat 1500 enemies"
+  },
+  {
+   "id": "gems100",
+   "kind": "gemsSpent",
+   "target": 100,
+   "reward": 15,
+   "textKo": "강화에 보석 100개 사용",
+   "textEn": "Spend 100 gems on upgrades"
+  }
+ ]
+}

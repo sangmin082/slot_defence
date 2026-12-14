@@ -1,0 +1,20 @@
+{
+  "enemies": [
+    {"id": "goblin", "emoji": "👺", "hp": 60, "speed": 45, "gold": 3, "countWeight": 1, "flying": false, "shieldRatio": 0, "splitCount": 0, "regenPerSecond": 0, "boss": false, "scale": 1},
+    {"id": "wolf", "emoji": "🐺", "hp": 40, "speed": 70, "gold": 3, "countWeight": 1, "flying": false, "shieldRatio": 0, "splitCount": 0, "regenPerSecond": 0, "boss": false, "scale": 1},
+    {"id": "orc", "emoji": "👹", "hp": 160, "speed": 34, "gold": 4, "countWeight": 1, "flying": false, "shieldRatio": 0, "splitCount": 0, "regenPerSecond": 0, "boss": false, "scale": 1.15},
+    {"id": "bat", "emoji": "🦇", "hp": 55, "speed": 58, "gold": 3, "countWeight": 1, "flying": true, "shieldRatio": 0, "splitCount": 0, "regenPerSecond": 0, "boss": false, "scale": 1},
+    {"id": "turtle", "emoji": "🐢", "hp": 80, "speed": 32, "gold": 4, "countWeight": 1, "flying": false, "shieldRatio": 1.0, "splitCount": 0, "regenPerSecond": 0, "boss": false, "scale": 1.1},
+    {"id": "blob", "emoji": "🦠", "hp": 90, "speed": 40, "gold": 2, "countWeight": 1, "flying": false, "shieldRatio": 0, "splitInto": "spore", "splitCount": 2, "regenPerSecond": 0, "boss": false, "scale": 1.1},
+    {"id": "spore", "emoji": "🐛", "hp": 28, "speed": 60, "gold": 1, "countWeight": 1, "flying": false, "shieldRatio": 0, "splitCount": 0, "regenPerSecond": 0, "boss": false, "scale": 0.75},
+    {"id": "imp", "emoji": "👿", "hp": 70, "speed": 80, "gold": 3, "countWeight": 1, "flying": true, "shieldRatio": 0, "splitCount": 0, "regenPerSecond": 0, "boss": false, "scale": 0.95},
+    {"id": "ogre", "emoji": "👾", "hp": 900, "speed": 30, "gold": 6, "countWeight": 5, "flying": false, "shieldRatio": 0, "splitCount": 0, "regenPerSecond": 0, "boss": false, "scale": 1.5},
+    {"id": "bossOgreKing", "emoji": "👑", "hp": 3200, "speed": 26, "gold": 10, "countWeight": 10, "flying": false, "shieldRatio": 0, "splitCount": 0, "regenPerSecond": 0, "boss": true, "scale": 2.0},
+    {"id": "bossDemon", "emoji": "😈", "hp": 5200, "speed": 24, "gold": 12, "countWeight": 15, "flying": false, "shieldRatio": 0, "splitCount": 0, "regenPerSecond": 0, "boss": true, "scale": 2.3},
+    {"id": "bossWyvern", "emoji": "🐲", "hp": 4200, "speed": 30, "gold": 12, "countWeight": 12, "flying": true, "shieldRatio": 0, "splitCount": 0, "regenPerSecond": 0, "boss": true, "scale": 2.2},
+    {"id": "bossGolem", "emoji": "🗿", "hp": 3800, "speed": 22, "gold": 12, "countWeight": 12, "flying": false, "shieldRatio": 0.8, "splitCount": 0, "regenPerSecond": 0, "boss": true, "scale": 2.2},
+    {"id": "bossKraken", "emoji": "🦑", "hp": 4600, "speed": 24, "gold": 12, "countWeight": 12, "flying": false, "shieldRatio": 0, "splitInto": "blob", "splitCount": 6, "regenPerSecond": 0, "boss": true, "scale": 2.2},
+    {"id": "bossTroll", "emoji": "🧌", "hp": 4400, "speed": 24, "gold": 12, "countWeight": 12, "flying": false, "shieldRatio": 0, "splitCount": 0, "regenPerSecond": 0.025, "boss": true, "scale": 2.3},
+    {"id": "bossLich", "emoji": "☠️", "hp": 5600, "speed": 26, "gold": 14, "countWeight": 15, "flying": true, "shieldRatio": 0.5, "splitCount": 0, "regenPerSecond": 0.012, "boss": true, "scale": 2.3}
+  ]
+}

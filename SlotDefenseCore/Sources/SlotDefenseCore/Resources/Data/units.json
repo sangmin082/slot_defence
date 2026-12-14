@@ -1,0 +1,24 @@
+{
+  "units": [
+    {"id": "sword", "emoji": "⚔️", "nameKo": "검사", "nameEn": "Swordsman", "role": "melee", "mythic": false,
+     "damage": 30, "attackInterval": 0.8, "range": 140, "splashRadius": 0, "slowFactor": 1, "slowDuration": 0, "canHitFlying": false},
+    {"id": "archer", "emoji": "🏹", "nameKo": "궁수", "nameEn": "Archer", "role": "ranged", "mythic": false,
+     "damage": 14, "attackInterval": 0.5, "range": 230, "splashRadius": 0, "slowFactor": 1, "slowDuration": 0, "canHitFlying": true},
+    {"id": "mage", "emoji": "🔮", "nameKo": "마법사", "nameEn": "Mage", "role": "splash", "mythic": false,
+     "damage": 22, "attackInterval": 1.4, "range": 180, "splashRadius": 45, "slowFactor": 1, "slowDuration": 0, "canHitFlying": true},
+    {"id": "bomber", "emoji": "💣", "nameKo": "폭탄병", "nameEn": "Bomber", "role": "slowSplash", "mythic": false,
+     "damage": 14, "attackInterval": 1.2, "range": 170, "splashRadius": 40, "slowFactor": 0.6, "slowDuration": 1.5, "canHitFlying": true},
+    {"id": "dragon", "emoji": "🐉", "nameKo": "화염룡", "nameEn": "Flame Dragon", "role": "mythicNuke", "mythic": true, "unlockChapter": 1,
+     "damage": 26, "attackInterval": 1.2, "range": 230, "splashRadius": 55, "slowFactor": 1, "slowDuration": 0, "canHitFlying": true,
+     "skillInterval": 6, "skillPower": 0.8},
+    {"id": "angel", "emoji": "👼", "nameKo": "대천사", "nameEn": "Archangel", "role": "mythicBuff", "mythic": true, "unlockChapter": 2,
+     "damage": 22, "attackInterval": 0.55, "range": 250, "splashRadius": 0, "slowFactor": 1, "slowDuration": 0, "canHitFlying": true,
+     "skillPower": 0.3},
+    {"id": "chrono", "emoji": "⏳", "nameKo": "시간술사", "nameEn": "Chronomancer", "role": "mythicFreeze", "mythic": true, "unlockChapter": 4,
+     "damage": 18, "attackInterval": 0.9, "range": 220, "splashRadius": 50, "slowFactor": 0.5, "slowDuration": 2, "canHitFlying": true,
+     "skillInterval": 10, "skillPower": 2.0},
+    {"id": "reaper", "emoji": "💀", "nameKo": "사신", "nameEn": "Reaper", "role": "mythicExecute", "mythic": true, "unlockChapter": 6,
+     "damage": 42, "attackInterval": 0.7, "range": 210, "splashRadius": 0, "slowFactor": 1, "slowDuration": 0, "canHitFlying": true,
+     "skillPower": 0.2}
+  ]
+}

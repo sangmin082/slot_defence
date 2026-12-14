@@ -1,0 +1,11 @@
+{
+  "symbols": [
+    {"id": "sword", "emoji": "⚔️", "kind": "unit", "unitId": "sword", "weight": 20, "unlockChapter": 1},
+    {"id": "archer", "emoji": "🏹", "kind": "unit", "unitId": "archer", "weight": 20, "unlockChapter": 1},
+    {"id": "mage", "emoji": "🔮", "kind": "unit", "unitId": "mage", "weight": 18, "unlockChapter": 1},
+    {"id": "bomber", "emoji": "💣", "kind": "unit", "unitId": "bomber", "weight": 18, "unlockChapter": 1},
+    {"id": "coin", "emoji": "🪙", "kind": "coin", "weight": 14, "unlockChapter": 1},
+    {"id": "wild", "emoji": "⭐", "kind": "wild", "weight": 4, "unlockChapter": 1},
+    {"id": "seven", "emoji": "7", "kind": "seven", "weight": 3, "unlockChapter": 3}
+  ]
+}
