@@ -288,7 +288,7 @@ struct ShopView: View {
                             Button {
                                 Task { await iap.buyRemoveAds() }
                             } label: {
-                                Text(iap.removeAdsProduct.map { "구매 \($0.displayPrice)" } ?? String(localized: "구매"))
+                                Text(iap.removeAdsProduct.map { String(localized: "구매 \($0.displayPrice)") } ?? String(localized: "구매"))
                             }
                             .buttonStyle(GameButtonStyle())
                             .disabled(iap.isPurchasing)

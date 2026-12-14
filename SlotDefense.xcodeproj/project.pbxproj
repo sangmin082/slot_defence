@@ -35,6 +35,7 @@
 		9648FF78F1C1310852C4FE6A /* GameCenterManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B057926BBBA5BC1F6882BC5 /* GameCenterManager.swift */; };
 		97AE9747ECAE36CC1F22F088 /* GoogleUserMessagingPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = 5F23404702E81205F77B54D6 /* GoogleUserMessagingPlatform */; };
 		A287C1CC033982422537FED2 /* Textures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60E0608F87D3A56E4A762149 /* Textures.swift */; };
+		A6CE7859AF0A7BCF1DD0B522 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 7240668B27D9E13320A9EBAE /* Localizable.xcstrings */; };
 		B3914467D0874C024AA97CBD /* LobbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2F6A5C475B7FB5F0EAC5E2B /* LobbyView.swift */; };
 		B975F6D168CA419D3797CD6A /* button.wav in Resources */ = {isa = PBXBuildFile; fileRef = 22C4D8A0DA2A0F53E9DBC741 /* button.wav */; };
 		C3FC750FCD3BE006A4B308E2 /* AdManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A02A403DC36DE435035454E /* AdManager.swift */; };
@@ -82,6 +83,7 @@
 		5F573A67435327822A175A04 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
 		5FE758E14C636025A4F09748 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		60E0608F87D3A56E4A762149 /* Textures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Textures.swift; sourceTree = "<group>"; };
+		7240668B27D9E13320A9EBAE /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		764B6560D4192B62441E1B61 /* merge.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = merge.wav; sourceTree = "<group>"; };
 		7F43C6061AA75E69F9628DAE /* SaveManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveManager.swift; sourceTree = "<group>"; };
 		89C24567EE8733BA2DFEDD08 /* BattleSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattleSession.swift; sourceTree = "<group>"; };
@@ -247,6 +249,7 @@
 				74702F452FDF1C2E79DC497B /* Sounds */,
 				1CCBFC0D8BE63361E9605643 /* Assets.xcassets */,
 				0D7CD2B0A2498BBBF7F0A729 /* Info.plist */,
+				7240668B27D9E13320A9EBAE /* Localizable.xcstrings */,
 				CC7B3FAC48066FDB337CB255 /* PrivacyInfo.xcprivacy */,
 			);
 			path = Resources;
@@ -331,6 +334,7 @@
 			files = (
 				E24DB67987EAB19A0C0FCCE9 /* Assets.xcassets in Resources */,
 				FA93312A89D1753DE6D44009 /* InfoPlist.strings in Resources */,
+				A6CE7859AF0A7BCF1DD0B522 /* Localizable.xcstrings in Resources */,
 				5F95E89C13B6CC1DF3C2F100 /* PrivacyInfo.xcprivacy in Resources */,
 				92C5C55DB6E966DE81D59A1F /* bgm_battle.wav in Resources */,
 				0260C609E3B22EAE4C514156 /* bgm_lobby.wav in Resources */,

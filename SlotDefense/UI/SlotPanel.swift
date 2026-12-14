@@ -167,7 +167,7 @@ struct PityGauge: View {
 
     var body: some View {
         HStack(spacing: 6) {
-            Text(progress >= 1 ? "확정!" : "천장 \(left)")
+            Text(progress >= 1 ? String(localized: "확정!") : String(localized: "천장 \(left)"))
                 .font(.system(size: 11, weight: .heavy, design: .rounded))
                 .foregroundStyle(progress >= 1 ? Theme.gold : .white.opacity(0.75))
             ZStack(alignment: .leading) {

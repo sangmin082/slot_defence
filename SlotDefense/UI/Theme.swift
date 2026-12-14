@@ -31,7 +31,7 @@ enum Theme {
 /// 한국어/영어 선택 (데이터 JSON 의 nameKo/nameEn)
 enum Lang {
     static let isKorean: Bool = {
-        let code = Locale.preferredLanguages.first ?? "ko"
+        let code = Bundle.main.preferredLocalizations.first ?? "ko"
         return code.hasPrefix("ko")
     }()
 
