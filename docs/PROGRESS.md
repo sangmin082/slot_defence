@@ -10,7 +10,7 @@
 | 1 Core | ✅ | SeededRandom(SplitMix64), SlotMachine(WILD·HOLD·천장·봉인), PayoutResolver(WILD 전수 탐색 최적 판정), Grid, MergeRules, StageGenerator, StarRating, JSON 로더·검증. 테스트 58개 통과 |
 | 2 전투 | ✅ (기기 확인 필요) | BattleScene: 루프 경로, 스폰·이동, 가장 앞선 적 타겟, 투사체, 데미지 숫자(풀링), 릴 순차 정지 0.85초, 드래그 합성·롱프레스 판매, 적 카운터, 승패. 60fps(적 150마리)는 실기기 확인 필요 |
 | 3 진행·메타 | ✅ | 로비, 챕터/스테이지 맵(별·잠금), 결과 화면, 보석, 유닛·슬롯 강화, 저장/불러오기(버전·관대한 디코딩), 튜토리얼(1-1~1-3 손가락 가이드, 첫 스핀 3개 일치 확정) |
-| 4 밸런스 | 🔶 1차 튜닝 | `Tools/BalanceSim` CSV 리포트, `tune.py` 자동 튜닝(적정 강화 기준 챕터별 목표 클리어율). 결과는 아래 |
+| 4 밸런스 | ✅ 1차 튜닝 | `Tools/BalanceSim` CSV 리포트(스테이지당 시드 100), `tune.py` 자동 튜닝: Ch1~4 강화 0 기준 95→50%, Ch5~10 적정 강화 기준 70~80%. [balance_report.md](balance_report.md) |
 | 5 광고·IAP | ✅ (기기 확인 필요) | GoogleMobileAds 13 + UMP 3 + ATT(튜토리얼 후 1회), 보상형(부활·보상 2배·무료 스핀·데일리 추가)·전면(빈도 제한)·배너(메뉴만), 실패 시 버튼 숨김. StoreKit 2 광고 제거 + `.storekit` + 구매 복원 |
 | 6 모드·GC | ✅ | 무한 모드, 데일리(날짜 시드 → 같은 날 같은 슬롯 결과, 테스트로 확인), 일일 미션 3개, 리더보드 2개(App Store Connect 생성은 `scripts/asc.py`) |
 | 7 폴리싱 | ✅ (기기 확인 필요) | 등급 색 테두리, 777 잭팟 연출, 화면 흔들림, 햅틱, 효과음 14종·BGM 2곡(자체 합성), 설정 토글, 오브젝트 풀링. Instruments 누수 확인은 Mac 필요 |
