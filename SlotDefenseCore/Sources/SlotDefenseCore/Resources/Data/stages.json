@@ -95,7 +95,7 @@
    "nameEn": "Bat Cave",
    "feature": "flying",
    "waves": 19,
-   "hpMultiplier": 28.384,
+   "hpMultiplier": 23.895,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 15,
@@ -348,7 +348,7 @@
   {
    "chapter": 4,
    "stage": 15,
-   "hpScale": 0.478
+   "hpScale": 0.563
   },
   {
    "chapter": 5,
