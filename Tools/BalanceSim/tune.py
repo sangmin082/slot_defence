@@ -32,6 +32,7 @@ def main():
     p.add_argument("--chapters", default="1-10")
     p.add_argument("--span", type=float, default=2.0, help="현재 값의 1/span ~ span 배 범위에서 찾는다")
     p.add_argument("--iters", type=int, default=5)
+    p.add_argument("--out", default=None, help="결과 stages.json 경로 (기본: 원본 덮어쓰기)")
     a = p.parse_args()
     lo_c, hi_c = map(int, a.chapters.split("-"))
     tmp = pathlib.Path(tempfile.mkdtemp())
@@ -72,7 +73,7 @@ def main():
         normal, boss = set_scale(math.exp((lo + hi) / 2))
         print(f"ch{chapter}: hp {ch['hpMultiplier']} 15스테이지 배율 {ov['hpScale']} → 일반 {normal:.0%} 보스 {boss:.0%}", flush=True)
         # 원본에 반영
-        json.dump(stages, open(DATA / "stages.json", "w"), ensure_ascii=False, indent=1)
+        json.dump(stages, open(a.out or DATA / "stages.json", "w"), ensure_ascii=False, indent=1)
 
 if __name__ == "__main__":
     main()
