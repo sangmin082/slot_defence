@@ -155,7 +155,9 @@ In-app purchase (non-consumable): "광고 제거" (Remove Ads) in the "상점" (
 
 Ads: rewarded ads are always optional (revive, double reward, free spin, extra daily attempt). Interstitial ads appear at most once every 3 games, never before the 4th cleared stage. A small banner is shown on menu screens only (never during battle). Remove Ads removes interstitial and banner ads.
 
-Tracking: the App Tracking Transparency prompt is shown once after the tutorial is completed."""
+Tracking: the App Tracking Transparency prompt is shown once after the tutorial is completed.
+
+Other in-battle features: every few waves the battle pauses and offers a choice of 3 "blessings" (temporary in-run bonuses; tap one to continue). A once-per-day check-in popup on the home screen grants free gems (earned only, never sold)."""
 
 SCREENSHOT_DIR = ROOT / "docs" / "screenshots" / "iphone"
 STORE_SCREENSHOT_DIR = ROOT / "docs" / "screenshots" / "store"
