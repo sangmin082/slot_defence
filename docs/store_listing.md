@@ -58,8 +58,8 @@
 - 세로 화면 한 손 플레이, 한 판이 짧아 틈틈이 즐기기 좋아요
 
 ■ 운빨 + 전략
-- ⚔️ 검사, 🏹 궁수, 🔮 마법사, 💣 폭탄병 — 개성 넘치는 4종 유닛
-- ⭐ WILD와 🔴 럭키 세븐으로 짜릿한 역전의 한 방!
+- 검사, 궁수, 마법사, 폭탄병 — 개성 넘치는 4종 유닛
+- WILD와 럭키 세븐으로 짜릿한 역전의 한 방!
 - 6×3 칸을 어떻게 채우고 비울지가 승패를 가르는 핵심
 - 필드 위 적이 100마리를 넘으면 패배 — 끝까지 방심은 금물!
 
@@ -79,10 +79,10 @@
 - 캠페인: 10개 챕터 × 15스테이지, 총 150스테이지
 - 엔드리스 모드: 몇 웨이브까지 버틸 수 있을까? Game Center 리더보드에 도전!
 - 일일 도전: 매일 모두에게 같은 조건으로 주어지는 오늘의 도전, 점수 랭킹 경쟁
-- 일일 미션·출석 보상: 매일 미션을 깨고 출석해서 💎 보석 받기
+- 일일 미션·출석 보상: 매일 미션을 깨고 출석해서 보석 받기
 
 ■ 꾸준히 강해지는 재미
-- 💎 보석으로 유닛과 슬롯을 영구 강화
+- 보석으로 유닛과 슬롯을 영구 강화
 - 보석은 플레이로만 얻을 수 있어요 — 현금으로 팔지 않습니다
 
 ■ 부담 없이
@@ -142,8 +142,8 @@ Spin the 3-reel magic slot and the symbols you land summon Swordsmen, Archers, M
 - Portrait, one-handed play with short, snackable runs
 
 ■ LUCK MEETS STRATEGY
-- ⚔️ Swordsman, 🏹 Archer, 🔮 Mage, 💣 Bomber — four distinct unit types
-- ⭐ WILD and 🔴 Lucky Seven symbols for thrilling comebacks
+- Swordsman, Archer, Mage, Bomber — four distinct unit types
+- WILD and Lucky Seven symbols for thrilling comebacks
 - Managing your 6×3 grid is the key to victory
 - More than 100 enemies on the field and it's game over — stay sharp!
 
@@ -163,10 +163,10 @@ Spin the 3-reel magic slot and the symbols you land summon Swordsmen, Archers, M
 - Campaign: 10 chapters × 15 stages — 150 stages in total
 - Endless mode: how many waves can you survive? Compete on Game Center
 - Daily Challenge: the same date-based challenge for everyone, with a score leaderboard
-- Daily Missions & Check-in: clear missions and check in every day to earn 💎 gems
+- Daily Missions & Check-in: clear missions and check in every day to earn gems
 
 ■ GROW STRONGER
-- Spend 💎 gems on permanent unit and slot upgrades
+- Spend gems on permanent unit and slot upgrades
 - Gems are earned through play only — never sold for money
 
 ■ PLAY YOUR WAY
