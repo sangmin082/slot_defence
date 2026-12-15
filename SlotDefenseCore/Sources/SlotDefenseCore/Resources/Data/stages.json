@@ -37,7 +37,7 @@
    "nameEn": "Wolf Woods",
    "feature": "hold",
    "waves": 13,
-   "hpMultiplier": 20.685,
+   "hpMultiplier": 26.751,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.14,
    "enemiesPerWave": 13,
@@ -338,7 +338,7 @@
   {
    "chapter": 2,
    "stage": 15,
-   "hpScale": 0.522
+   "hpScale": 0.472
   },
   {
    "chapter": 3,

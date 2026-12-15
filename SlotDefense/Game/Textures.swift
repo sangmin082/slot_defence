@@ -37,7 +37,7 @@ enum Textures {
             string.draw(at: CGPoint(x: 2, y: 1))
         }
         let texture = SKTexture(image: image)
-        cache[key] = texture
+        if cached { cache[key] = texture }
         return texture
     }
 
@@ -54,7 +54,7 @@ enum Textures {
             UIBezierPath(ovalIn: rect).fill()
         }
         let texture = SKTexture(image: image)
-        if cached { cache[key] = texture }
+        cache[key] = texture
         return texture
     }
 
