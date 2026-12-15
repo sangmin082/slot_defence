@@ -115,9 +115,9 @@ struct ScreenshotMode {
         }
         if demo == "fever" {
             battle.debugStartFever()
-            battle.debugSetCombo(27)
             battle.debugSpawnGoldGoblin()
             for _ in 0..<Int(1.2 / Battle.tick) { battle.step() }
+            battle.debugSetCombo(27)
             session.holdBanner = true
             session.showBanner(String(localized: "황금 고블린 출현! 놓치지 마세요"), icon: "enemy_goldGoblin")
             // 피버가 끝나기 전에 장면을 멈춰 둔다
