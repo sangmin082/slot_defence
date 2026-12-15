@@ -1,0 +1,29 @@
+{
+  "fever": {
+    "maxPoints": 40,
+    "pointsNormal": 1,
+    "pointsElite": 4,
+    "pointsBoss": 12,
+    "duration": 8,
+    "attackSpeedMultiplier": 1.5,
+    "spinDiscount": 5
+  },
+  "synergy": [
+    {"count": 3, "damageBonus": 0.1},
+    {"count": 5, "damageBonus": 0.2},
+    {"count": 7, "damageBonus": 0.35}
+  ],
+  "goldGoblin": {
+    "enemyId": "goldGoblin",
+    "minWave": 3,
+    "chance": 0.3,
+    "goldBase": 40,
+    "goldPerWave": 6,
+    "delay": 4
+  },
+  "blessing": {
+    "firstWave": 3,
+    "every": 4,
+    "choices": 3
+  }
+}

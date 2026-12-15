@@ -22,6 +22,8 @@ public struct EnemyInstance: Identifiable, Sendable {
     public var splitCount: Int
     public var hpMultiplier: Double
     public var scale: Double
+    /// 이 거리를 넘으면 달아난다 (황금 고블린)
+    public var escapeDistance: Double?
 
     public var isAlive: Bool { hp > 0 }
     public var hpRatio: Double { maxHp > 0 ? max(0, hp / maxHp) : 0 }
@@ -66,6 +68,13 @@ public enum BattleEvent: Sendable {
     case revived
     case victory
     case defeat
+    /// 축복 3택1 제시 (UI 는 고를 때까지 멈춘다)
+    case blessingOffered([BlessingDef])
+    case blessingChosen(BlessingDef)
+    case feverStarted
+    case feverEnded
+    case goldGoblinAppeared(id: Int)
+    case enemyEscaped(id: Int)
 }
 
 public struct BattleStats: Sendable, Equatable {
@@ -82,6 +91,9 @@ public struct BattleStats: Sendable, Equatable {
     public var maxFieldRatio = 0.0
     public var wavesCleared = 0
     public var highestGrade = 1
+    public var fevers = 0
+    public var goldGoblinsCaught = 0
+    public var blessingsChosen = 0
 }
 
 public enum BattleActionError: Error, Equatable, Sendable {
@@ -133,6 +145,26 @@ public final class Battle {
     private var mergeRng: SeededRandom
     private var unitPositions: [Point]
     private var enemyPositions: [Point] = []
+    /// 축복·황금 고블린 전용 난수 (기존 전투 난수 순서를 흔들지 않도록 분리)
+    private var featureRng: SeededRandom
+    private var goblinTimer: Double?
+
+    // MARK: 축복·피버·조합 상태
+    public private(set) var blessingOffer: [BlessingDef] = []
+    public private(set) var chosenBlessings: [BlessingDef] = []
+    public private(set) var feverPoints: Double = 0
+    public private(set) var feverTimer: Double = 0
+    public var isFever: Bool { feverTimer > 0 }
+    public var feverRatio: Double {
+        let max = data.features.fever.maxPoints
+        return max > 0 ? min(1, feverPoints / max) : 0
+    }
+    private var blessingUnitDamage: [String: Double] = [:]
+    private var blessingAllDamage = 0.0
+    private var blessingSpeed = 0.0
+    private var blessingRange = 0.0
+    private var blessingKillGold = 0
+    private var synergyCache: [String: Double] = [:]
 
     public init(data: GameData, stage: StageDefinition, modifiers: BattleModifiers = BattleModifiers(), seed: UInt64) {
         self.data = data
@@ -148,6 +180,7 @@ public final class Battle {
         if case .daily(let daySeed) = stage.mode { battleSeed = daySeed } else { battleSeed = seed }
         rng = SeededRandom.derived(seed: battleSeed, stream: 2, index: 0)
         mergeRng = SeededRandom.derived(seed: battleSeed, stream: 3, index: 0)
+        featureRng = SeededRandom.derived(seed: battleSeed, stream: 4, index: 0)
         let symbolChapter = stage.isEndless ? data.chapterCount : stage.chapter
         slot = SlotMachine(data: data, seed: battleSeed, chapter: symbolChapter, coinBonus: modifiers.coinBonus,
                            spinDiscount: modifiers.spinDiscount, pityReduce: modifiers.pityReduce,
@@ -329,7 +362,10 @@ public final class Battle {
         time += dt
         waveElapsed += dt
         updateSpawns(dt)
+        updateGoblin(dt)
+        updateFever(dt)
         moveEnemies(dt)
+        removeEscaped()
         enemyPositions = enemies.map { path.position(at: $0.distance) }
         unitsAct(dt)
         removeDead()
@@ -356,6 +392,8 @@ public final class Battle {
         waveElapsed = 0
         slot.sealed = wave.sealedSymbol.map { [$0] } ?? []
         emit(.waveStarted(number: number, boss: wave.hasBoss, sealedSymbol: wave.sealedSymbol, speedUp: wave.isSpeedWave))
+        rollGoldGoblin(wave)
+        offerBlessingsIfDue(number)
     }
 
     private var isLastWave: Bool {
@@ -383,10 +421,147 @@ public final class Battle {
             gold: Int((Double(def.gold) * (currentWave?.goldMultiplier ?? 1)
                 * (entry.elite || def.boss ? rules.eliteGoldMultiplier : 1)).rounded()),
             regenPerSecond: def.regenPerSecond, boss: def.boss, elite: entry.elite,
-            splitInto: def.splitInto, splitCount: def.splitCount, hpMultiplier: entry.hpMultiplier, scale: def.scale)
+            splitInto: def.splitInto, splitCount: def.splitCount, hpMultiplier: entry.hpMultiplier, scale: def.scale,
+            escapeDistance: def.escapeAfterLaps.map { distance + $0 * path.perimeter })
         nextEnemyId += 1
         enemies.append(enemy)
         emit(.enemySpawned(id: enemy.id))
+    }
+
+    // MARK: - 황금 고블린
+
+    private func rollGoldGoblin(_ wave: WaveDefinition) {
+        let rules = data.features.goldGoblin
+        guard !wave.hasBoss, waveNumber >= rules.minWave, rules.chance > 0 else { return }
+        if featureRng.nextDouble() < rules.chance { goblinTimer = rules.delay }
+    }
+
+    private func updateGoblin(_ dt: Double) {
+        guard var timer = goblinTimer else { return }
+        timer -= dt
+        goblinTimer = timer
+        if timer <= 0 {
+            goblinTimer = nil
+            spawnGoldGoblin()
+        }
+    }
+
+    private func spawnGoldGoblin() {
+        let rules = data.features.goldGoblin
+        let hpMultiplier = currentWave?.spawns.first?.hpMultiplier ?? 1
+        spawn(SpawnEntry(enemyId: rules.enemyId, hpMultiplier: hpMultiplier), at: 0)
+        guard let index = enemies.indices.last else { return }
+        enemies[index].gold = rules.goldBase + rules.goldPerWave * waveNumber
+        emit(.goldGoblinAppeared(id: enemies[index].id))
+    }
+
+    private func removeEscaped() {
+        func escaping(_ enemy: EnemyInstance) -> Bool {
+            guard enemy.hp > 0, let limit = enemy.escapeDistance else { return false }
+            return enemy.distance >= limit
+        }
+        guard enemies.contains(where: escaping) else { return }
+        for enemy in enemies where escaping(enemy) { emit(.enemyEscaped(id: enemy.id)) }
+        enemies.removeAll(where: escaping)
+    }
+
+    // MARK: - 피버
+
+    private func addFever(_ enemy: EnemyInstance) {
+        let rules = data.features.fever
+        guard rules.maxPoints > 0, !isFever else { return }
+        feverPoints += enemy.boss ? rules.pointsBoss : (enemy.elite ? rules.pointsElite : rules.pointsNormal)
+        if feverPoints >= rules.maxPoints { startFever() }
+    }
+
+    private func startFever() {
+        let rules = data.features.fever
+        guard rules.maxPoints > 0, !isFever else { return }
+        feverPoints = rules.maxPoints
+        feverTimer = rules.duration
+        slot.spinDiscount += rules.spinDiscount
+        stats.fevers += 1
+        emit(.feverStarted)
+    }
+
+    private func updateFever(_ dt: Double) {
+        guard feverTimer > 0 else { return }
+        let rules = data.features.fever
+        feverTimer -= dt
+        feverPoints = rules.maxPoints * max(0, feverTimer / rules.duration)
+        if feverTimer <= 0 {
+            feverTimer = 0
+            feverPoints = 0
+            slot.spinDiscount -= rules.spinDiscount
+            emit(.feverEnded)
+        }
+    }
+
+    // MARK: - 축복
+
+    private func offerBlessingsIfDue(_ wave: Int) {
+        let schedule = data.features.blessing
+        guard schedule.firstWave > 0, wave >= schedule.firstWave,
+              (wave - schedule.firstWave) % schedule.every == 0, blessingOffer.isEmpty else { return }
+        let taken = Set(chosenBlessings.map(\.id))
+        var pool = data.blessings.filter { $0.stackable || !taken.contains($0.id) }
+        var offer: [BlessingDef] = []
+        while offer.count < schedule.choices, !pool.isEmpty {
+            let index = Int(featureRng.nextDouble() * Double(pool.count)) % pool.count
+            offer.append(pool.remove(at: index))
+        }
+        guard !offer.isEmpty else { return }
+        blessingOffer = offer
+        emit(.blessingOffered(offer))
+    }
+
+    /// 제시된 축복 중 하나를 고른다
+    @discardableResult
+    public func chooseBlessing(_ id: String) -> Bool {
+        guard let blessing = blessingOffer.first(where: { $0.id == id }) else { return false }
+        blessingOffer = []
+        chosenBlessings.append(blessing)
+        stats.blessingsChosen += 1
+        switch blessing.kind {
+        case .unitDamage:
+            if let unitId = blessing.unitId { blessingUnitDamage[unitId, default: 0] += blessing.value }
+        case .allDamage: blessingAllDamage += blessing.value
+        case .allSpeed: blessingSpeed += blessing.value
+        case .range: blessingRange += blessing.value
+        case .spinDiscount: slot.spinDiscount += Int(blessing.value)
+        case .gold: addGold(Int(blessing.value))
+        case .killGold: blessingKillGold += Int(blessing.value)
+        }
+        emit(.blessingChosen(blessing))
+        return true
+    }
+
+    /// 축복으로 오른 공격력 배율 (해당 유닛 + 전체)
+    public func blessingDamageMultiplier(for unitId: String) -> Double {
+        1 + (blessingUnitDamage[unitId] ?? 0) + blessingAllDamage
+    }
+
+    public var blessingSpeedMultiplier: Double { 1 + blessingSpeed }
+    public var blessingRangeMultiplier: Double { 1 + blessingRange }
+
+    // MARK: - 조합 보너스
+
+    /// 일반 유닛 종류별 마리 수
+    public var unitCounts: [String: Int] {
+        var counts: [String: Int] = [:]
+        for (_, unit) in grid.units where data.unit(unit.unitId)?.mythic == false {
+            counts[unit.unitId, default: 0] += 1
+        }
+        return counts
+    }
+
+    /// 조합 보너스 (공격력 +비율)
+    public func synergyBonus(for unitId: String) -> Double {
+        data.features.synergyBonus(count: unitCounts[unitId] ?? 0)
+    }
+
+    private func refreshSynergy() {
+        synergyCache = unitCounts.mapValues { data.features.synergyBonus(count: $0) }
     }
 
     private func moveEnemies(_ dt: Double) {
@@ -421,7 +596,9 @@ public final class Battle {
     }
 
     private func unitDamage(_ def: UnitDef, grade: Int) -> Double {
-        UnitStats.damage(def, grade: grade, rules: rules, damageMultiplier: modifiers.unitDamage[def.id] ?? 1)
+        let multiplier = (modifiers.unitDamage[def.id] ?? 1) * blessingDamageMultiplier(for: def.id)
+            * (1 + (synergyCache[def.id] ?? 0))
+        return UnitStats.damage(def, grade: grade, rules: rules, damageMultiplier: multiplier)
     }
 
     private func unitsAct(_ dt: Double) {
@@ -434,7 +611,8 @@ public final class Battle {
             }
             return
         }
-        let buff = attackSpeedBuff()
+        let buff = attackSpeedBuff() * blessingSpeedMultiplier * (isFever ? data.features.fever.attackSpeedMultiplier : 1)
+        refreshSynergy()
         for (cell, original) in grid.units {
             guard let def = data.unit(original.unitId) else { continue }
             var unit = original
@@ -468,7 +646,8 @@ public final class Battle {
 
     /// 사거리 안에서 가장 앞선(가장 멀리 이동한) 적
     private func findTarget(from position: Point, def: UnitDef) -> Int? {
-        let rangeSquared = def.range * def.range
+        let range = def.range * blessingRangeMultiplier
+        let rangeSquared = range * range
         var best: Int?
         var bestDistance = -Double.infinity
         for index in enemies.indices where enemies[index].hp > 0 {
@@ -554,8 +733,11 @@ public final class Battle {
         for enemy in enemies where enemy.hp <= 0 {
             stats.kills += 1
             if enemy.boss { stats.bossKills += 1 }
-            addGold(enemy.gold)
-            emit(.enemyKilled(id: enemy.id, position: path.position(at: enemy.distance), gold: enemy.gold,
+            if enemy.escapeDistance != nil { stats.goldGoblinsCaught += 1 }
+            let reward = enemy.gold + blessingKillGold
+            addGold(reward)
+            addFever(enemy)
+            emit(.enemyKilled(id: enemy.id, position: path.position(at: enemy.distance), gold: reward,
                               boss: enemy.boss))
             if let child = enemy.splitInto, enemy.splitCount > 0 {
                 for offset in 0..<enemy.splitCount {
@@ -577,7 +759,7 @@ public final class Battle {
             if spawnQueue.isEmpty {
                 if finalTimer == nil { finalTimer = rules.finalWaveTimeLimit }
                 finalTimer! -= dt
-                if enemies.isEmpty {
+                if enemies.isEmpty && goblinTimer == nil {
                     stats.wavesCleared = waveNumber
                     addGold(waveBonus())
                     status = .victory
@@ -614,6 +796,19 @@ public final class Battle {
     // MARK: - 디버그
 
     func setGoldForDebug(_ value: Int) { gold = max(0, value) }
+
+    func offerForDebug(_ offer: [BlessingDef]) {
+        blessingOffer = offer
+        emit(.blessingOffered(offer))
+    }
+
+    func spawnGoldGoblinForDebug() { spawnGoldGoblin() }
+
+    func startFeverForDebug() { startFever() }
+
+    func fillFeverForDebug(_ ratio: Double) {
+        feverPoints = data.features.fever.maxPoints * min(max(ratio, 0), 0.999)
+    }
 
     func placeForDebug(unitId: String, grade: Int, cell: Int?) -> Int? {
         let unit = UnitInstance(id: nextUnitId, unitId: unitId, grade: grade)

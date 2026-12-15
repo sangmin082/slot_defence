@@ -602,3 +602,153 @@ struct UnitStatsTests {
         #expect(UnitStats.compute(mage, grade: 0, rules: rules) == UnitStats.compute(mage, grade: 1, rules: rules))
     }
 }
+
+@Suite("Features")
+struct FeatureTests {
+    func stage(waves: Int, enemy: String = "goblin", count: Int = 3, boss: Bool = false) -> StageDefinition {
+        StageDefinition(
+            mode: .campaign(chapter: 1, stage: 1), chapter: 1, isBossStage: false, isChapterBoss: false,
+            waves: (1...waves).map { number in
+                WaveDefinition(number: number, spawns: Array(repeating: SpawnEntry(enemyId: enemy, hpMultiplier: 1), count: count),
+                               spawnInterval: 1, duration: 20, speedMultiplier: 1, goldMultiplier: 1, sealedSymbol: nil,
+                               hasBoss: boss, isSpeedWave: false)
+            },
+            endless: nil, seed: 1)
+    }
+
+    func runUntilWave(_ battle: Battle, _ wave: Int) {
+        var ticks = 0
+        while battle.waveNumber < wave && battle.status == .running && ticks < 60 * 600 { battle.step(); ticks += 1 }
+    }
+
+    @Test func dataLoads() {
+        #expect(gameData.features.fever.maxPoints > 0)
+        #expect(gameData.blessings.count >= gameData.features.blessing.choices)
+        #expect(gameData.enemy(gameData.features.goldGoblin.enemyId)?.countWeight == 0)
+    }
+
+    @Test func synergyTiers() {
+        let features = gameData.features
+        #expect(features.synergyBonus(count: 1) == 0)
+        let first = features.synergy.map(\.count).min()!
+        #expect(features.synergyBonus(count: first) > 0)
+        #expect(features.synergyBonus(count: 20) >= features.synergyBonus(count: first))
+        #expect(features.nextSynergyCount(after: 0) == first)
+    }
+
+    @Test func synergyCountsOnlySameUnit() {
+        let battle = Battle(data: gameData, stage: stage(waves: 2), seed: 1)
+        for _ in 0..<3 { battle.debugPlace(unitId: "archer", grade: 1) }
+        battle.debugPlace(unitId: "sword", grade: 1)
+        #expect(battle.unitCounts["archer"] == 3)
+        #expect(battle.synergyBonus(for: "archer") == gameData.features.synergyBonus(count: 3))
+        #expect(battle.synergyBonus(for: "sword") == 0)
+    }
+
+    @Test func blessingOfferedOnScheduleAndApplies() {
+        let schedule = gameData.features.blessing
+        let battle = Battle(data: gameData, stage: stage(waves: schedule.firstWave + 1), seed: 3)
+        battle.debugPlace(unitId: "archer", grade: 3)
+        runUntilWave(battle, schedule.firstWave - 1)
+        #expect(battle.blessingOffer.isEmpty)
+        runUntilWave(battle, schedule.firstWave)
+        #expect(battle.blessingOffer.count == schedule.choices)
+        #expect(Set(battle.blessingOffer.map(\.id)).count == schedule.choices)
+        #expect(!battle.chooseBlessing("nope"))
+        let pick = battle.blessingOffer[0]
+        let goldBefore = battle.gold
+        #expect(battle.chooseBlessing(pick.id))
+        #expect(battle.blessingOffer.isEmpty)
+        #expect(battle.chosenBlessings == [pick])
+        if pick.kind == .gold { #expect(battle.gold == goldBefore + Int(pick.value)) }
+    }
+
+    @Test func blessingEffects() {
+        let battle = Battle(data: gameData, stage: stage(waves: 4), seed: 3)
+        runUntilWave(battle, gameData.features.blessing.firstWave)
+        // 테스트를 위해 원하는 축복을 강제로 고른다
+        let cost = battle.slot.spinCost
+        battle.debugOfferBlessings(["warCry", "luckyCharm", "archerEye"])
+        #expect(battle.chooseBlessing("warCry"))
+        let war = gameData.blessing("warCry")!.value
+        let eye = gameData.blessing("archerEye")!.value
+        let charm = Int(gameData.blessing("luckyCharm")!.value)
+        #expect(abs(battle.blessingDamageMultiplier(for: "sword") - (1 + war)) < 1e-9)
+        battle.debugOfferBlessings(["archerEye"])
+        battle.chooseBlessing("archerEye")
+        #expect(abs(battle.blessingDamageMultiplier(for: "archer") - (1 + war + eye)) < 1e-9)
+        battle.debugOfferBlessings(["luckyCharm"])
+        battle.chooseBlessing("luckyCharm")
+        #expect(battle.slot.spinCost == max(1, cost - charm))
+    }
+
+    @Test func feverFillsAndEnds() {
+        let fever = gameData.features.fever
+        let battle = Battle(data: gameData, stage: stage(waves: 3, count: Int(fever.maxPoints) + 5), seed: 1)
+        battle.recordsEvents = true
+        for cell in 0..<6 { battle.debugPlace(unitId: "archer", grade: 4, cell: cell) }
+        let cost = battle.slot.spinCost
+        var started = false
+        var ticks = 0
+        while !started && ticks < 60 * 300 && battle.status == .running {
+            battle.step(); ticks += 1
+            if battle.drainEvents().contains(where: { if case .feverStarted = $0 { return true }; return false }) {
+                started = true
+            }
+        }
+        #expect(started)
+        #expect(battle.isFever)
+        #expect(battle.slot.spinCost == max(1, cost - fever.spinDiscount))
+        for _ in 0..<Int((fever.duration + 1) * 60) { battle.step() }
+        #expect(!battle.isFever)
+        #expect(battle.slot.spinCost == cost)
+        #expect(battle.stats.fevers == 1)
+    }
+
+    @Test func goldGoblinEscapesAfterOneLap() {
+        let rules = gameData.features.goldGoblin
+        let battle = Battle(data: gameData, stage: stage(waves: 1, count: 0), seed: 1)
+        battle.debugSpawnGoldGoblin()
+        let goblin = battle.enemies.first { $0.defId == rules.enemyId }
+        #expect(goblin != nil)
+        #expect(goblin?.gold == rules.goldBase + rules.goldPerWave * battle.waveNumber)
+        #expect(battle.fieldCount == 0)
+        _ = battle.drainEvents()
+        var escaped = false
+        for _ in 0..<(60 * 60) {
+            battle.step()
+            if battle.drainEvents().contains(where: { if case .enemyEscaped = $0 { return true }; return false }) {
+                escaped = true
+                break
+            }
+        }
+        #expect(escaped)
+        #expect(!battle.enemies.contains { $0.defId == rules.enemyId })
+    }
+
+    @Test func goldGoblinAppearsSometimes() {
+        let rules = gameData.features.goldGoblin
+        var seen = 0
+        for seed in 1...40 {
+            let battle = Battle(data: gameData, stage: stage(waves: rules.minWave + 2, count: 1), seed: UInt64(seed))
+            battle.debugPlace(unitId: "archer", grade: 3)
+            var ticks = 0
+            while battle.status == .running && ticks < 60 * 200 {
+                battle.step(); ticks += 1
+                if battle.drainEvents().contains(where: { if case .goldGoblinAppeared = $0 { return true }; return false }) {
+                    seen += 1
+                    break
+                }
+                if let pick = AutoPlayer.pickBlessing(battle) { battle.chooseBlessing(pick) }
+            }
+        }
+        #expect(seen > 0 && seen < 40)
+    }
+
+    @Test func autoPlayerPicksBlessing() {
+        let stage = StageGenerator(data: gameData).campaign(chapter: 1, stage: 5)
+        let battle = HeadlessRunner.run(data: gameData, stage: stage, modifiers: BattleModifiers(), seed: 11)
+        #expect(battle.stats.blessingsChosen >= 1)
+        #expect(battle.blessingOffer.isEmpty || battle.status != .running)
+    }
+}

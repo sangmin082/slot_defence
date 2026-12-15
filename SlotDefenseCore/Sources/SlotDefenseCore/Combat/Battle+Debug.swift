@@ -9,3 +9,19 @@ extension Battle {
         placeForDebug(unitId: unitId, grade: grade, cell: cell)
     }
 }
+
+extension Battle {
+    /// 테스트·스크린샷용: 원하는 축복을 제시한다
+    public func debugOfferBlessings(_ ids: [String]) {
+        offerForDebug(ids.compactMap { data.blessing($0) })
+    }
+
+    /// 테스트·스크린샷용: 황금 고블린을 바로 부른다
+    public func debugSpawnGoldGoblin() { spawnGoldGoblinForDebug() }
+
+    /// 스크린샷용: 피버 게이지를 채운다
+    public func debugFillFever(_ ratio: Double) { fillFeverForDebug(ratio) }
+
+    /// 스크린샷용: 피버를 바로 시작한다
+    public func debugStartFever() { startFeverForDebug() }
+}

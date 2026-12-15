@@ -405,6 +405,22 @@ def ic_sword_cross(d):
     sword(d, 45)
 
 
+@icon
+def ic_blessing(d):
+    # 양쪽 날개 + 가운데 빛나는 별 + 머리 위 고리
+    for side in (1, -1):
+        wing = ("M58 70 C40 46 18 44 6 52 C14 58 18 62 18 66 C10 68 6 74 6 80 C16 78 22 80 26 84 "
+                "C22 90 22 96 24 100 C38 92 50 84 58 76 Z")
+        tr = '' if side == 1 else ' transform="translate(128 0) scale(-1 1)"'
+        d.add(f'<g{tr}><path d="{wing}" fill="#fff"/>'
+              f'<path d="M22 70 C32 70 42 72 50 76 M28 88 C36 84 44 80 52 78" fill="none" stroke="{STEEL_S}" stroke-width="3"/></g>')
+    d.add(f'<ellipse cx="64" cy="18" rx="22" ry="7" fill="none" stroke="{GOLD}" stroke-width="7"/>')
+    d.add(f'<ellipse cx="64" cy="18" rx="22" ry="7" fill="none" stroke="{GOLD_H}" stroke-width="2.5"/>')
+    star = "M64 30 L75 56 L103 58 L81 76 L88 104 L64 88 L40 104 L47 76 L25 58 L53 56 Z"
+    d.shaded(f'path d="{star}"', GOLD_H, GOLD)
+    d.hl("M52 62 L58 50", 5, .7)
+
+
 def build():
     for name, fn in ICONS.items():
         d = Doc(prefix=name.split("_", 1)[1][:4])

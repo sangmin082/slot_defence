@@ -1,0 +1,14 @@
+{
+  "blessings": [
+    {"id": "swordEdge", "nameKo": "검사의 칼날", "nameEn": "Keen Blades", "kind": "unitDamage", "value": 0.35, "unitId": "sword", "stackable": true},
+    {"id": "archerEye", "nameKo": "매의 눈", "nameEn": "Hawk Eye", "kind": "unitDamage", "value": 0.35, "unitId": "archer", "stackable": true},
+    {"id": "mageFocus", "nameKo": "마력 집중", "nameEn": "Arcane Focus", "kind": "unitDamage", "value": 0.35, "unitId": "mage", "stackable": true},
+    {"id": "bomberPowder", "nameKo": "특제 화약", "nameEn": "Special Powder", "kind": "unitDamage", "value": 0.35, "unitId": "bomber", "stackable": true},
+    {"id": "warCry", "nameKo": "전투의 함성", "nameEn": "War Cry", "kind": "allDamage", "value": 0.15, "stackable": true},
+    {"id": "swiftWind", "nameKo": "질풍", "nameEn": "Swift Wind", "kind": "allSpeed", "value": 0.12, "stackable": true},
+    {"id": "farSight", "nameKo": "천리안", "nameEn": "Far Sight", "kind": "range", "value": 0.15, "stackable": false},
+    {"id": "luckyCharm", "nameKo": "행운의 부적", "nameEn": "Lucky Charm", "kind": "spinDiscount", "value": 3, "stackable": true},
+    {"id": "treasure", "nameKo": "보물 상자", "nameEn": "Treasure Chest", "kind": "gold", "value": 150, "stackable": true},
+    {"id": "bounty", "nameKo": "현상금", "nameEn": "Bounty", "kind": "killGold", "value": 1, "stackable": false}
+  ]
+}

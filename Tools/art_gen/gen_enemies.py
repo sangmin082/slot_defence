@@ -688,7 +688,36 @@ def boss_lich():
     p.write()
 
 
-ALL = [wolf, orc, bat, turtle, blob, spore, imp, ogre, boss_ogre_king, boss_demon, boss_wyvern,
+def gold_goblin():
+    """황금 고블린: 고블린을 금빛으로 칠하고 보물 자루와 반짝임을 더한다 (동전 그림 없음)."""
+    src = (OUT / "enemy_goblin.svg").read_text()
+    src = (src.replace("#7BBE4A", "#FFD45E").replace("#4F8A2E", "#D99A1E")
+              .replace("#B5733F", "#8A5CD6").replace("#7E4A25", "#5E3AA0"))
+    head, tail = src.split("<g ", 1)
+    sack = (
+        '<g stroke="#2A1D2E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">'
+        # 등에 멘 보물 자루
+        '<path d="M92 118 C84 104 88 88 100 84 L106 78 L114 84 C126 92 128 108 120 120 Z" fill="#C98A4B"/>'
+        '<path d="M114 90 C124 98 126 110 120 120 L108 120 C116 110 118 100 114 90 Z" fill="#9A6230" stroke="none"/>'
+        '<path d="M92 118 C84 104 88 88 100 84 L106 78 L114 84 C126 92 128 108 120 120 Z" fill="none"/>'
+        '<path d="M99 84 Q107 89 115 84" fill="none" stroke-width="4"/>'
+        '<path d="M100 98 L106 92 L112 98 L106 104 Z" fill="#FFE08A" stroke-width="3"/>'
+        '</g>')
+    sparkle = ('<path d="M{x} {y0} Q{x1} {y1} {x2} {y} Q{x1} {y3} {x} {y4} Q{xm} {y3} {xn} {y} Q{xm} {y1} {x} {y0} Z" '
+               'fill="#FFF6C8" stroke="#C7821F" stroke-width="2.5" stroke-linejoin="round"/>')
+    stars = ""
+    for x, y, r in ((18, 24, 9), (112, 18, 7), (12, 96, 6)):
+        stars += sparkle.format(x=x, y=y, y0=y - r, y4=y + r, x1=x + r * .25, x2=x + r, y1=y - r * .25,
+                                y3=y + r * .25, xm=x - r * .25, xn=x - r)
+    crown = ('<path d="M48 30 L46 14 L56 22 L64 10 L72 22 L82 14 L80 30 Z" fill="#FFE08A" stroke="#2A1D2E" '
+             'stroke-width="4" stroke-linejoin="round"/>'
+             '<circle cx="64" cy="24" r="3" fill="#E0483E" stroke="#2A1D2E" stroke-width="2"/>')
+    body = "<g " + tail
+    out = head + sack + body.replace("</svg>", crown + stars + "</svg>")
+    (OUT / "enemy_goldGoblin.svg").write_text(out)
+
+
+ALL = [gold_goblin, wolf, orc, bat, turtle, blob, spore, imp, ogre, boss_ogre_king, boss_demon, boss_wyvern,
        boss_golem, boss_kraken, boss_troll, boss_lich]
 
 if __name__ == "__main__":

@@ -22,6 +22,10 @@ struct BattleView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.ink, lineWidth: 3.5))
                         .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.ink).offset(y: 4))
+                        .overlay {
+                            if session.hud.isFever { FeverGlow().transition(.opacity) }
+                        }
+                        .animation(.easeOut(duration: 0.3), value: session.hud.isFever)
                 }
                 if let banner = session.banner {
                     HStack(spacing: 8) {
@@ -62,6 +66,14 @@ struct BattleView: View {
         .overlay {
             if session.paused && session.outcome == nil && !session.showDefeatPrompt && pauseMenuVisible {
                 PauseMenu(session: session, resume: { pauseMenuVisible = false; session.paused = false })
+            }
+        }
+        .overlay {
+            if !session.blessingOffer.isEmpty && session.outcome == nil {
+                BlessingPicker(wave: max(1, session.hud.wave - 1), offer: session.blessingOffer) { blessing in
+                    session.chooseBlessing(blessing)
+                }
+                .transition(.opacity)
             }
         }
         .overlay {
@@ -163,6 +175,13 @@ struct TopHUD: View {
                 .accessibilityLabel(Text("배속"))
             }
             EnemyCounter(count: hud.fieldCount, limit: hud.limit)
+            HStack(spacing: 8) {
+                FeverBar(ratio: hud.fever, active: hud.isFever)
+                if !hud.synergies.isEmpty {
+                    SynergyChips(chips: hud.synergies)
+                }
+            }
+            .frame(height: 22)
         }
         .padding(.horizontal, 12)
     }

@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "ko",
   "strings": {
+    "%@ 공격력 +%lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ attack +%lld%%"
+          }
+        }
+      }
+    },
     "%@ 능력치 보기": {
       "localizations": {
         "en": {
@@ -67,6 +77,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "777 Jackpot! Mythic summon!"
+          }
+        }
+      }
+    },
+    "FEVER!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FEVER!"
           }
         }
       }
@@ -177,6 +197,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Collect 3 of the same unit and grade. Keep SPINning!"
+          }
+        }
+      }
+    },
+    "같은 유닛을 3마리 이상 모으면 조합 보너스! 적을 처치해 불꽃 게이지를 채우면 피버 타임!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Field 3+ of the same unit for a squad bonus! Fill the flame gauge by defeating enemies to trigger Fever time!"
           }
         }
       }
@@ -691,6 +721,36 @@
         }
       }
     },
+    "모든 유닛 공격 속도 +%lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All units attack speed +%lld%%"
+          }
+        }
+      }
+    },
+    "모든 유닛 공격력 +%lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All units attack +%lld%%"
+          }
+        }
+      }
+    },
+    "모든 유닛 사거리 +%lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All units range +%lld%%"
+          }
+        }
+      }
+    },
     "무료": {
       "localizations": {
         "en": {
@@ -1027,6 +1087,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "New: Lucky 7 — 777 summons a Mythic"
+          }
+        }
+      }
+    },
+    "선택": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick"
           }
         }
       }
@@ -1391,6 +1461,16 @@
         }
       }
     },
+    "웨이브 %lld 돌파 보상 · 이번 판 동안 유지돼요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wave %lld reward · lasts for this battle"
+          }
+        }
+      }
+    },
     "웨이브 %lld/%lld": {
       "localizations": {
         "en": {
@@ -1521,6 +1601,16 @@
         }
       }
     },
+    "적 처치 골드 +%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld gold per kill"
+          }
+        }
+      }
+    },
     "전면 광고와 배너가 사라지고, 무료 스핀을 스테이지마다 1회 광고 없이 받아요. 부활·보상 2배 같은 선택형 광고는 그대로 쓸 수 있어요.": {
       "localizations": {
         "en": {
@@ -1547,6 +1637,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Info"
+          }
+        }
+      }
+    },
+    "조합 보너스": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Squad bonus"
+          }
+        }
+      }
+    },
+    "즉시 %lld 골드": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld gold right now"
           }
         }
       }
@@ -1751,6 +1861,26 @@
         }
       }
     },
+    "축복: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blessing: %@"
+          }
+        }
+      }
+    },
+    "축복을 하나 고르세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a blessing"
+          }
+        }
+      }
+    },
     "취소": {
       "localizations": {
         "en": {
@@ -1861,6 +1991,36 @@
         }
       }
     },
+    "피버 게이지 %lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fever gauge %lld%%"
+          }
+        }
+      }
+    },
+    "피버 타임": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fever time"
+          }
+        }
+      }
+    },
+    "피버 타임! 공격 속도 UP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fever time! Attack speed up"
+          }
+        }
+      }
+    },
     "필드의 적 %lld / %lld": {
       "localizations": {
         "en": {
@@ -1927,6 +2087,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Locked in!"
+          }
+        }
+      }
+    },
+    "황금 고블린 처치! +%lld 골드": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Golden Goblin caught! +%lld gold"
+          }
+        }
+      }
+    },
+    "황금 고블린 출현! 놓치지 마세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Golden Goblin! Don't let it escape"
+          }
+        }
+      }
+    },
+    "황금 고블린이 달아났어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Golden Goblin got away"
           }
         }
       }

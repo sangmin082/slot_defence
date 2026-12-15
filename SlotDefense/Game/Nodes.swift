@@ -203,6 +203,8 @@ final class UnitNode: SKNode {
 final class EnemyNode: SKNode {
     let body = SKSpriteNode()
     private let shadow = SKSpriteNode()
+    /// 황금 고블린의 금빛 후광
+    private let aura = SKSpriteNode()
     let barBack = SKSpriteNode(color: UIColor(Theme.ink), size: CGSize(width: 20, height: 4))
     let barFill = SKSpriteNode(color: .green, size: CGSize(width: 20, height: 3))
     let shieldFill = SKSpriteNode(color: UIColor(red: 0.4, green: 0.75, blue: 1, alpha: 1), size: CGSize(width: 20, height: 2.5))
@@ -231,6 +233,13 @@ final class EnemyNode: SKNode {
         shadow.zPosition = 0
         shadow.alpha = 0.28
         addChild(shadow)
+        aura.texture = Textures.glow()
+        aura.color = UIColor(Theme.gold)
+        aura.colorBlendFactor = 1
+        aura.blendMode = .add
+        aura.zPosition = 0.5
+        aura.isHidden = true
+        addChild(aura)
         body.anchorPoint = CGPoint(x: 0.5, y: 0.08)
         body.zPosition = 1
         addChild(body)
@@ -269,6 +278,15 @@ final class EnemyNode: SKNode {
         barFill.position = CGPoint(x: -barWidth / 2, y: barY)
         shieldFill.position = CGPoint(x: -barWidth / 2, y: barY + 4)
         shieldFill.isHidden = enemy.maxShield <= 0
+        let golden = enemy.escapeDistance != nil
+        aura.isHidden = !golden
+        aura.removeAllActions()
+        if golden {
+            aura.size = CGSize(width: size * 3, height: size * 3)
+            aura.position = CGPoint(x: 0, y: footY + size * 0.7)
+            aura.alpha = 0.55
+            aura.run(.repeatForever(.sequence([.fadeAlpha(to: 0.25, duration: 0.35), .fadeAlpha(to: 0.6, duration: 0.35)])))
+        }
         lastRatio = -1
         lastShield = -1
         // 작은 적은 종종걸음, 큰 적은 쿵쿵

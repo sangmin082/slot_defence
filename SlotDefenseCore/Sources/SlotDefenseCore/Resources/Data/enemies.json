@@ -1,5 +1,6 @@
 {
   "enemies": [
+    {"id": "goldGoblin", "emoji": "💰", "hp": 260, "speed": 95, "gold": 0, "countWeight": 0, "flying": false, "shieldRatio": 0, "splitCount": 0, "regenPerSecond": 0, "boss": false, "scale": 1.05, "escapeAfterLaps": 1},
     {"id": "goblin", "emoji": "👺", "hp": 60, "speed": 45, "gold": 3, "countWeight": 1, "flying": false, "shieldRatio": 0, "splitCount": 0, "regenPerSecond": 0, "boss": false, "scale": 1},
     {"id": "wolf", "emoji": "🐺", "hp": 40, "speed": 70, "gold": 3, "countWeight": 1, "flying": false, "shieldRatio": 0, "splitCount": 0, "regenPerSecond": 0, "boss": false, "scale": 1},
     {"id": "orc", "emoji": "👹", "hp": 160, "speed": 34, "gold": 4, "countWeight": 1, "flying": false, "shieldRatio": 0, "splitCount": 0, "regenPerSecond": 0, "boss": false, "scale": 1.15},

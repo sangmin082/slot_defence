@@ -8,7 +8,7 @@
    "nameEn": "Meadow",
    "feature": "basic",
    "waves": 10,
-   "hpMultiplier": 11.741,
+   "hpMultiplier": 16.22,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.14,
    "enemiesPerWave": 12,
@@ -37,7 +37,7 @@
    "nameEn": "Wolf Woods",
    "feature": "hold",
    "waves": 13,
-   "hpMultiplier": 14.119,
+   "hpMultiplier": 20.685,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.14,
    "enemiesPerWave": 13,
@@ -333,12 +333,12 @@
   {
    "chapter": 1,
    "stage": 15,
-   "hpScale": 0.599
+   "hpScale": 0.638
   },
   {
    "chapter": 2,
    "stage": 15,
-   "hpScale": 0.49
+   "hpScale": 0.522
   },
   {
    "chapter": 3,

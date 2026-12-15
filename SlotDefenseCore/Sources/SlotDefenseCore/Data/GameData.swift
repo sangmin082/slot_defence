@@ -69,6 +69,8 @@ public struct EnemyDef: Codable, Sendable, Identifiable, Equatable {
     public var regenPerSecond: Double
     public var boss: Bool
     public var scale: Double
+    /// 몇 바퀴 돈 뒤 달아나는지 (황금 고블린). nil 이면 계속 돈다.
+    public var escapeAfterLaps: Double?
 }
 
 // MARK: - 규칙(전역 수치)
@@ -256,9 +258,14 @@ public struct GameData: Sendable {
     public var stages: StageTable
     public var upgrades: UpgradeTable
     public var missions: MissionTable
+    public var features: FeatureRules
+    public var blessings: [BlessingDef]
 
     public init(rules: GameRules, units: [UnitDef], symbols: [SymbolDef], enemies: [EnemyDef],
-                stages: StageTable, upgrades: UpgradeTable, missions: MissionTable) {
+                stages: StageTable, upgrades: UpgradeTable, missions: MissionTable,
+                features: FeatureRules, blessings: [BlessingDef]) {
+        self.features = features
+        self.blessings = blessings
         self.rules = rules
         self.units = units
         self.symbols = symbols
@@ -271,6 +278,7 @@ public struct GameData: Sendable {
     public func unit(_ id: String) -> UnitDef? { units.first { $0.id == id } }
     public func enemy(_ id: String) -> EnemyDef? { enemies.first { $0.id == id } }
     public func symbol(_ id: String) -> SymbolDef? { symbols.first { $0.id == id } }
+    public func blessing(_ id: String) -> BlessingDef? { blessings.first { $0.id == id } }
     public var baseUnits: [UnitDef] { units.filter { !$0.mythic } }
     public var mythicUnits: [UnitDef] { units.filter { $0.mythic } }
     public func chapter(_ number: Int) -> ChapterParams {
@@ -296,6 +304,7 @@ extension GameData {
     private struct UnitsFile: Codable { var units: [UnitDef] }
     private struct SymbolsFile: Codable { var symbols: [SymbolDef] }
     private struct EnemiesFile: Codable { var enemies: [EnemyDef] }
+    private struct BlessingsFile: Codable { var blessings: [BlessingDef] }
 
     /// 패키지에 들어 있는 기본 데이터
     public static func bundled() throws -> GameData {
@@ -323,7 +332,9 @@ extension GameData {
             enemies: try read("enemies.json", as: EnemiesFile.self).enemies,
             stages: try read("stages.json", as: StageTable.self),
             upgrades: try read("upgrades.json", as: UpgradeTable.self),
-            missions: try read("missions.json", as: MissionTable.self)
+            missions: try read("missions.json", as: MissionTable.self),
+            features: try read("features.json", as: FeatureRules.self),
+            blessings: try read("blessings.json", as: BlessingsFile.self).blessings
         )
         try game.validate()
         return game
@@ -348,6 +359,17 @@ extension GameData {
         }
         if rules.gradeDamageMultiplier.count < rules.maxGrade || rules.sellRefund.count < rules.maxGrade {
             throw GameDataError.invalid("등급별 배율 개수가 부족합니다")
+        }
+        if enemy(features.goldGoblin.enemyId) == nil {
+            throw GameDataError.invalid("황금 고블린 \(features.goldGoblin.enemyId) 이 없습니다")
+        }
+        for blessing in blessings {
+            if blessing.kind == .unitDamage, blessing.unitId.flatMap(unit) == nil {
+                throw GameDataError.invalid("축복 \(blessing.id) 의 유닛이 없습니다")
+            }
+        }
+        if features.blessing.firstWave > 0 && (features.blessing.every < 1 || features.blessing.choices < 1) {
+            throw GameDataError.invalid("축복 일정이 잘못되었습니다")
         }
         if unit(rules.tutorialFirstSpinUnit) == nil {
             throw GameDataError.invalid("튜토리얼 유닛이 없습니다")

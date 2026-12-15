@@ -19,6 +19,19 @@ struct HUDState: Equatable {
     var finalTimer: Int?
     var sealedSymbol: String?
     var waveTimer = 0
+    /// 피버 게이지 (0~1, 2% 단위로 반올림해 발행 횟수를 줄인다)
+    var fever = 0.0
+    var isFever = false
+    var synergies: [SynergyChip] = []
+}
+
+/// 조합 보너스 칩: 같은 유닛 수와 현재 보너스
+struct SynergyChip: Equatable, Identifiable {
+    var unitId: String
+    var count: Int
+    var bonus: Double
+    var next: Int?
+    var id: String { unitId }
 }
 
 enum TutorialStep: Int {
@@ -49,6 +62,8 @@ final class BattleSession: ObservableObject {
     @Published var showDefeatPrompt = false
     @Published var tutorial: TutorialStep = .none
     @Published private(set) var stageTip: String?
+    /// 고를 축복 (비어 있지 않으면 전투가 멈춘다)
+    @Published private(set) var blessingOffer: [BlessingDef] = []
 
     private var finished = false
 
@@ -66,7 +81,8 @@ final class BattleSession: ObservableObject {
     }
 
     static func tip(chapter: Int, stage: Int, app: AppState) -> String? {
-        guard stage == 1 || (chapter == 1 && stage <= 3) else { return nil }
+        guard stage == 1 || (chapter == 1 && stage <= 4) else { return nil }
+        if chapter == 1 && stage == 4 { return String(localized: "같은 유닛을 3마리 이상 모으면 조합 보너스! 적을 처치해 불꽃 게이지를 채우면 피버 타임!") }
         if chapter == 1 && stage == 2 { return String(localized: "유닛을 길게 누르면 합성할 수 있는 짝이 빛나요. 필요 없는 유닛은 판매해 골드로!") }
         if chapter == 1 && stage == 3 { return String(localized: "15번 안에 3개 일치가 안 나오면 다음 스핀은 3개 일치 확정! 게이지를 확인하세요.") }
         switch app.data.chapter(chapter).feature {
@@ -89,6 +105,13 @@ final class BattleSession: ObservableObject {
         guard !paused else { return }
         battle.advance(by: dt * speed)
         refreshHUD()
+        if !battle.blessingOffer.isEmpty && blessingOffer.isEmpty && battle.status == .running {
+            Haptics.success()
+            AudioManager.shared.play(.merge, volume: 0.7)
+            selectedCell = nil
+            paused = true
+            withAnimation(.spring(response: 0.35)) { blessingOffer = battle.blessingOffer }
+        }
         if battle.status != .running && !finished {
             handleEnd()
         }
@@ -112,7 +135,34 @@ final class BattleSession: ObservableObject {
         next.finalTimer = battle.finalTimer.map { max(0, Int($0.rounded(.up))) }
         next.sealedSymbol = battle.currentWave?.sealedSymbol
         next.waveTimer = max(0, Int(battle.waveTimer.rounded(.up)))
+        next.fever = (battle.feverRatio * 50).rounded() / 50
+        next.isFever = battle.isFever
+        let features = battle.data.features
+        next.synergies = battle.unitCounts
+            .filter { $0.value >= 2 }
+            .map { SynergyChip(unitId: $0.key, count: $0.value, bonus: features.synergyBonus(count: $0.value),
+                               next: features.nextSynergyCount(after: $0.value)) }
+            .sorted { ($0.count, $0.unitId) > ($1.count, $1.unitId) }
         if next != hud { hud = next }
+    }
+
+    // MARK: - 축복
+
+    func chooseBlessing(_ blessing: BlessingDef) {
+        guard battle.chooseBlessing(blessing.id) else { return }
+        Haptics.success()
+        AudioManager.shared.play(.jackpot, volume: 0.5)
+        withAnimation(.easeOut(duration: 0.2)) { blessingOffer = [] }
+        showBanner(String(localized: "축복: \(BlessingText.name(blessing))"), icon: "ic_blessing")
+        paused = false
+        refreshHUD()
+    }
+
+    /// 스크린샷 모드: 축복 선택 화면
+    func debugShowBlessings(_ ids: [String]) {
+        battle.debugOfferBlessings(ids)
+        paused = true
+        blessingOffer = battle.blessingOffer
     }
 
     // MARK: - 슬롯

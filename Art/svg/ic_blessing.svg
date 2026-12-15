@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs><clipPath id="bles1"><path d="M64 30 L75 56 L103 58 L81 76 L88 104 L64 88 L40 104 L47 76 L25 58 L53 56 Z"/></clipPath></defs>
+  <g stroke="#2A1D2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <g><path d="M58 70 C40 46 18 44 6 52 C14 58 18 62 18 66 C10 68 6 74 6 80 C16 78 22 80 26 84 C22 90 22 96 24 100 C38 92 50 84 58 76 Z" fill="#fff"/><path d="M22 70 C32 70 42 72 50 76 M28 88 C36 84 44 80 52 78" fill="none" stroke="#8E9BA8" stroke-width="3"/></g>
+    <g transform="translate(128 0) scale(-1 1)"><path d="M58 70 C40 46 18 44 6 52 C14 58 18 62 18 66 C10 68 6 74 6 80 C16 78 22 80 26 84 C22 90 22 96 24 100 C38 92 50 84 58 76 Z" fill="#fff"/><path d="M22 70 C32 70 42 72 50 76 M28 88 C36 84 44 80 52 78" fill="none" stroke="#8E9BA8" stroke-width="3"/></g>
+    <ellipse cx="64" cy="18" rx="22" ry="7" fill="none" stroke="#F2B53B" stroke-width="7"/>
+    <ellipse cx="64" cy="18" rx="22" ry="7" fill="none" stroke="#FFE08A" stroke-width="2.5"/>
+    <path d="M64 30 L75 56 L103 58 L81 76 L88 104 L64 88 L40 104 L47 76 L25 58 L53 56 Z" fill="#F2B53B" stroke="none"/>
+    <g clip-path="url(#bles1)"><g transform="translate(-9 -9)"><path d="M64 30 L75 56 L103 58 L81 76 L88 104 L64 88 L40 104 L47 76 L25 58 L53 56 Z" fill="#FFE08A" stroke="none"/></g></g>
+    <path d="M64 30 L75 56 L103 58 L81 76 L88 104 L64 88 L40 104 L47 76 L25 58 L53 56 Z" fill="none"/>
+    <path d="M52 62 L58 50" stroke="#fff" stroke-width="5" fill="none" opacity="0.7"/>
+  </g>
+</svg>

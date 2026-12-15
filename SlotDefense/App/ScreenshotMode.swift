@@ -3,7 +3,7 @@ import SwiftUI
 
 /// 스토어 스크린샷용 디버그 모드: `-screenshot <장면>` 인자로 실행하면 원하는 상황을 바로 연출한다.
 /// 저장 데이터는 건드리지 않고(데모 데이터 사용), 광고도 쓰지 않는다.
-/// 장면: lobby, stagemap, upgrade, shop, missions, battle, merge, jackpot, boss
+/// 장면: lobby, stagemap, upgrade, unitinfo, shop, missions, battle, merge, jackpot, boss, blessing, fever
 struct ScreenshotMode {
     let scene: String
 
@@ -50,7 +50,7 @@ struct ScreenshotMode {
             app.route = .upgrade
         case "shop": app.route = .shop
         case "missions": app.route = .missions
-        case "battle", "merge", "jackpot", "boss":
+        case "battle", "merge", "jackpot", "boss", "blessing", "fever":
             let stage = scene == "boss" ? app.generator.campaign(chapter: 4, stage: 5) : app.generator.campaign(chapter: 4, stage: 7)
             app.route = .battle(BattleConfig(stage: stage, seed: 2026, demo: scene))
             AudioManager.shared.playMusic(.battle)
@@ -99,6 +99,24 @@ struct ScreenshotMode {
         }
         if demo == "jackpot" {
             session.debugShowJackpot()
+        }
+        if demo == "battle" {
+            battle.debugFillFever(0.65)
+        }
+        if demo == "blessing" {
+            // 장면이 한 번 그려진 뒤 띄운다 (바로 멈추면 유닛이 그려지지 않는다)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
+                session.debugShowBlessings(["archerEye", "warCry", "luckyCharm"])
+            }
+        }
+        if demo == "fever" {
+            battle.debugStartFever()
+            battle.debugSpawnGoldGoblin()
+            for _ in 0..<Int(1.2 / Battle.tick) { battle.step() }
+            session.holdBanner = true
+            session.showBanner(String(localized: "황금 고블린 출현! 놓치지 마세요"), icon: "enemy_goldGoblin")
+            // 피버가 끝나기 전에 장면을 멈춰 둔다
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { session.paused = true }
         }
         _ = battle.drainEvents()
         session.refreshHUD()

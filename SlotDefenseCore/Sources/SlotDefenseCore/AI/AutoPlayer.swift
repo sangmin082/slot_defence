@@ -24,6 +24,10 @@ public struct AutoPlayer: Sendable {
 
     /// 한 번 판단: 행동 하나만 한다
     public func act(_ battle: Battle) {
+        if let pick = Self.pickBlessing(battle) {
+            battle.chooseBlessing(pick)
+            return
+        }
         if mergeOnce(battle) { return }
         if usesFreeSpins, battle.freeSpinsLeft > 0, !battle.grid.isFull {
             _ = try? battle.freeSpin()
@@ -39,6 +43,27 @@ public struct AutoPlayer: Sendable {
         if sellsWhenFull, battle.grid.isFull {
             sellWeakest(battle)
         }
+    }
+
+    /// 축복 고르기: 가장 많이 가진 유닛 강화 > 전체 공격력 > 공격 속도 > 나머지
+    public static func pickBlessing(_ battle: Battle) -> String? {
+        let offer = battle.blessingOffer
+        guard !offer.isEmpty else { return nil }
+        let counts = battle.unitCounts
+        func score(_ blessing: BlessingDef) -> Double {
+            switch blessing.kind {
+            case .unitDamage:
+                let share = Double(counts[blessing.unitId ?? ""] ?? 0) / Double(max(1, counts.values.reduce(0, +)))
+                return blessing.value * share * 2.2
+            case .allDamage: return blessing.value * 2
+            case .allSpeed: return blessing.value * 2
+            case .range: return blessing.value
+            case .spinDiscount: return 0.15
+            case .gold: return 0.2
+            case .killGold: return 0.18
+            }
+        }
+        return offer.max { score($0) < score($1) }?.id
     }
 
     /// 높은 등급부터 합성

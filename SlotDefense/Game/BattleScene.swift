@@ -21,6 +21,8 @@ final class BattleScene: SKScene {
     private var impactFrom: CGPoint = .zero
     /// 남은 히트스톱 시간
     private var hitStop: TimeInterval = 0
+    /// 화면에 있는 황금 고블린 id
+    private var goldGoblins = Set<Int>()
     private var lastTime: TimeInterval = 0
     private var cellSize: CGFloat = 46
     private var cellCenters: [CGPoint] = []
@@ -239,8 +241,17 @@ final class BattleScene: SKScene {
             let point = CGPoint(x: position.x, y: position.y)
             let delay = impactDelay
             if let node = enemyNodes[id] { deathTumble(node, delay: delay) }
+            let golden = goldGoblins.remove(id) != nil
             run(.sequence([.wait(forDuration: delay), .run { [weak self] in
                 guard let self else { return }
+                if golden {
+                    self.coinPop(at: point, big: true)
+                    self.coinText(at: point, gold: gold)
+                    self.shake(intensity: 4)
+                    AudioManager.shared.play(.coin)
+                    Haptics.success()
+                    self.session?.showBanner(String(localized: "황금 고블린 처치! +\(gold) 골드"), icon: "enemy_goldGoblin")
+                }
                 self.puff(at: point, boss: boss)
                 self.coinPop(at: point, big: boss)
                 AudioManager.shared.play(.enemy_die, volume: 0.35)
@@ -285,6 +296,28 @@ final class BattleScene: SKScene {
             }
         case .revived:
             for _ in 0..<3 { shake(intensity: 3) }
+        case .goldGoblinAppeared(let id):
+            goldGoblins.insert(id)
+            AudioManager.shared.play(.coin, volume: 0.8)
+            Haptics.tap()
+            session?.showBanner(String(localized: "황금 고블린 출현! 놓치지 마세요"), icon: "enemy_goldGoblin")
+        case .enemyEscaped(let id):
+            if goldGoblins.remove(id) != nil {
+                if let node = enemyNodes[id] { puff(at: node.position, boss: false) }
+                session?.showBanner(String(localized: "황금 고블린이 달아났어요"), icon: "enemy_goldGoblin")
+            }
+        case .feverStarted:
+            AudioManager.shared.play(.jackpot, volume: 0.6)
+            Haptics.heavyImpact()
+            shake(intensity: 3)
+            for node in unitNodes.values {
+                mergeBurst(at: node.position, grade: 1)
+            }
+            session?.showBanner(String(localized: "피버 타임! 공격 속도 UP"), icon: "ic_fire")
+        case .blessingChosen:
+            for node in unitNodes.values {
+                mergeBurst(at: node.position, grade: 3)
+            }
         default:
             break
         }
