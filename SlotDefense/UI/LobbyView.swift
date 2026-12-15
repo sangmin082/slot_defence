@@ -83,7 +83,33 @@ struct LobbyView: View {
             Spacer(minLength: 8)
             BannerAdView()
         }
+        .overlay {
+            if showCheckIn, let reward = app.progression.checkInReward(day: app.today) {
+                CheckInPopup(gems: app.data.features.checkIn.gems, todayIndex: reward.dayIndex) {
+                    let day = app.today
+                    var gained = 0
+                    app.mutate { gained = $0.claimCheckIn(day: day) }
+                    Haptics.success()
+                    AudioManager.shared.play(.coin)
+                    app.showToast(String(localized: "출석 보상 보석 +\(gained)"))
+                    withAnimation(.easeOut(duration: 0.2)) { showCheckIn = false }
+                }
+                .transition(.opacity)
+            }
+        }
+        .onAppear {
+            // 튜토리얼을 마친 뒤, 스크린샷 모드가 아닐 때만 띄운다
+            let eligible = (app.demoCheckIn || (app.save.tutorialDone && app.screenshot == nil))
+                && app.progression.checkInReward(day: app.today) != nil
+            if eligible {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                    withAnimation(.spring(response: 0.35)) { showCheckIn = true }
+                }
+            }
+        }
     }
+
+    @State private var showCheckIn = false
 
     private var dailyPlayable: Bool {
         app.progression.dailyAttemptsLeft(day: app.today) > 0 || app.progression.canUnlockDailyExtra(day: app.today)

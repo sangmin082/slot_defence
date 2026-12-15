@@ -752,3 +752,99 @@ struct FeatureTests {
         #expect(battle.blessingOffer.isEmpty || battle.status != .running)
     }
 }
+
+@Suite("Round2")
+struct RoundTwoTests {
+    func oneWave(_ enemy: String, count: Int, hp: Double = 1) -> StageDefinition {
+        StageDefinition(
+            mode: .campaign(chapter: 1, stage: 1), chapter: 1, isBossStage: false, isChapterBoss: false,
+            waves: [WaveDefinition(number: 1, spawns: Array(repeating: SpawnEntry(enemyId: enemy, hpMultiplier: hp), count: count),
+                                   spawnInterval: 0.05, duration: 60, speedMultiplier: 1, goldMultiplier: 1, sealedSymbol: nil,
+                                   hasBoss: false, isSpeedWave: false)],
+            endless: nil, seed: 1)
+    }
+
+    @Test func traitsUnlockAtHeroGrade() throws {
+        let archer = try #require(gameData.unit("archer"))
+        let trait = try #require(archer.trait)
+        #expect(archer.activeTrait(grade: trait.minGrade - 1) == nil)
+        #expect(archer.activeTrait(grade: trait.minGrade) == trait)
+        for unit in gameData.baseUnits { #expect(unit.trait != nil) }
+    }
+
+    @Test func multishotHitsTwoEnemies() throws {
+        let archer = try #require(gameData.unit("archer"))
+        let grade = archer.trait!.minGrade
+        func damageEvents(grade: Int) -> Int {
+            let battle = Battle(data: gameData, stage: oneWave("orc", count: 4, hp: 50), seed: 1)
+            battle.debugPlace(unitId: "archer", grade: grade)
+            for _ in 0..<(60 * 3) { battle.step() }
+            _ = battle.drainEvents()
+            var hits = 0
+            for _ in 0..<(60 * 2) {
+                battle.step()
+                for event in battle.drainEvents() { if case .attack = event { hits += 1 } }
+            }
+            return hits
+        }
+        // 같은 시간 동안 특성이 있으면 화살이 대략 2배
+        let without = damageEvents(grade: grade - 1)
+        let with = damageEvents(grade: grade)
+        #expect(Double(with) > Double(without) * 1.6)
+    }
+
+    @Test func wideSplashShownInStats() throws {
+        let mage = try #require(gameData.unit("mage"))
+        let low = UnitStats.compute(mage, grade: 1, rules: gameData.rules)
+        let hero = UnitStats.compute(mage, grade: mage.trait!.minGrade, rules: gameData.rules)
+        #expect(hero.splashRadius > low.splashRadius)
+    }
+
+    @Test func comboMilestoneGivesGold() {
+        let rules = gameData.features.combo
+        let first = rules.milestones[0]
+        let battle = Battle(data: gameData, stage: oneWave("spore", count: first.count + 5, hp: 0.01), seed: 1)
+        for cell in 0..<6 { battle.debugPlace(unitId: "mage", grade: 4, cell: cell) }
+        var reached = false
+        for _ in 0..<(60 * 30) {
+            battle.step()
+            for event in battle.drainEvents() {
+                if case .comboMilestone(let count, let gold) = event, count == first.count, gold == first.gold { reached = true }
+            }
+            if reached || battle.status != .running { break }
+        }
+        #expect(reached)
+        #expect(battle.stats.bestCombo >= first.count)
+    }
+
+    @Test func checkInCyclesOncePerDay() {
+        var progression = Progression(data: gameData, save: SaveData())
+        let gems = gameData.features.checkIn.gems
+        #expect(progression.checkInReward(day: 100)?.gems == gems[0])
+        #expect(progression.claimCheckIn(day: 100) == gems[0])
+        #expect(progression.checkInReward(day: 100) == nil)
+        #expect(progression.claimCheckIn(day: 100) == 0)
+        // 하루 걸러도 이어진다
+        #expect(progression.claimCheckIn(day: 102) == gems[1])
+        for day in 103..<(103 + gems.count - 2) { progression.claimCheckIn(day: day) }
+        #expect(progression.checkInReward(day: 200)?.dayIndex == 0)
+        #expect(progression.save.gems == gems.reduce(0, +))
+    }
+
+    @Test func bestComboMissionUsesMax() throws {
+        var progression = Progression(data: gameData, save: SaveData())
+        progression.save.missions.day = 1
+        progression.save.missions.entries = [MissionProgress(id: "combo30")]
+        progression.addMission(.bestCombo, 12)
+        progression.addMission(.bestCombo, 9)
+        #expect(progression.save.missions.entries[0].progress == 12)
+        progression.addMission(.bestCombo, 40)
+        #expect(progression.save.missions.entries[0].progress == 30)
+    }
+
+    @Test func oldSaveDecodesWithoutCheckIn() throws {
+        let save = try SaveData.decode(Data(#"{"gems": 5}"#.utf8))
+        #expect(save.checkIn == CheckInState())
+        #expect(save.gems == 5)
+    }
+}

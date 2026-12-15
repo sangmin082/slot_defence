@@ -84,6 +84,16 @@ public struct LifetimeStats: Codable, Equatable, Sendable {
     }
 }
 
+/// 출석 보상
+public struct CheckInState: Codable, Equatable, Sendable {
+    /// 마지막으로 받은 날 (날짜 번호)
+    public var lastDay = 0
+    /// 지금까지 받은 날 수
+    public var claimed = 0
+
+    public init() {}
+}
+
 /// 저장 데이터. 키가 빠져 있어도(이전 버전) 기본값으로 읽는다.
 public struct SaveData: Codable, Equatable, Sendable {
     public static let currentVersion = 1
@@ -107,6 +117,7 @@ public struct SaveData: Codable, Equatable, Sendable {
     /// StoreKit 결과 캐시 (오프라인에서도 광고를 숨기기 위해)
     public var adsRemoved = false
     public var lastPlayedChapter = 1
+    public var checkIn = CheckInState()
 
     public init() {}
 
@@ -128,6 +139,7 @@ public struct SaveData: Codable, Equatable, Sendable {
         totals = try c.decodeIfPresent(LifetimeStats.self, forKey: .totals) ?? LifetimeStats()
         adsRemoved = try c.decodeIfPresent(Bool.self, forKey: .adsRemoved) ?? false
         lastPlayedChapter = try c.decodeIfPresent(Int.self, forKey: .lastPlayedChapter) ?? 1
+        checkIn = try c.decodeIfPresent(CheckInState.self, forKey: .checkIn) ?? CheckInState()
         // 이후 버전에서 구조가 바뀌면 여기서 version 을 보고 옮긴다
         version = SaveData.currentVersion
     }

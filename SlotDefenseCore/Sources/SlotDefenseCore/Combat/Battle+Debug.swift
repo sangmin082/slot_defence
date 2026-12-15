@@ -24,4 +24,7 @@ extension Battle {
 
     /// 스크린샷용: 피버를 바로 시작한다
     public func debugStartFever() { startFeverForDebug() }
+
+    /// 스크린샷용: 콤보 수를 정한다
+    public func debugSetCombo(_ value: Int) { setComboForDebug(value) }
 }

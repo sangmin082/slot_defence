@@ -4,13 +4,36 @@ public struct FeatureRules: Codable, Sendable, Equatable {
     public var synergy: [SynergyTier]
     public var goldGoblin: GoldGoblinRules
     public var blessing: BlessingSchedule
+    public var combo: ComboRules
+    public var checkIn: CheckInRules
 
-    public init(fever: FeverRules, synergy: [SynergyTier], goldGoblin: GoldGoblinRules, blessing: BlessingSchedule) {
+    public init(fever: FeverRules, synergy: [SynergyTier], goldGoblin: GoldGoblinRules, blessing: BlessingSchedule,
+                combo: ComboRules, checkIn: CheckInRules) {
         self.fever = fever
         self.synergy = synergy
         self.goldGoblin = goldGoblin
         self.blessing = blessing
+        self.combo = combo
+        self.checkIn = checkIn
     }
+}
+
+/// 연속 처치: window 초 안에 다음 적을 잡으면 콤보가 이어진다
+public struct ComboRules: Codable, Sendable, Equatable {
+    public var window: Double
+    /// 화면에 콤보를 보여 주기 시작하는 수
+    public var showFrom: Int
+    public var milestones: [ComboMilestone]
+}
+
+public struct ComboMilestone: Codable, Sendable, Equatable {
+    public var count: Int
+    public var gold: Int
+}
+
+/// 출석 보상: 하루 한 번, 받은 날 수에 따라 순환 (연속 아니어도 이어짐)
+public struct CheckInRules: Codable, Sendable, Equatable {
+    public var gems: [Int]
 }
 
 /// 처치로 게이지를 채우면 잠깐 공격 속도가 오르고 스핀이 싸진다

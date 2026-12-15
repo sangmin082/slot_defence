@@ -35,7 +35,9 @@ public struct UnitStats: Sendable, Equatable {
         let speed = Self.speedMultiplier(grade: grade, rules: rules, speedMultiplier: speedMultiplier)
         let perSecond = speed / def.attackInterval
         return UnitStats(damage: damage, attacksPerSecond: perSecond, dps: damage * perSecond,
-                         range: def.range, splashRadius: def.splashRadius, canHitFlying: def.canHitFlying,
+                         range: def.range,
+                         splashRadius: def.splashRadius * (def.activeTrait(grade: grade)?.kind == .wideSplash
+                                                           ? def.activeTrait(grade: grade)!.value : 1), canHitFlying: def.canHitFlying,
                          slowPercent: def.slowFactor < 1 ? Int(((1 - def.slowFactor) * 100).rounded()) : 0,
                          slowDuration: def.slowDuration, skillInterval: def.skillInterval, skillPower: def.skillPower)
     }

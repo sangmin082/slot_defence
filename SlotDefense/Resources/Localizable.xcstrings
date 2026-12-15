@@ -21,12 +21,42 @@
         }
       }
     },
+    "%@ 등급부터 · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From %@ · %@"
+          }
+        }
+      }
+    },
     "%@회/초": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "%@/s"
+          }
+        }
+      }
+    },
+    "%lld 콤보": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld COMBO"
+          }
+        }
+      }
+    },
+    "%lld일": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day %lld"
           }
         }
       }
@@ -561,6 +591,26 @@
         }
       }
     },
+    "기절탄": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stun Shell"
+          }
+        }
+      }
+    },
+    "기절탄: 맞은 적 %@초 기절 (보스 제외)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stun Shell: stuns hit enemies for %@s (not bosses)"
+          }
+        }
+      }
+    },
     "내일 다시": {
       "localizations": {
         "en": {
@@ -627,6 +677,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Close"
+          }
+        }
+      }
+    },
+    "대폭발": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Big Blast"
+          }
+        }
+      }
+    },
+    "대폭발: 광역 반경 +%lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Big Blast: splash radius +%lld%%"
           }
         }
       }
@@ -707,6 +777,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Slows targets by %lld%% (%@s)"
+          }
+        }
+      }
+    },
+    "매일 들어오면 보석을 받아요. 7일째엔 큰 보상!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visit daily for gems. Big reward on day 7!"
           }
         }
       }
@@ -847,6 +927,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Drag a glowing unit onto a matching one to merge!"
+          }
+        }
+      }
+    },
+    "받기 +%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claim +%lld"
+          }
+        }
+      }
+    },
+    "받은 축복": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blessings"
           }
         }
       }
@@ -1401,12 +1501,42 @@
         }
       }
     },
+    "연사": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volley"
+          }
+        }
+      }
+    },
+    "연사: 다른 적에게 화살 %lld발 추가": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volley: %lld extra arrow(s) at other enemies"
+          }
+        }
+      }
+    },
     "영웅": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Hero"
+          }
+        }
+      }
+    },
+    "영웅 특성 해금! %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hero trait unlocked! %@"
           }
         }
       }
@@ -1831,6 +1961,16 @@
         }
       }
     },
+    "최고 콤보 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best combo %lld"
+          }
+        }
+      }
+    },
     "최대 필드 적": {
       "localizations": {
         "en": {
@@ -1861,6 +2001,16 @@
         }
       }
     },
+    "축복 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blessings %lld"
+          }
+        }
+      }
+    },
     "축복: %@": {
       "localizations": {
         "en": {
@@ -1877,6 +2027,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose a blessing"
+          }
+        }
+      }
+    },
+    "출석 보상": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily Check-in"
+          }
+        }
+      }
+    },
+    "출석 보상 보석 +%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check-in reward: +%lld gems"
           }
         }
       }
@@ -2091,6 +2261,16 @@
         }
       }
     },
+    "황금 고블린 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Golden Goblins %lld"
+          }
+        }
+      }
+    },
     "황금 고블린 처치! +%lld 골드": {
       "localizations": {
         "en": {
@@ -2117,6 +2297,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "The Golden Goblin got away"
+          }
+        }
+      }
+    },
+    "회전 베기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whirlwind"
+          }
+        }
+      }
+    },
+    "회전 베기: 주변 적도 함께 벤다 (반경 %lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whirlwind: also hits nearby enemies (radius %lld)"
           }
         }
       }

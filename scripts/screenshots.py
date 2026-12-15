@@ -10,7 +10,7 @@ import json, pathlib, subprocess, sys, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "build" / "screenshots"
 BUNDLE = "com.slotdefense.game"
-SCENES = [("battle", 9), ("merge", 7), ("jackpot", 6), ("stagemap", 4), ("upgrade", 4), ("lobby", 4), ("boss", 7), ("shop", 4), ("missions", 4), ("unitinfo", 4), ("blessing", 6), ("fever", 6)]
+SCENES = [("battle", 9), ("merge", 7), ("jackpot", 6), ("stagemap", 4), ("upgrade", 4), ("lobby", 4), ("boss", 7), ("shop", 4), ("missions", 4), ("unitinfo", 4), ("blessing", 6), ("fever", 6), ("checkin", 4)]
 
 
 def sh(*args, check=True):

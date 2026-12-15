@@ -312,6 +312,7 @@ struct PauseMenu: View {
             VStack(spacing: 14) {
                 Text("일시정지").font(.display(30)).foregroundStyle(Theme.parchment).inkOutline(1.6)
                 Button("계속하기", action: resume).buttonStyle(GameButtonStyle())
+                ChosenBlessingsList(blessings: session.battle.chosenBlessings)
                 HStack(spacing: 10) {
                     ToggleChip(title: String(localized: "효과음"), on: app.save.settings.sound) {
                         app.updateSettings { $0.sound.toggle() }

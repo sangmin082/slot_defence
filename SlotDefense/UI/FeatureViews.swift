@@ -204,3 +204,134 @@ struct FeverGlow: View {
             .onAppear { withAnimation(.easeInOut(duration: 0.4).repeatForever()) { on = true } }
     }
 }
+
+// MARK: - 영웅 특성 문구
+
+enum TraitText {
+    static func title(_ trait: UnitTrait) -> String {
+        switch trait.kind {
+        case .cleave: return String(localized: "회전 베기")
+        case .multishot: return String(localized: "연사")
+        case .wideSplash: return String(localized: "대폭발")
+        case .stun: return String(localized: "기절탄")
+        }
+    }
+
+    static func describe(_ trait: UnitTrait) -> String {
+        switch trait.kind {
+        case .cleave:
+            return String(localized: "회전 베기: 주변 적도 함께 벤다 (반경 \(Int(trait.value)))")
+        case .multishot:
+            return String(localized: "연사: 다른 적에게 화살 \(Int(trait.value))발 추가")
+        case .wideSplash:
+            return String(localized: "대폭발: 광역 반경 +\(Int(((trait.value - 1) * 100).rounded()))%")
+        case .stun:
+            return String(localized: "기절탄: 맞은 적 \(String(format: "%.1f", trait.value))초 기절 (보스 제외)")
+        }
+    }
+}
+
+// MARK: - 콤보·기록
+
+/// 일시정지 메뉴: 이번 판에 고른 축복
+struct ChosenBlessingsList: View {
+    let blessings: [BlessingDef]
+
+    var body: some View {
+        if !blessings.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 6) {
+                    ArtImage("ic_blessing", size: 22)
+                    Text("받은 축복").font(.display(15)).foregroundStyle(Theme.parchment)
+                }
+                ForEach(Array(blessings.enumerated()), id: \.offset) { _, blessing in
+                    HStack(spacing: 8) {
+                        ArtImage(BlessingText.icon(blessing), size: 22)
+                        Text(BlessingText.name(blessing)).font(.game(13)).foregroundStyle(Theme.brass)
+                        Text(BlessingText.detail(blessing)).font(.game(12)).foregroundStyle(Theme.parchment.opacity(0.75))
+                        Spacer(minLength: 0)
+                    }
+                }
+            }
+            .padding(10)
+            .background(RoundedRectangle(cornerRadius: 12).fill(Theme.nightDeep.opacity(0.6)))
+        }
+    }
+}
+
+/// 결과 화면: 이번 판 기록 칩
+struct BattleRecordChips: View {
+    let stats: BattleStats
+
+    var body: some View {
+        let items: [(String, String)] = [
+            ("ic_fire", String(localized: "최고 콤보 \(stats.bestCombo)")),
+            ("enemy_goldGoblin", String(localized: "황금 고블린 \(stats.goldGoblinsCaught)")),
+            ("ic_blessing", String(localized: "축복 \(stats.blessingsChosen)")),
+        ]
+        HStack(spacing: 6) {
+            ForEach(items.indices, id: \.self) { index in
+                let item = items[index]
+                HStack(spacing: 4) {
+                    ArtImage(item.0, size: 18)
+                    Text(item.1).font(.game(12)).lineLimit(1).minimumScaleFactor(0.7)
+                }
+                .padding(.horizontal, 8).padding(.vertical, 4)
+                .background(Capsule().fill(Theme.nightDeep.opacity(0.6)))
+                .foregroundStyle(Theme.parchment)
+            }
+        }
+    }
+}
+
+// MARK: - 출석 보상
+
+struct CheckInPopup: View {
+    let gems: [Int]
+    let todayIndex: Int
+    let claim: () -> Void
+    @State private var appeared = false
+
+    var body: some View {
+        ZStack {
+            Theme.nightDeep.opacity(0.78).ignoresSafeArea()
+            VStack(spacing: 14) {
+                Text("출석 보상").font(.display(28)).foregroundStyle(Theme.parchment).inkOutline(1.6)
+                Text("매일 들어오면 보석을 받아요. 7일째엔 큰 보상!")
+                    .font(.game(13)).foregroundStyle(Theme.parchment.opacity(0.75))
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 4), spacing: 6) {
+                    ForEach(Array(gems.enumerated()), id: \.offset) { index, amount in
+                        let done = index < todayIndex
+                        let today = index == todayIndex
+                        VStack(spacing: 2) {
+                            Text("\(index + 1)일").font(.display(12))
+                            ArtImage(done ? "ic_check" : "ic_gem", size: index == gems.count - 1 ? 34 : 26)
+                            Text("\(amount)").font(.display(14)).monospacedDigit()
+                        }
+                        .frame(maxWidth: .infinity).padding(.vertical, 6)
+                        .background(RoundedRectangle(cornerRadius: 10)
+                            .fill(today ? Theme.brass : (done ? Theme.slateLight : Theme.parchment)))
+                        .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Theme.ink, lineWidth: today ? 3 : 2))
+                        .foregroundStyle(Theme.ink)
+                        .opacity(done ? 0.6 : 1)
+                        .scaleEffect(today && appeared ? 1.06 : 1)
+                    }
+                }
+                Button {
+                    claim()
+                } label: {
+                    HStack(spacing: 6) {
+                        ArtImage("ic_gem", size: 22)
+                        Text("받기 +\(gems[min(todayIndex, gems.count - 1)])")
+                    }
+                }
+                .buttonStyle(GameButtonStyle(color: Theme.teal, textColor: .white))
+            }
+            .padding(22)
+            .frame(maxWidth: 360)
+            .panel()
+            .padding(18)
+        }
+        .onAppear { withAnimation(.easeInOut(duration: 0.6).repeatForever()) { appeared = true } }
+    }
+}

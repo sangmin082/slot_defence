@@ -3,7 +3,7 @@ import SwiftUI
 
 /// 스토어 스크린샷용 디버그 모드: `-screenshot <장면>` 인자로 실행하면 원하는 상황을 바로 연출한다.
 /// 저장 데이터는 건드리지 않고(데모 데이터 사용), 광고도 쓰지 않는다.
-/// 장면: lobby, stagemap, upgrade, unitinfo, shop, missions, battle, merge, jackpot, boss, blessing, fever
+/// 장면: lobby, stagemap, upgrade, unitinfo, checkin, shop, missions, battle, merge, jackpot, boss, blessing, fever
 struct ScreenshotMode {
     let scene: String
 
@@ -27,6 +27,7 @@ struct ScreenshotMode {
         for unit in data.units { save.unitLevels[unit.id] = 8 }
         for kind in SlotUpgradeKind.allCases { save.slotLevels[kind.rawValue] = 4 }
         save.endlessBestWave = 37
+        save.checkIn.claimed = 3
         return save
     }
 
@@ -48,6 +49,9 @@ struct ScreenshotMode {
         case "unitinfo":
             app.demoUnitInfo = "archer"
             app.route = .upgrade
+        case "checkin":
+            app.demoCheckIn = true
+            app.route = .lobby
         case "shop": app.route = .shop
         case "missions": app.route = .missions
         case "battle", "merge", "jackpot", "boss", "blessing", "fever":
@@ -112,6 +116,7 @@ struct ScreenshotMode {
         if demo == "fever" {
             battle.debugStartFever()
             battle.debugSpawnGoldGoblin()
+            battle.debugSetCombo(27)
             for _ in 0..<Int(1.2 / Battle.tick) { battle.step() }
             session.holdBanner = true
             session.showBanner(String(localized: "황금 고블린 출현! 놓치지 마세요"), icon: "enemy_goldGoblin")

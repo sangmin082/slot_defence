@@ -33,6 +33,31 @@ public struct UnitDef: Codable, Sendable, Identifiable, Equatable {
     /// 신화 스킬 주기(초)와 위력
     public var skillInterval: Double?
     public var skillPower: Double?
+    /// 영웅 특성: 이 등급부터 생기는 특수 능력
+    public var trait: UnitTrait?
+
+    /// 이 등급에서 특성이 켜져 있는지
+    public func activeTrait(grade: Int) -> UnitTrait? {
+        guard let trait, grade >= trait.minGrade else { return nil }
+        return trait
+    }
+}
+
+public enum UnitTraitKind: String, Codable, Sendable {
+    /// 근접 공격이 대상 주변 반경 value 의 적도 벤다
+    case cleave
+    /// 화살을 value 마리 더 쏜다
+    case multishot
+    /// 광역 반경 × value
+    case wideSplash
+    /// 맞은 적(보스 제외)을 value 초 기절
+    case stun
+}
+
+public struct UnitTrait: Codable, Sendable, Equatable {
+    public var kind: UnitTraitKind
+    public var minGrade: Int
+    public var value: Double
 }
 
 // MARK: - 슬롯 심볼
@@ -231,6 +256,7 @@ public struct UpgradeTable: Codable, Sendable, Equatable {
 
 public enum MissionKind: String, Codable, Sendable {
     case spins, triples, jackpots, stageClears, merges, kills, mythicSummons, holdSpins, gemsSpent
+    case goldGoblins, fevers, blessings, bestCombo
 }
 
 public struct MissionDef: Codable, Sendable, Equatable, Identifiable {

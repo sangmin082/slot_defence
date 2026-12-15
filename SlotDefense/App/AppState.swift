@@ -44,6 +44,8 @@ final class AppState: ObservableObject {
     @Published var route: Route = .lobby
     /// 스크린샷 모드: 강화 화면을 열면서 이 유닛의 정보 카드를 띄운다
     var demoUnitInfo: String?
+    /// 스크린샷 모드: 로비에서 출석 보상 창을 띄운다
+    var demoCheckIn = false
     @Published var selectedChapter = 1
     @Published var toast: String?
     let screenshot: ScreenshotMode?

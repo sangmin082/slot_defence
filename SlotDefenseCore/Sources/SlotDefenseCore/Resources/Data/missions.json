@@ -88,6 +88,46 @@
    "reward": 15,
    "textKo": "강화에 보석 100개 사용",
    "textEn": "Spend 100 gems on upgrades"
+  },
+  {
+   "id": "goblins1",
+   "kind": "goldGoblins",
+   "target": 1,
+   "reward": 15,
+   "textKo": "황금 고블린 1마리 잡기",
+   "textEn": "Catch 1 Golden Goblin"
+  },
+  {
+   "id": "goblins3",
+   "kind": "goldGoblins",
+   "target": 3,
+   "reward": 25,
+   "textKo": "황금 고블린 3마리 잡기",
+   "textEn": "Catch 3 Golden Goblins"
+  },
+  {
+   "id": "fevers3",
+   "kind": "fevers",
+   "target": 3,
+   "reward": 15,
+   "textKo": "피버 타임 3회",
+   "textEn": "Trigger Fever 3 times"
+  },
+  {
+   "id": "blessings4",
+   "kind": "blessings",
+   "target": 4,
+   "reward": 15,
+   "textKo": "축복 4번 고르기",
+   "textEn": "Choose 4 blessings"
+  },
+  {
+   "id": "combo30",
+   "kind": "bestCombo",
+   "target": 30,
+   "reward": 20,
+   "textKo": "한 판에서 30 콤보",
+   "textEn": "Reach a 30 combo in one battle"
   }
  ]
 }

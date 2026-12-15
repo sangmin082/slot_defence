@@ -115,6 +115,15 @@ struct UnitInfoCard: View {
             if let skill = skillText(stats) {
                 TraitRow(icon: "fx_sparkle", text: skill, good: true, highlight: true)
             }
+            if let trait = def.trait {
+                if grade >= trait.minGrade {
+                    TraitRow(icon: "ic_crown", text: TraitText.describe(trait), good: true, highlight: true)
+                } else {
+                    TraitRow(icon: "ic_lock",
+                             text: String(localized: "\(gradeName(trait.minGrade)) 등급부터 · \(TraitText.describe(trait))"))
+                        .opacity(0.55)
+                }
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

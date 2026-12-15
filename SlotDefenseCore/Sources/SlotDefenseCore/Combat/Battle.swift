@@ -74,6 +74,8 @@ public enum BattleEvent: Sendable {
     case feverStarted
     case feverEnded
     case goldGoblinAppeared(id: Int)
+    /// 연속 처치 단계 달성 (골드 보너스)
+    case comboMilestone(count: Int, gold: Int)
     case enemyEscaped(id: Int)
 }
 
@@ -94,6 +96,7 @@ public struct BattleStats: Sendable, Equatable {
     public var fevers = 0
     public var goldGoblinsCaught = 0
     public var blessingsChosen = 0
+    public var bestCombo = 0
 }
 
 public enum BattleActionError: Error, Equatable, Sendable {
@@ -165,6 +168,9 @@ public final class Battle {
     private var blessingRange = 0.0
     private var blessingKillGold = 0
     private var synergyCache: [String: Double] = [:]
+    /// 연속 처치
+    public private(set) var combo = 0
+    private var comboTimer = 0.0
 
     public init(data: GameData, stage: StageDefinition, modifiers: BattleModifiers = BattleModifiers(), seed: UInt64) {
         self.data = data
@@ -364,6 +370,10 @@ public final class Battle {
         updateSpawns(dt)
         updateGoblin(dt)
         updateFever(dt)
+        if comboTimer > 0 {
+            comboTimer -= dt
+            if comboTimer <= 0 { combo = 0 }
+        }
         moveEnemies(dt)
         removeEscaped()
         enemyPositions = enemies.map { path.position(at: $0.distance) }
@@ -463,6 +473,19 @@ public final class Battle {
         guard enemies.contains(where: escaping) else { return }
         for enemy in enemies where escaping(enemy) { emit(.enemyEscaped(id: enemy.id)) }
         enemies.removeAll(where: escaping)
+    }
+
+    // MARK: - 콤보
+
+    private func addCombo() {
+        let rules = data.features.combo
+        combo = comboTimer > 0 ? combo + 1 : 1
+        comboTimer = rules.window
+        stats.bestCombo = max(stats.bestCombo, combo)
+        if let milestone = rules.milestones.first(where: { $0.count == combo }) {
+            addGold(milestone.gold)
+            emit(.comboMilestone(count: combo, gold: milestone.gold))
+        }
     }
 
     // MARK: - 피버
@@ -645,12 +668,12 @@ public final class Battle {
     }
 
     /// 사거리 안에서 가장 앞선(가장 멀리 이동한) 적
-    private func findTarget(from position: Point, def: UnitDef) -> Int? {
+    private func findTarget(from position: Point, def: UnitDef, excluding: Set<Int> = []) -> Int? {
         let range = def.range * blessingRangeMultiplier
         let rangeSquared = range * range
         var best: Int?
         var bestDistance = -Double.infinity
-        for index in enemies.indices where enemies[index].hp > 0 {
+        for index in enemies.indices where enemies[index].hp > 0 && !excluding.contains(index) {
             if enemies[index].flying && !def.canHitFlying { continue }
             if enemies[index].distance <= bestDistance { continue }
             if enemyPositions[index].distanceSquared(to: position) <= rangeSquared {
@@ -662,11 +685,27 @@ public final class Battle {
     }
 
     private func attack(_ def: UnitDef, damage: Double, target: Int, unit: UnitInstance, cell: Int) {
+        let trait = def.activeTrait(grade: unit.grade)
+        strike(def, damage: damage, target: target, unit: unit, cell: cell, trait: trait)
+        // 영웅 특성: 연사 — 다른 적에게 추가 화살
+        if let trait, trait.kind == .multishot {
+            var used: Set<Int> = [target]
+            for _ in 0..<Int(trait.value) {
+                guard let extra = findTarget(from: unitPositions[cell], def: def, excluding: used) else { break }
+                used.insert(extra)
+                strike(def, damage: damage, target: extra, unit: unit, cell: cell, trait: trait)
+            }
+        }
+    }
+
+    private func strike(_ def: UnitDef, damage: Double, target: Int, unit: UnitInstance, cell: Int, trait: UnitTrait?) {
         let targetPosition = enemyPositions[target]
+        var splashRadius = def.splashRadius
+        if let trait, trait.kind == .wideSplash { splashRadius *= trait.value }
         emit(.attack(unitInstanceId: unit.id, unitId: def.id, from: unitPositions[cell], to: targetPosition,
-                     splash: def.splashRadius))
-        if def.splashRadius > 0 {
-            let radiusSquared = def.splashRadius * def.splashRadius
+                     splash: splashRadius))
+        if splashRadius > 0 {
+            let radiusSquared = splashRadius * splashRadius
             for index in enemies.indices where enemies[index].hp > 0 {
                 guard enemyPositions[index].distanceSquared(to: targetPosition) <= radiusSquared else { continue }
                 if enemies[index].flying && !def.canHitFlying { continue }
@@ -674,6 +713,9 @@ public final class Battle {
                 if def.slowFactor < 1 {
                     enemies[index].slowFactor = min(enemies[index].slowFactor, def.slowFactor)
                     enemies[index].slowTimer = max(enemies[index].slowTimer, def.slowDuration)
+                }
+                if let trait, trait.kind == .stun, !enemies[index].boss {
+                    enemies[index].frozenTimer = max(enemies[index].frozenTimer, trait.value)
                 }
             }
             emit(.damage(position: targetPosition, amount: damage, critical: unit.grade >= 4))
@@ -684,6 +726,16 @@ public final class Battle {
                enemies[target].hp / enemies[target].maxHp < threshold {
                 enemies[target].hp = 0
                 enemies[target].shield = 0
+            }
+            // 영웅 특성: 회전 베기 — 대상 주변 적도 벤다
+            if let trait, trait.kind == .cleave {
+                let radiusSquared = trait.value * trait.value
+                for index in enemies.indices where index != target && enemies[index].hp > 0 {
+                    if enemies[index].flying && !def.canHitFlying { continue }
+                    if enemyPositions[index].distanceSquared(to: targetPosition) <= radiusSquared {
+                        hit(index, damage, splash: false)
+                    }
+                }
             }
             emit(.damage(position: targetPosition, amount: damage, critical: unit.grade >= 4))
         }
@@ -737,6 +789,7 @@ public final class Battle {
             let reward = enemy.gold + blessingKillGold
             addGold(reward)
             addFever(enemy)
+            addCombo()
             emit(.enemyKilled(id: enemy.id, position: path.position(at: enemy.distance), gold: reward,
                               boss: enemy.boss))
             if let child = enemy.splitInto, enemy.splitCount > 0 {
@@ -805,6 +858,11 @@ public final class Battle {
     func spawnGoldGoblinForDebug() { spawnGoldGoblin() }
 
     func startFeverForDebug() { startFever() }
+
+    func setComboForDebug(_ value: Int) {
+        combo = value
+        comboTimer = 60
+    }
 
     func fillFeverForDebug(_ ratio: Double) {
         feverPoints = data.features.fever.maxPoints * min(max(ratio, 0), 0.999)

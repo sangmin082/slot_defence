@@ -309,6 +309,10 @@ final class BattleSession: ObservableObject {
                 showBanner(String(localized: "신화 유닛 탄생!"), icon: "fx_sparkle")
                 scene?.jackpot()
             }
+            if let def = battle.data.unit(merged.unit.unitId), let trait = def.activeTrait(grade: merged.unit.grade),
+               merged.unit.grade == trait.minGrade {
+                showBanner(String(localized: "영웅 특성 해금! \(TraitText.title(trait))"), icon: ArtName.unit(def.id))
+            }
             if tutorial == .merge || tutorial == .drag { tutorial = .done }
         case .success(nil):
             selectedCell = onto

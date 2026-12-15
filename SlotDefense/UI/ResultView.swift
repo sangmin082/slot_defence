@@ -49,6 +49,7 @@ struct ResultView: View {
                 }
                 .padding(12)
                 .parchment()
+                BattleRecordChips(stats: outcome.stats)
                 if outcome.reward.gems > 0 {
                     HStack(spacing: 6) {
                         ArtImage("ic_gem", size: 34)

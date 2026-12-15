@@ -23,6 +23,9 @@ final class BattleScene: SKScene {
     private var hitStop: TimeInterval = 0
     /// 화면에 있는 황금 고블린 id
     private var goldGoblins = Set<Int>()
+    /// 연속 처치 표시
+    private let comboLabel = SKSpriteNode()
+    private var shownCombo = 0
     private var lastTime: TimeInterval = 0
     private var cellSize: CGFloat = 46
     private var cellCenters: [CGPoint] = []
@@ -69,6 +72,11 @@ final class BattleScene: SKScene {
         gate.zPosition = 1
         gate.run(.repeatForever(.rotate(byAngle: -.pi * 2, duration: 3)))
         addChild(gate)
+        comboLabel.anchorPoint = CGPoint(x: 1, y: 1)
+        comboLabel.position = CGPoint(x: size.width - 10, y: size.height - 8)
+        comboLabel.zPosition = 60
+        comboLabel.alpha = 0
+        addChild(comboLabel)
         // 풀 미리 채우기
         for _ in 0..<40 { enemyPool.append(EnemyNode()) }
         for _ in 0..<40 { projectilePool.append(SKSpriteNode()) }
@@ -102,6 +110,26 @@ final class BattleScene: SKScene {
         syncUnits()
         syncEnemies(dt: CGFloat(dt))
         syncHighlights()
+        syncCombo()
+    }
+
+    private func syncCombo() {
+        let combo = battle.combo
+        guard combo != shownCombo else { return }
+        let showFrom = battle.data.features.combo.showFrom
+        shownCombo = combo
+        if combo >= showFrom {
+            let texture = Textures.text(String(localized: "\(combo) 콤보"), size: combo >= 50 ? 22 : 18,
+                                        color: combo >= 25 ? UIColor(Theme.crimson) : UIColor(Theme.brass))
+            comboLabel.texture = texture
+            comboLabel.size = texture.size()
+            comboLabel.removeAction(forKey: "fade")
+            comboLabel.alpha = 1
+            comboLabel.setScale(1.35)
+            comboLabel.run(.scale(to: 1, duration: 0.12))
+        } else if comboLabel.alpha > 0 {
+            comboLabel.run(.sequence([.wait(forDuration: 0.3), .fadeOut(withDuration: 0.3)]), withKey: "fade")
+        }
     }
 
     // MARK: - 동기화
@@ -306,6 +334,12 @@ final class BattleScene: SKScene {
                 if let node = enemyNodes[id] { puff(at: node.position, boss: false) }
                 session?.showBanner(String(localized: "황금 고블린이 달아났어요"), icon: "enemy_goldGoblin")
             }
+        case .comboMilestone(let count, let gold):
+            let point = CGPoint(x: comboLabel.position.x - comboLabel.size.width / 2, y: comboLabel.position.y - 30)
+            coinText(at: point, gold: gold)
+            Haptics.success()
+            AudioManager.shared.play(.coin, volume: 0.6)
+            if count >= 50 { shake(intensity: 3) }
         case .feverStarted:
             AudioManager.shared.play(.jackpot, volume: 0.6)
             Haptics.heavyImpact()

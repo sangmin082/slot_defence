@@ -219,6 +219,10 @@ public struct Progression: Sendable {
         addMission(.kills, stats.kills)
         addMission(.mythicSummons, stats.mythicSummons)
         addMission(.holdSpins, stats.holdSpins)
+        addMission(.goldGoblins, stats.goldGoblinsCaught)
+        addMission(.fevers, stats.fevers)
+        addMission(.blessings, stats.blessingsChosen)
+        addMission(.bestCombo, stats.bestCombo)
     }
 
     // MARK: - 데일리 챌린지
@@ -242,6 +246,25 @@ public struct Progression: Sendable {
     public mutating func unlockDailyExtra(day: Int) {
         if save.daily.day != day { save.daily = DailyChallengeState(); save.daily.day = day }
         save.daily.extraUnlocked = true
+    }
+
+    // MARK: - 출석 보상
+
+    /// 오늘 받을 출석 보상 (이미 받았으면 nil)
+    public func checkInReward(day: Int) -> (dayIndex: Int, gems: Int)? {
+        let gems = data.features.checkIn.gems
+        guard !gems.isEmpty, save.checkIn.lastDay != day else { return nil }
+        let index = save.checkIn.claimed % gems.count
+        return (index, gems[index])
+    }
+
+    @discardableResult
+    public mutating func claimCheckIn(day: Int) -> Int {
+        guard let reward = checkInReward(day: day) else { return 0 }
+        save.checkIn.lastDay = day
+        save.checkIn.claimed += 1
+        save.gems += reward.gems
+        return reward.gems
     }
 
     // MARK: - 무료 보석 (광고)
@@ -287,7 +310,10 @@ public struct Progression: Sendable {
         guard amount > 0 else { return }
         for index in save.missions.entries.indices {
             guard let def = mission(save.missions.entries[index].id), def.kind == kind else { continue }
-            save.missions.entries[index].progress = min(def.target, save.missions.entries[index].progress + amount)
+            let current = save.missions.entries[index].progress
+            // 최고 기록형 미션은 더하지 않고 한 판의 최고값으로 센다
+            let next = kind == .bestCombo ? max(current, amount) : current + amount
+            save.missions.entries[index].progress = min(def.target, next)
         }
     }
 
