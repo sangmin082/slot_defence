@@ -1,23 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <defs><clipPath id="hand1"><circle cx="92" cy="78" r="10"/></clipPath><clipPath id="hand2"><circle cx="80" cy="78" r="10"/></clipPath><clipPath id="hand3"><rect x="30" y="26" width="70" height="56" rx="18"/></clipPath><clipPath id="hand4"><rect x="48" y="52" width="28" height="68" rx="14"/></clipPath><clipPath id="hand5"><ellipse cx="36" cy="66" rx="10" ry="17" transform="rotate(28 36 66)"/></clipPath><clipPath id="hand6"><rect x="32" y="8" width="66" height="22" rx="6"/></clipPath></defs>
+  <defs><clipPath id="hand1"><rect x="32" y="26" width="66" height="54" rx="18"/></clipPath><clipPath id="hand2"><circle cx="98" cy="70" r="10"/></clipPath><clipPath id="hand3"><circle cx="88" cy="80" r="10"/></clipPath><clipPath id="hand4"><ellipse cx="40" cy="72" rx="9" ry="16" transform="rotate(18 40 72)"/></clipPath><clipPath id="hand5"><rect x="50" y="50" width="28" height="70" rx="14"/></clipPath><clipPath id="hand6"><rect x="32" y="8" width="66" height="22" rx="6"/></clipPath></defs>
   <g stroke="#2A1D2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
-    <circle cx="92" cy="78" r="10" fill="#CBD0E0" stroke="none"/>
-    <g clip-path="url(#hand1)"><g transform="translate(-4 -4)"><circle cx="92" cy="78" r="10" fill="#FFFFFF" stroke="none"/></g></g>
-    <circle cx="92" cy="78" r="10" fill="none"/>
-    <circle cx="80" cy="78" r="10" fill="#CBD0E0" stroke="none"/>
-    <g clip-path="url(#hand2)"><g transform="translate(-4 -4)"><circle cx="80" cy="78" r="10" fill="#FFFFFF" stroke="none"/></g></g>
-    <circle cx="80" cy="78" r="10" fill="none"/>
-    <rect x="30" y="26" width="70" height="56" rx="18" fill="#CBD0E0" stroke="none"/>
-    <g clip-path="url(#hand3)"><g transform="translate(-9 -9)"><rect x="30" y="26" width="70" height="56" rx="18" fill="#FFFFFF" stroke="none"/></g></g>
-    <rect x="30" y="26" width="70" height="56" rx="18" fill="none"/>
-    <path d="M78 60 V70 M90 58 V68" fill="none" stroke-width="3.5"/>
-    <rect x="48" y="52" width="28" height="68" rx="14" fill="#CBD0E0" stroke="none"/>
-    <g clip-path="url(#hand4)"><g transform="translate(-6 -3)"><rect x="48" y="52" width="28" height="68" rx="14" fill="#FFFFFF" stroke="none"/></g></g>
-    <rect x="48" y="52" width="28" height="68" rx="14" fill="none"/>
-    <path d="M54 74 H70" fill="none" stroke-width="3.5"/>
-    <ellipse cx="36" cy="66" rx="10" ry="17" transform="rotate(28 36 66)" fill="#CBD0E0" stroke="none"/>
-    <g clip-path="url(#hand5)"><g transform="translate(-4 -4)"><ellipse cx="36" cy="66" rx="10" ry="17" transform="rotate(28 36 66)" fill="#FFFFFF" stroke="none"/></g></g>
-    <ellipse cx="36" cy="66" rx="10" ry="17" transform="rotate(28 36 66)" fill="none"/>
+    <rect x="32" y="26" width="66" height="54" rx="18" fill="#CBD0E0" stroke="none"/>
+    <g clip-path="url(#hand1)"><g transform="translate(-9 -9)"><rect x="32" y="26" width="66" height="54" rx="18" fill="#FFFFFF" stroke="none"/></g></g>
+    <rect x="32" y="26" width="66" height="54" rx="18" fill="none"/>
+    <circle cx="98" cy="70" r="10" fill="#CBD0E0" stroke="none"/>
+    <g clip-path="url(#hand2)"><g transform="translate(-4 -4)"><circle cx="98" cy="70" r="10" fill="#FFFFFF" stroke="none"/></g></g>
+    <circle cx="98" cy="70" r="10" fill="none"/>
+    <circle cx="88" cy="80" r="10" fill="#CBD0E0" stroke="none"/>
+    <g clip-path="url(#hand3)"><g transform="translate(-4 -4)"><circle cx="88" cy="80" r="10" fill="#FFFFFF" stroke="none"/></g></g>
+    <circle cx="88" cy="80" r="10" fill="none"/>
+    <ellipse cx="40" cy="72" rx="9" ry="16" transform="rotate(18 40 72)" fill="#CBD0E0" stroke="none"/>
+    <g clip-path="url(#hand4)"><g transform="translate(-4 -4)"><ellipse cx="40" cy="72" rx="9" ry="16" transform="rotate(18 40 72)" fill="#FFFFFF" stroke="none"/></g></g>
+    <ellipse cx="40" cy="72" rx="9" ry="16" transform="rotate(18 40 72)" fill="none"/>
+    <rect x="50" y="50" width="28" height="70" rx="14" fill="#CBD0E0" stroke="none"/>
+    <g clip-path="url(#hand5)"><g transform="translate(-6 -3)"><rect x="50" y="50" width="28" height="70" rx="14" fill="#FFFFFF" stroke="none"/></g></g>
+    <rect x="50" y="50" width="28" height="70" rx="14" fill="none"/>
+    <path d="M56 74 H72" fill="none" stroke-width="3.5"/>
     <rect x="32" y="8" width="66" height="22" rx="6" fill="#2B5F99" stroke="none"/>
     <g clip-path="url(#hand6)"><g transform="translate(-6 -6)"><rect x="32" y="8" width="66" height="22" rx="6" fill="#3E8ED0" stroke="none"/></g></g>
     <rect x="32" y="8" width="66" height="22" rx="6" fill="none"/>

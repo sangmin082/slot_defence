@@ -8,7 +8,7 @@
     <path d="M64 10 C40 10 26 28 26 50 C26 66 36 74 44 86 V94 H84 V86 C92 74 102 66 102 50 C102 28 88 10 64 10 Z" fill="#F2B53B" stroke="none"/>
     <g clip-path="url(#hint1)"><g transform="translate(-9 -9)"><path d="M64 10 C40 10 26 28 26 50 C26 66 36 74 44 86 V94 H84 V86 C92 74 102 66 102 50 C102 28 88 10 64 10 Z" fill="#FFE08A" stroke="none"/></g></g>
     <path d="M64 10 C40 10 26 28 26 50 C26 66 36 74 44 86 V94 H84 V86 C92 74 102 66 102 50 C102 28 88 10 64 10 Z" fill="none"/>
-    <path d="M52 74 L56 58 L64 68 L72 58 L76 74" fill="none" stroke="#C7821F" stroke-width="4.5"/>
+    <path d="M54 76 V64 C54 54 74 54 74 64 V76" fill="none" stroke="#C7821F" stroke-width="4.5"/>
     <rect x="42" y="92" width="44" height="20" rx="5" fill="#8E9BA8" stroke="none"/>
     <g clip-path="url(#hint2)"><g transform="translate(-6 -6)"><rect x="42" y="92" width="44" height="20" rx="5" fill="#C9D3DB" stroke="none"/></g></g>
     <rect x="42" y="92" width="44" height="20" rx="5" fill="none"/>
