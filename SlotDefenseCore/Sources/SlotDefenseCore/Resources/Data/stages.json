@@ -95,7 +95,7 @@
    "nameEn": "Bat Cave",
    "feature": "flying",
    "waves": 19,
-   "hpMultiplier": 23.895,
+   "hpMultiplier": 35.007,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 15,
@@ -125,7 +125,7 @@
    "nameEn": "Turtle Fort",
    "feature": "shield",
    "waves": 22,
-   "hpMultiplier": 45.388,
+   "hpMultiplier": 62.701,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 16,
@@ -156,7 +156,7 @@
    "nameEn": "Slime Swamp",
    "feature": "split",
    "waves": 25,
-   "hpMultiplier": 48.265,
+   "hpMultiplier": 66.675,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 17,
@@ -188,7 +188,7 @@
    "nameEn": "Troll Peaks",
    "feature": "regen",
    "waves": 28,
-   "hpMultiplier": 64.962,
+   "hpMultiplier": 89.741,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 18,
@@ -220,7 +220,7 @@
    "nameEn": "Cursed Temple",
    "feature": "curse",
    "waves": 31,
-   "hpMultiplier": 67.603,
+   "hpMultiplier": 93.39,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 18,
@@ -253,7 +253,7 @@
    "nameEn": "Storm Plains",
    "feature": "speed",
    "waves": 35,
-   "hpMultiplier": 99.71,
+   "hpMultiplier": 146.078,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 18,
@@ -286,7 +286,7 @@
    "nameEn": "Demon Castle",
    "feature": "all",
    "waves": 40,
-   "hpMultiplier": 101.358,
+   "hpMultiplier": 140.02,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 18,
@@ -348,37 +348,37 @@
   {
    "chapter": 4,
    "stage": 15,
-   "hpScale": 0.563
+   "hpScale": 0.705
   },
   {
    "chapter": 5,
    "stage": 15,
-   "hpScale": 0.714
+   "hpScale": 0.78
   },
   {
    "chapter": 6,
    "stage": 15,
-   "hpScale": 0.733
+   "hpScale": 0.78
   },
   {
    "chapter": 7,
    "stage": 15,
-   "hpScale": 0.614
+   "hpScale": 0.705
   },
   {
    "chapter": 8,
    "stage": 15,
-   "hpScale": 0.662
+   "hpScale": 0.863
   },
   {
    "chapter": 9,
    "stage": 15,
-   "hpScale": 0.662
+   "hpScale": 0.638
   },
   {
    "chapter": 10,
    "stage": 15,
-   "hpScale": 0.63
+   "hpScale": 0.705
   }
  ],
  "endlessUnlockChapter": 3,
