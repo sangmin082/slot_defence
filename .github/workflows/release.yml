@@ -17,6 +17,9 @@ on:
         description: "인앱결제를 함께 넣지 못하면 앱도 제출하지 않는다"
         type: boolean
         default: true
+  # 커밋 메시지에 [store] 를 넣어 푸시하면 스토어 정보·스크린샷만 올린다 (심사 제출은 하지 않음)
+  push:
+    branches: ['**']
 
 concurrency:
   group: release
@@ -24,6 +27,7 @@ concurrency:
 
 jobs:
   store:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[store]')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -43,7 +47,8 @@ jobs:
           export ASC_KEY_PATH="$key_path"
           pip install --quiet pyjwt cryptography
           args=(--bundle-id com.slotdefense.game)
-          [ "${{ inputs.screenshots }}" = "true" ] || args+=(--no-screenshots)
+          # push([store]) 로 실행되면 inputs 가 비어 있다: 스크린샷은 올리고 제출은 하지 않는다
+          [ "${{ inputs.screenshots }}" = "false" ] && args+=(--no-screenshots)
           [ "${{ inputs.submit }}" = "true" ] && args+=(--submit)
           [ "${{ inputs.require_iaps }}" = "true" ] && args+=(--require-iaps)
           python3 scripts/release.py "${args[@]}"

@@ -1681,6 +1681,16 @@
         }
       }
     },
+    "이번 판 동안 유지되는 축복이에요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These blessings last for this battle"
+          }
+        }
+      }
+    },
     "일반": {
       "localizations": {
         "en": {

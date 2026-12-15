@@ -4,7 +4,8 @@ App Store Connect에 올리고, --submit이면 심사에 제출한다.
 
     python3 scripts/release.py --bundle-id com.slotdefense.game [--submit]
 
-스크린샷은 docs/screenshots/iphone/ 의 PNG(1320×2868, 6.9형)를 이름 순서대로 올린다.
+스토어 스크린샷은 docs/screenshots/store/ 의 PNG(1320×2868, 6.9형, 최대 10장)를 이름 순서대로 올린다.
+(docs/screenshots/iphone/ 은 CI 가 찍은 전체 장면 모음)
 환경 변수: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH
 """
 
@@ -36,7 +37,7 @@ LOCALES = {
         "subtitle": '랜덤 디펜스 · 합성 · 운빨 전략',
         # 업데이트할 때마다 바꾼다 (첫 버전에는 쓰이지 않음)
         "whatsNew": "버그 수정과 밸런스 개선",
-        "promotionalText": '슬롯을 돌려 영웅을 소환하고, 같은 유닛 3개를 합성해 신화 등급까지! 운과 전략이 만나는 랜덤 디펜스. 10챕터 150스테이지, 엔드리스, 매일 바뀌는 일일 도전까지 오프라인에서 즐기세요.',
+        "promotionalText": '슬롯을 돌려 영웅을 소환하고 합성해 신화 등급까지! 축복 3택1, 피버 타임, 황금 고블린으로 매 판이 달라지는 랜덤 디펜스. 150스테이지·엔드리스·일일 도전을 오프라인에서!',
         "keywords": '랜덤디펜스,합성,디펜스,운빨,타워디펜스,슬롯,방치,전략,오프라인,합성디펜스,신화,엔드리스',
         "description": """돌려라, 소환하라, 합성하라!
 슬롯 한 번에 운명이 바뀌는 판타지 랜덤 디펜스, 슬롯디펜스!
@@ -58,11 +59,19 @@ LOCALES = {
 - 일반(회색) → 희귀(파랑) → 영웅(보라) → 전설(주황) → 신화(빨강)
 - 등급이 오를수록 화려해지는 공격과 이펙트
 
+■ 매 판이 달라요
+- 축복 3택1: 웨이브를 넘길 때마다 나타나는 축복 중 하나를 골라 나만의 빌드 완성
+- 피버 타임: 적을 쓰러뜨려 불꽃 게이지를 채우면 공격 속도 폭발!
+- 황금 고블린: 가끔 나타나 도망치는 보물 고블린을 잡고 골드 대박
+- 조합 보너스: 같은 유닛을 많이 모을수록 더 강해져요
+- 영웅 특성: 영웅 등급부터 검사 회전 베기, 궁수 연사, 마법사 대폭발, 폭탄병 기절탄
+- 콤보: 연속 처치로 콤보를 쌓고 보너스 골드 획득
+
 ■ 즐길 거리 가득
 - 캠페인: 10개 챕터 × 15스테이지, 총 150스테이지
 - 엔드리스 모드: 몇 웨이브까지 버틸 수 있을까? Game Center 리더보드에 도전!
 - 일일 도전: 매일 모두에게 같은 조건으로 주어지는 오늘의 도전, 점수 랭킹 경쟁
-- 일일 미션: 매일 미션을 깨고 💎 보석 보상 받기
+- 일일 미션·출석 보상: 매일 미션을 깨고 출석해서 💎 보석 받기
 
 ■ 꾸준히 강해지는 재미
 - 💎 보석으로 유닛과 슬롯을 영구 강화
@@ -83,7 +92,7 @@ LOCALES = {
         "name": 'Slot Defense: Merge & Spin',
         "subtitle": 'Random Defense · Merge · Luck',
         "whatsNew": "Bug fixes and balance improvements.",
-        "promotionalText": 'Spin the magic slot to summon heroes, merge 3 of a kind and climb all the way to Mythic! 150 campaign stages, Endless mode and a new Daily Challenge every day — offline.',
+        "promotionalText": 'Spin to summon heroes and merge your way to Mythic! Blessings, Fever Time and Golden Goblins make every run different. 150 stages, Endless and Daily modes — offline.',
         "keywords": 'random defense,merge,tower defense,td,luck,strategy,offline,idle,spin,fantasy,hero,mage,archer',
         "description": """Spin. Summon. Merge!
 Slot Defense is a fantasy random-defense game where every spin can turn the tide.
@@ -105,11 +114,19 @@ Spin the 3-reel magic slot and the symbols you land summon Swordsmen, Archers, M
 - Common (gray) → Rare (blue) → Hero (purple) → Legend (orange) → Mythic (red)
 - Higher grades unlock flashier attacks and effects
 
+■ EVERY RUN IS DIFFERENT
+- Blessings: pick 1 of 3 blessings as you clear waves and craft your own build
+- Fever Time: fill the flame gauge by defeating enemies for a burst of attack speed
+- Golden Goblin: catch the treasure goblin before it runs away for a gold jackpot
+- Squad Bonus: field more of the same unit to make them stronger
+- Hero Traits: from Hero grade, Swordsman Whirlwind, Archer Volley, Mage Big Blast, Bomber Stun Shell
+- Combos: chain kills for combo bonus gold
+
 ■ PLENTY TO PLAY
 - Campaign: 10 chapters × 15 stages — 150 stages in total
 - Endless mode: how many waves can you survive? Compete on Game Center
 - Daily Challenge: the same date-based challenge for everyone, with a score leaderboard
-- Daily Missions: clear missions every day to earn 💎 gems
+- Daily Missions & Check-in: clear missions and check in every day to earn 💎 gems
 
 ■ GROW STRONGER
 - Spend 💎 gems on permanent unit and slot upgrades
@@ -141,6 +158,7 @@ Ads: rewarded ads are always optional (revive, double reward, free spin, extra d
 Tracking: the App Tracking Transparency prompt is shown once after the tutorial is completed."""
 
 SCREENSHOT_DIR = ROOT / "docs" / "screenshots" / "iphone"
+STORE_SCREENSHOT_DIR = ROOT / "docs" / "screenshots" / "store"
 IAP_SCREENSHOT = SCREENSHOT_DIR / "8_shop.png"
 
 AGE_RATING = {
@@ -530,7 +548,7 @@ def media_set(localization_id, kind, type_key, type_value, child):
 
 
 def upload_screenshots(localization_id):
-    shots = sorted(SCREENSHOT_DIR.glob("*.png"))
+    shots = sorted(STORE_SCREENSHOT_DIR.glob("*.png"))[:10]
     if not shots:
         raise ApiError(f"{SCREENSHOT_DIR}에 스크린샷이 없습니다")
     set_id = media_set(localization_id, "appScreenshotSets", "screenshotDisplayType", "APP_IPHONE_67",

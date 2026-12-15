@@ -59,8 +59,14 @@ struct BlessingPicker: View {
                     .scaleEffect(appeared ? 1 : 0.4)
                 VStack(spacing: 2) {
                     Text("축복을 하나 고르세요").font(.display(26)).foregroundStyle(Theme.parchment).inkOutline(1.6)
-                    Text("웨이브 \(wave) 돌파 보상 · 이번 판 동안 유지돼요")
-                        .font(.game(13)).foregroundStyle(Theme.parchment.opacity(0.75))
+                    Group {
+                        if wave >= 2 {
+                            Text("웨이브 \(wave) 돌파 보상 · 이번 판 동안 유지돼요")
+                        } else {
+                            Text("이번 판 동안 유지되는 축복이에요")
+                        }
+                    }
+                    .font(.game(13)).foregroundStyle(Theme.parchment.opacity(0.75))
                 }
                 ForEach(Array(offer.enumerated()), id: \.element.id) { index, blessing in
                     Button { choose(blessing) } label: {
