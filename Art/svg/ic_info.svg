@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs><clipPath id="info1"><circle cx="64" cy="64" r="50"/></clipPath></defs>
+  <g stroke="#2A1D2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="64" cy="64" r="50" fill="#2B5F99" stroke="none"/>
+    <g clip-path="url(#info1)"><g transform="translate(-9 -9)"><circle cx="64" cy="64" r="50" fill="#3E8ED0" stroke="none"/></g></g>
+    <circle cx="64" cy="64" r="50" fill="none"/>
+    <circle cx="64" cy="38" r="9" fill="#fff" stroke="none"/>
+    <path d="M52 56 H70 V92 H78 V100 H50 V92 H58 V64 H52 Z" fill="#fff" stroke="none"/>
+    <path d="M30 52 C32 38 42 26 56 22" stroke="#fff" stroke-width="6" fill="none" opacity="0.6"/>
+  </g>
+</svg>

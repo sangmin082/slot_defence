@@ -564,3 +564,41 @@ struct ProgressionTests {
         #expect(next > 0)
     }
 }
+
+@Suite("UnitStats")
+struct UnitStatsTests {
+    let rules = gameData.rules
+
+    @Test func baseArcherMatchesData() throws {
+        let archer = try #require(gameData.unit("archer"))
+        let stats = UnitStats.compute(archer, grade: 1, rules: rules)
+        #expect(stats.damage == archer.damage)
+        #expect(abs(stats.attacksPerSecond - 1 / archer.attackInterval) < 1e-9)
+        #expect(abs(stats.dps - archer.damage / archer.attackInterval) < 1e-9)
+        #expect(stats.canHitFlying)
+        #expect(stats.slowPercent == 0)
+    }
+
+    @Test func gradeAndUpgradesScale() throws {
+        let sword = try #require(gameData.unit("sword"))
+        let base = UnitStats.compute(sword, grade: 1, rules: rules)
+        let rare = UnitStats.compute(sword, grade: 2, rules: rules, damageMultiplier: 1.5, speedMultiplier: 1.2)
+        #expect(abs(rare.damage - base.damage * rules.gradeDamageMultiplier[1] * 1.5) < 1e-9)
+        #expect(abs(rare.attacksPerSecond - base.attacksPerSecond * rules.gradeSpeedMultiplier[1] * 1.2) < 1e-9)
+        #expect(!rare.canHitFlying)
+    }
+
+    @Test func bomberSlowPercent() throws {
+        let bomber = try #require(gameData.unit("bomber"))
+        let stats = UnitStats.compute(bomber, grade: 1, rules: rules)
+        #expect(stats.slowPercent == Int(((1 - bomber.slowFactor) * 100).rounded()))
+        #expect(stats.splashRadius == bomber.splashRadius)
+    }
+
+    @Test func gradeOutOfRangeIsClamped() throws {
+        let mage = try #require(gameData.unit("mage"))
+        let top = UnitStats.compute(mage, grade: rules.gradeDamageMultiplier.count, rules: rules)
+        #expect(UnitStats.compute(mage, grade: 99, rules: rules) == top)
+        #expect(UnitStats.compute(mage, grade: 0, rules: rules) == UnitStats.compute(mage, grade: 1, rules: rules))
+    }
+}

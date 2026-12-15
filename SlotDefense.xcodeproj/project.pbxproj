@@ -17,6 +17,7 @@
 		1ABFC2D80E13D429AF743EE7 /* AppTrackingTransparency.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B21674DD83903350FB53E29D /* AppTrackingTransparency.framework */; };
 		2254E3E640F1FC971C02E56B /* OFL-Jua.txt in Resources */ = {isa = PBXBuildFile; fileRef = CDAD500440A3C852291435AB /* OFL-Jua.txt */; };
 		2C9DD91D858B2303F221D75F /* AudioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7B5602E1ACF4A230DBF2D9A /* AudioManager.swift */; };
+		382708C061E2BF6EF1EFAEED /* UnitInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98C6D0BDC0D44693B5C58C86 /* UnitInfoView.swift */; };
 		43A19992E1A022B18EDF17A2 /* SlotDefenseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA222B2282C4E3B85CE2739 /* SlotDefenseApp.swift */; };
 		455ED57C8159DDA90532A428 /* BlackHanSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8B4241E1D299BB37182A93E0 /* BlackHanSans-Regular.ttf */; };
 		53CF35DACCA4C9E764BFCC45 /* Jua-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 37A5285AF2983815CE6331E7 /* Jua-Regular.ttf */; };
@@ -95,6 +96,7 @@
 		89E65DC8CCC519056BA79AB4 /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
 		8B4241E1D299BB37182A93E0 /* BlackHanSans-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "BlackHanSans-Regular.ttf"; sourceTree = "<group>"; };
 		9397B99EECCF45A88C9F7212 /* GameKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GameKit.framework; path = System/Library/Frameworks/GameKit.framework; sourceTree = SDKROOT; };
+		98C6D0BDC0D44693B5C58C86 /* UnitInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnitInfoView.swift; sourceTree = "<group>"; };
 		9F043E023E4DE49E4197CE72 /* coin.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = coin.wav; sourceTree = "<group>"; };
 		9F28AE7BC85059F8300423BB /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		AEBB7AF8EA5AB75750546267 /* boss.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = boss.wav; sourceTree = "<group>"; };
@@ -246,6 +248,7 @@
 				89E65DC8CCC519056BA79AB4 /* ResultView.swift */,
 				52E6D0278408AFB36C78E466 /* SlotPanel.swift */,
 				BD3C51A2DE98F31B3EB59B79 /* Theme.swift */,
+				98C6D0BDC0D44693B5C58C86 /* UnitInfoView.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -405,6 +408,7 @@
 				D62FAC83B9652FFB7EE3ABEE /* SlotPanel.swift in Sources */,
 				A287C1CC033982422537FED2 /* Textures.swift in Sources */,
 				5B09316BC361DF30A1F72FD4 /* Theme.swift in Sources */,
+				382708C061E2BF6EF1EFAEED /* UnitInfoView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

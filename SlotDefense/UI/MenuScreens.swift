@@ -142,6 +142,7 @@ struct StageNode: View {
 struct UpgradeView: View {
     @EnvironmentObject private var app: AppState
     @State private var tab = 0
+    @State private var info: UnitDef?
 
     var body: some View {
         VStack(spacing: 10) {
@@ -155,8 +156,12 @@ struct UpgradeView: View {
             ScrollView {
                 VStack(spacing: 10) {
                     if tab == 0 {
+                        Text("유닛을 누르면 능력치를 볼 수 있어요")
+                            .font(.game(13)).foregroundStyle(Theme.parchment.opacity(0.55))
                         ForEach(app.data.units) { unit in
-                            UnitUpgradeRow(unit: unit)
+                            UnitUpgradeRow(unit: unit) {
+                                withAnimation(.spring(response: 0.3)) { info = unit }
+                            }
                         }
                     } else {
                         ForEach(app.data.upgrades.slot) { params in
@@ -168,12 +173,26 @@ struct UpgradeView: View {
             }
             BannerAdView()
         }
+        .onAppear {
+            if let id = app.demoUnitInfo, let def = app.data.unit(id) {
+                info = def
+                app.demoUnitInfo = nil
+            }
+        }
+        .overlay {
+            if let info {
+                UnitInfoCard(def: info, grade: 1) {
+                    withAnimation(.easeOut(duration: 0.15)) { self.info = nil }
+                }
+            }
+        }
     }
 }
 
 struct UnitUpgradeRow: View {
     @EnvironmentObject private var app: AppState
     let unit: UnitDef
+    var showInfo: () -> Void = {}
 
     var body: some View {
         let progression = app.progression
@@ -181,14 +200,19 @@ struct UnitUpgradeRow: View {
         let cost = progression.unitUpgradeCost(unit.id)
         let locked = unit.mythic && !progression.unlockedMythics.contains(unit.id)
         HStack(spacing: 12) {
-            ZStack {
-                ArtImage(ArtName.unit(unit.id), size: 58)
-                    .saturation(locked ? 0 : 1)
-                    .opacity(locked ? 0.4 : 1)
-                if locked { ArtImage("ic_lock", size: 28) }
+            Button(action: showInfo) {
+            HStack(spacing: 12) {
+            ZStack(alignment: .bottomTrailing) {
+                ZStack {
+                    ArtImage(ArtName.unit(unit.id), size: 58)
+                        .saturation(locked ? 0 : 1)
+                        .opacity(locked ? 0.4 : 1)
+                    if locked { ArtImage("ic_lock", size: 28) }
+                }
+                .frame(width: 66, height: 66)
+                .parchment()
+                ArtImage("ic_info", size: 20).offset(x: 5, y: 2)
             }
-            .frame(width: 66, height: 66)
-            .parchment()
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
                     Text(unit.localizedName).font(.display(18))
@@ -201,6 +225,12 @@ struct UnitUpgradeRow: View {
                     Text("챕터 \(chapter) 보스 처치 시 해금").font(.game(12)).foregroundStyle(Theme.brass)
                 }
             }
+            }
+            .foregroundStyle(Theme.parchment)
+            .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text("\(unit.localizedName) 능력치 보기"))
             Spacer()
             UpgradeButton(cost: cost, gems: progression.save.gems) {
                 app.mutate { try? $0.upgradeUnit(unit.id) }

@@ -249,6 +249,14 @@ def ic_warning(d):
 
 
 @icon
+def ic_info(d):
+    d.shaded('circle cx="64" cy="64" r="50"', BLUE, BLUE_S)
+    d.add(f'<circle cx="64" cy="38" r="9" fill="#fff" stroke="none"/>')
+    d.add(f'<path d="M52 56 H70 V92 H78 V100 H50 V92 H58 V64 H52 Z" fill="#fff" stroke="none"/>')
+    d.hl("M30 52 C32 38 42 26 56 22", 6, .6)
+
+
+@icon
 def ic_hint(d):
     for x1, y1, x2, y2 in ((16, 26, 24, 32), (112, 26, 104, 32), (10, 58, 18, 58), (118, 58, 110, 58)):
         d.add(f'<path d="M{x1} {y1} L{x2} {y2}" stroke="{GOLD}" stroke-width="6"/>')

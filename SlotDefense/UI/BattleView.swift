@@ -40,7 +40,10 @@ struct BattleView: View {
             }
             .padding(.horizontal, 8)
             Spacer(minLength: 0)
-            SelectionBar(session: session)
+            SelectionBar(session: session) { def, grade in
+                session.paused = true
+                withAnimation(.spring(response: 0.3)) { info = (def, grade) }
+            }
             SlotPanel(session: session, rewardedReady: ads.isRewardedReady)
                 .padding(.horizontal, 10)
                 .padding(.bottom, 4)
@@ -59,6 +62,14 @@ struct BattleView: View {
         .overlay {
             if session.paused && session.outcome == nil && !session.showDefeatPrompt && pauseMenuVisible {
                 PauseMenu(session: session, resume: { pauseMenuVisible = false; session.paused = false })
+            }
+        }
+        .overlay {
+            if let info {
+                UnitInfoCard(def: info.def, grade: info.grade) {
+                    withAnimation(.easeOut(duration: 0.15)) { self.info = nil }
+                    session.paused = false
+                }
             }
         }
         .overlay {
@@ -87,6 +98,8 @@ struct BattleView: View {
 
     @State private var pauseMenuVisible = false
     @State private var showTip = true
+    /// 열려 있는 유닛 정보 카드 (열려 있는 동안 전투 일시정지)
+    @State private var info: (def: UnitDef, grade: Int)?
 }
 
 private struct PauseActionKey: EnvironmentKey {
@@ -201,12 +214,20 @@ struct EnemyCounter: View {
 
 struct SelectionBar: View {
     @ObservedObject var session: BattleSession
+    var showInfo: (UnitDef, Int) -> Void = { _, _ in }
 
     var body: some View {
         Group {
             if let selected = session.selectedUnit {
                 HStack(spacing: 10) {
-                    ArtImage(ArtName.unit(selected.def.id), size: 40)
+                    Button { showInfo(selected.def, selected.unit.grade) } label: {
+                        ZStack(alignment: .bottomTrailing) {
+                            ArtImage(ArtName.unit(selected.def.id), size: 40)
+                            ArtImage("ic_info", size: 18).offset(x: 4, y: 3)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text("유닛 정보"))
                     VStack(alignment: .leading, spacing: 1) {
                         Text("\(selected.def.localizedName) · \(gradeName(selected.unit.grade))")
                             .font(.display(16))
@@ -220,6 +241,14 @@ struct SelectionBar: View {
                         }
                     }
                     Spacer()
+                    Button { showInfo(selected.def, selected.unit.grade) } label: {
+                        Text("정보").font(.display(15))
+                            .padding(.horizontal, 12).padding(.vertical, 8)
+                            .background(Capsule().fill(Theme.sky))
+                            .overlay(Capsule().strokeBorder(Theme.ink, lineWidth: 2.5))
+                            .foregroundStyle(.white)
+                    }
+                    .buttonStyle(.plain)
                     Button {
                         session.sellSelected()
                     } label: {

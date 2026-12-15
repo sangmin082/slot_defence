@@ -1,6 +1,26 @@
 {
   "sourceLanguage": "ko",
   "strings": {
+    "%@ 능력치 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View %@ stats"
+          }
+        }
+      }
+    },
+    "%@회/초": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/s"
+          }
+        }
+      }
+    },
     "%lld회": {
       "localizations": {
         "en": {
@@ -107,6 +127,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Upgrade"
+          }
+        }
+      }
+    },
+    "강화 Lv.%lld 적용 중 · 공격력 +%lld%% · 공속 +%lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upgrade Lv.%lld · Attack +%lld%% · Speed +%lld%%"
           }
         }
       }
@@ -221,6 +251,26 @@
         }
       }
     },
+    "공격 속도": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atk speed"
+          }
+        }
+      }
+    },
+    "공격력": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attack"
+          }
+        }
+      }
+    },
     "공격력 +%lld%% · 공속 +%lld%%": {
       "localizations": {
         "en": {
@@ -331,12 +381,42 @@
         }
       }
     },
+    "광역 + 둔화": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Area + slow"
+          }
+        }
+      }
+    },
+    "광역 공격 · 반경 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Area attack · radius %lld"
+          }
+        }
+      }
+    },
     "광역 마법 · 방어막에 2배": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Splash magic · 2x vs shields"
+          }
+        }
+      }
+    },
+    "광역 마법사": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Area mage"
           }
         }
       }
@@ -431,6 +511,16 @@
         }
       }
     },
+    "근접 딜러": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melee damage"
+          }
+        }
+      }
+    },
     "기본: 스핀으로 소환하고 3개를 합성하세요": {
       "localizations": {
         "en": {
@@ -501,6 +591,16 @@
         }
       }
     },
+    "닫기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
     "데일리": {
       "localizations": {
         "en": {
@@ -567,6 +667,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hold reel %lld"
+          }
+        }
+      }
+    },
+    "맞은 적 이동 속도 -%lld%% (%@초)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slows targets by %lld%% (%@s)"
           }
         }
       }
@@ -821,6 +931,16 @@
         }
       }
     },
+    "사거리": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Range"
+          }
+        }
+      }
+    },
     "상점": {
       "localizations": {
         "en": {
@@ -927,6 +1047,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ranking"
+          }
+        }
+      }
+    },
+    "스킬: %lld초마다 모든 적 %@초 빙결 (보스는 둔화)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skill: every %lld s, freezes all enemies for %@ s (bosses are slowed)"
+          }
+        }
+      }
+    },
+    "스킬: %lld초마다 필드의 모든 적에게 공격력 %lld%% 화염": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skill: every %lld s, burns every enemy for %lld%% attack"
+          }
+        }
+      }
+    },
+    "스킬: 체력 %lld%% 미만인 적을 즉시 처치 (보스 제외)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skill: instantly defeats enemies below %lld%% HP (not bosses)"
+          }
+        }
+      }
+    },
+    "스킬: 필드에 있는 동안 모든 아군 공격 속도 +%lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skill: all allies attack %lld%% faster while on the field"
           }
         }
       }
@@ -1101,6 +1261,16 @@
         }
       }
     },
+    "신화 유닛": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mythic unit"
+          }
+        }
+      }
+    },
     "신화 유닛 탄생!": {
       "localizations": {
         "en": {
@@ -1191,6 +1361,16 @@
         }
       }
     },
+    "원거리 딜러": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ranged damage"
+          }
+        }
+      }
+    },
     "웨이브 %lld": {
       "localizations": {
         "en": {
@@ -1231,6 +1411,16 @@
         }
       }
     },
+    "유닛 정보": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unit info"
+          }
+        }
+      }
+    },
     "유닛·슬롯": {
       "localizations": {
         "en": {
@@ -1257,6 +1447,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Drag a unit onto a matching one to merge 3"
+          }
+        }
+      }
+    },
+    "유닛을 누르면 능력치를 볼 수 있어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a unit to see its stats"
           }
         }
       }
@@ -1337,6 +1537,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Legend"
+          }
+        }
+      }
+    },
+    "정보": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Info"
           }
         }
       }
@@ -1477,6 +1687,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld spins to pity"
+          }
+        }
+      }
+    },
+    "초당 피해": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DPS"
           }
         }
       }
@@ -1647,6 +1867,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enemies on field %lld / %lld"
+          }
+        }
+      }
+    },
+    "하늘의 적도 공격": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hits flying enemies"
+          }
+        }
+      }
+    },
+    "하늘의 적은 공격 못 함": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't hit flying enemies"
+          }
+        }
+      }
+    },
+    "한 번에 한 마리 공격": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hits one enemy at a time"
           }
         }
       }

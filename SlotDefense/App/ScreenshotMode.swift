@@ -45,6 +45,9 @@ struct ScreenshotMode {
             app.selectedChapter = 4
             app.route = .stageMap
         case "upgrade": app.route = .upgrade
+        case "unitinfo":
+            app.demoUnitInfo = "archer"
+            app.route = .upgrade
         case "shop": app.route = .shop
         case "missions": app.route = .missions
         case "battle", "merge", "jackpot", "boss":

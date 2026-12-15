@@ -421,7 +421,7 @@ public final class Battle {
     }
 
     private func unitDamage(_ def: UnitDef, grade: Int) -> Double {
-        def.damage * rules.gradeDamageMultiplier[grade - 1] * (modifiers.unitDamage[def.id] ?? 1)
+        UnitStats.damage(def, grade: grade, rules: rules, damageMultiplier: modifiers.unitDamage[def.id] ?? 1)
     }
 
     private func unitsAct(_ dt: Double) {
@@ -455,7 +455,8 @@ public final class Battle {
             if unit.cooldown <= 0 {
                 if let target = findTarget(from: unitPositions[cell], def: def) {
                     attack(def, damage: damage, target: target, unit: unit, cell: cell)
-                    let speed = rules.gradeSpeedMultiplier[unit.grade - 1] * (modifiers.unitSpeed[def.id] ?? 1) * buff
+                    let speed = UnitStats.speedMultiplier(grade: unit.grade, rules: rules,
+                                                          speedMultiplier: modifiers.unitSpeed[def.id] ?? 1, buff: buff)
                     unit.cooldown = def.attackInterval / speed
                 } else {
                     unit.cooldown = 0
