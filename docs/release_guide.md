@@ -10,7 +10,7 @@
 | Core 테스트 78개, iOS 빌드 CI, 스크린샷 자동 촬영 | ✅ |
 | 밸런스 시뮬레이터 튜닝 ([balance_report.md](balance_report.md)) | ✅ |
 | 서명·번들 ID·App Store Connect 앱 레코드·TestFlight 업로드 | ✅ (커밋 메시지 `[testflight]` 로 자동) |
-| 스토어 문구(한국어·영어)·키워드·스크린샷 10장·심사 메모 | ✅ 준비됨 (`scripts/release.py`, `docs/screenshots/store/`) |
+| 스토어 문구(한국어·영어)·키워드·스크린샷 10장·가격·판매 지역·연령 등급·인앱결제 심사 정보·심사 메모 | ✅ App Store Connect 에 업로드 완료 (2026-12-15, 버전 1.0.0, 빌드 39 연결) |
 | AdMob 실 광고 ID | ❌ **사람이 해야 함** (지금 Release 빌드도 테스트 광고) |
 | App Privacy 설문, 유료 앱 계약 | ❌ **사람이 해야 함** (웹 전용) |
 | 실기기 플레이 확인 | ❌ **사람이 해야 함** |
@@ -54,7 +54,8 @@ https://appstoreconnect.apple.com → 슬롯디펜스
 - 심사 연락처(이름·전화·이메일)가 비어 있다는 경고가 나오면 **앱 심사 정보**에 입력
 
 ### 5. 심사 제출
-2~4 가 끝나고 실 광고 ID 빌드가 TestFlight 에 올라간 뒤:
+2~4 가 끝나고 실 광고 ID 빌드가 TestFlight 에 올라간 뒤 (지금 연결된 빌드 39 는 테스트 광고 빌드라 제출하면 안 됨 —
+새 빌드를 올린 뒤 `[store]` 또는 워크플로를 다시 실행하면 최신 빌드로 바뀜):
 - Actions → **App Store 출시 준비** → Run workflow → `submit` 켜고 실행
 - 또는 Claude 에게 "심사 제출해줘"
 
