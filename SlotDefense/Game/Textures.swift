@@ -26,9 +26,9 @@ enum Textures {
     static func text(_ text: String, size: CGFloat, color: UIColor, weight: UIFont.Weight = .black) -> SKTexture {
         let key = "t|\(text)|\(size)|\(color.description)|\(weight.rawValue)"
         if let texture = cache[key] { return texture }
-        let font = UIFont.systemFont(ofSize: size, weight: weight)
+        let font = UIFont(name: "BlackHanSans-Regular", size: size) ?? UIFont.systemFont(ofSize: size, weight: weight)
         let attributes: [NSAttributedString.Key: Any] = [
-            .font: font, .foregroundColor: color, .strokeColor: UIColor.black, .strokeWidth: -3.0,
+            .font: font, .foregroundColor: color, .strokeColor: UIColor(Theme.ink), .strokeWidth: -5.0,
         ]
         let string = NSAttributedString(string: text, attributes: attributes)
         let bounds = string.size()
@@ -57,6 +57,56 @@ enum Textures {
         return texture
     }
 
+    /// 발밑 등급 빛: 가운데가 밝은 부드러운 원 (흰색, 노드 color 로 물들인다)
+    static func glow() -> SKTexture {
+        let key = "glow"
+        if let texture = cache[key] { return texture }
+        let side: CGFloat = 64
+        let image = UIGraphicsImageRenderer(size: CGSize(width: side, height: side)).image { context in
+            let colors = [UIColor.white.withAlphaComponent(0.9).cgColor, UIColor.white.withAlphaComponent(0.35).cgColor,
+                          UIColor.white.withAlphaComponent(0).cgColor] as CFArray
+            if let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: [0, 0.55, 1]) {
+                let center = CGPoint(x: side / 2, y: side / 2)
+                context.cgContext.drawRadialGradient(gradient, startCenter: center, startRadius: 0,
+                                                     endCenter: center, endRadius: side / 2, options: [])
+            }
+        }
+        let texture = SKTexture(image: image)
+        cache[key] = texture
+        return texture
+    }
+
+    /// 검 휘두르기 궤적: 잉크 테두리가 있는 초승달 (오른쪽으로 베는 모양)
+    static func slash() -> SKTexture {
+        let key = "slash"
+        if let texture = cache[key] { return texture }
+        let side: CGFloat = 96
+        let image = UIGraphicsImageRenderer(size: CGSize(width: side, height: side)).image { _ in
+            let center = CGPoint(x: side * 0.32, y: side / 2)
+            let path = UIBezierPath()
+            path.addArc(withCenter: center, radius: side * 0.42, startAngle: -.pi * 0.42, endAngle: .pi * 0.42, clockwise: true)
+            path.addArc(withCenter: CGPoint(x: center.x - side * 0.06, y: center.y), radius: side * 0.34,
+                        startAngle: .pi * 0.38, endAngle: -.pi * 0.38, clockwise: false)
+            path.close()
+            UIColor(Theme.ink).setStroke()
+            path.lineWidth = 5
+            path.lineJoinStyle = .round
+            path.stroke()
+            UIColor.white.setFill()
+            path.fill()
+            // 안쪽 밝은 노란 줄
+            let inner = UIBezierPath()
+            inner.addArc(withCenter: center, radius: side * 0.39, startAngle: -.pi * 0.3, endAngle: .pi * 0.3, clockwise: true)
+            UIColor(Theme.brass).withAlphaComponent(0.8).setStroke()
+            inner.lineWidth = 3
+            inner.lineCapStyle = .round
+            inner.stroke()
+        }
+        let texture = SKTexture(image: image)
+        cache[key] = texture
+        return texture
+    }
+
     static func ring(radius: CGFloat, width: CGFloat, color: UIColor) -> SKTexture {
         let key = "r|\(radius)|\(width)|\(color.description)"
         if let texture = cache[key] { return texture }
@@ -65,38 +115,6 @@ enum Textures {
             color.setStroke()
             let path = UIBezierPath(ovalIn: CGRect(x: width, y: width, width: radius * 2, height: radius * 2))
             path.lineWidth = width
-            path.stroke()
-        }
-        let texture = SKTexture(image: image)
-        cache[key] = texture
-        return texture
-    }
-
-    /// 유닛 칸 배경: 잉크 외곽선 + 등급 색 판 + 아랫단 + 위쪽 반사광
-    static func unitFrame(size: CGFloat, grade: Int) -> SKTexture {
-        let key = "u|\(size)|\(grade)"
-        if let texture = cache[key] { return texture }
-        let color = Theme.gradeUIColor(grade)
-        let ink = UIColor(Theme.ink)
-        let image = UIGraphicsImageRenderer(size: CGSize(width: size, height: size)).image { _ in
-            let radius = size * 0.24
-            let body = CGRect(x: 2, y: 2, width: size - 4, height: size - 7)
-            // 아랫단
-            ink.setFill()
-            UIBezierPath(roundedRect: body.offsetBy(dx: 0, dy: 3), cornerRadius: radius).fill()
-            // 판
-            let path = UIBezierPath(roundedRect: body, cornerRadius: radius)
-            color.darker(0.25).setFill()
-            path.fill()
-            let inner = UIBezierPath(roundedRect: body.insetBy(dx: 4, dy: 4).offsetBy(dx: 0, dy: -1), cornerRadius: radius * 0.7)
-            color.setFill()
-            inner.fill()
-            // 반사광
-            UIColor.white.withAlphaComponent(0.35).setFill()
-            UIBezierPath(roundedRect: CGRect(x: body.minX + 7, y: body.minY + 5, width: body.width * 0.45, height: 3.5),
-                         cornerRadius: 2).fill()
-            ink.setStroke()
-            path.lineWidth = 2.5
             path.stroke()
         }
         let texture = SKTexture(image: image)

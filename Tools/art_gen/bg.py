@@ -40,12 +40,16 @@ def dist_path(x, y):
     return math.hypot(dx, dy)
 
 
+SPOTS = [(GX + c * CELL + 23, GY + r * CELL + 23 + 15) for r in range(ROWS) for c in range(COLS)]
+
+
 def free(x, y, r):
     if dist_path(x, y) < ROAD_W / 2 + 2 + r:
         return False
-    x0, y0, x1, y1 = SLAB
-    if x0 - r - 3 < x < x1 + r + 3 and y0 - r - 3 < y < y1 + r + 4:
-        return False
+    # keep clear of where units stand (their body rises ~40px above the feet)
+    for sx, sy in SPOTS:
+        if abs(x - sx) < 17 + r and sy - 42 - r < y < sy + 7 + r:
+            return False
     return True
 
 
@@ -265,19 +269,53 @@ def road(t):
             f'<path d="{d}" fill="none" stroke="{t["road"]}" stroke-width="{ROAD_W - 8}" stroke-linejoin="round"/>']
 
 
-def grid(t):
+def mix(a, b, k):
+    """hex colour a→b by k (0..1)."""
+    ca = [int(a[i:i + 2], 16) for i in (1, 3, 5)]
+    cb = [int(b[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(x + (y - x) * k):02X}" for x, y in zip(ca, cb))
+
+
+def clearing_d(rnd):
+    """wobbly rounded-rect outline around the unit area (no ink: it is ground, not a board)."""
     x0, y0, x1, y1 = SLAB
-    out = [f'<rect x="{x0}" y="{y0 + 3}" width="{x1 - x0}" height="{y1 - y0}" rx="9" fill="#000" opacity=".16"/>',
-           f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" rx="9" fill="{t["slab"]}" stroke="{K}" stroke-width="2.5"/>']
-    for r in range(ROWS):
-        for c in range(COLS):
-            x, y = GX + c * CELL, GY + r * CELL
-            out.append(f'<rect x="{x + 3}" y="{y + 3}" width="40" height="40" rx="6" fill="{t["sh"]}" stroke="{K}" stroke-width="2.2"/>')
-            out.append(f'<rect x="{x + 5}" y="{y + 5}" width="36" height="32" rx="4.5" fill="{t["tile"]}"/>')
-            out.append(f'<path d="M{x + 8} {y + 30} V{y + 11} Q{x + 8} {y + 8} {x + 11} {y + 8} H{x + 34}" stroke="{t["hi"]}" '
-                       f'stroke-width="2" fill="none" stroke-linecap="round"/>')
-            cx, cy = x + 23, y + 21
-            out.append(f'<path d="M{cx} {cy - 5} L{cx + 5} {cy} L{cx} {cy + 5} L{cx - 5} {cy} Z" fill="{t["sh"]}" opacity=".45"/>')
+    x0, y0, x1, y1 = x0 - 4, y0 - 4, x1 + 4, y1 + 4
+    r = 26
+    pts = []
+    def corner(cx, cy, a0):
+        for k in range(5):
+            a = math.radians(a0 + k * 22.5)
+            pts.append((cx + math.cos(a) * r, cy + math.sin(a) * r))
+    # walk clockwise (svg y down): top edge, right, bottom, left
+    for x in range(int(x0 + r), int(x1 - r), 24):
+        pts.append((x, y0))
+    corner(x1 - r, y0 + r, -90)
+    for y in range(int(y0 + r), int(y1 - r), 24):
+        pts.append((x1, y))
+    corner(x1 - r, y1 - r, 0)
+    for x in range(int(x1 - r), int(x0 + r), -24):
+        pts.append((x, y1))
+    corner(x0 + r, y1 - r, 90)
+    for y in range(int(y1 - r), int(y0 + r), -24):
+        pts.append((x0, y))
+    corner(x0 + r, y0 + r, 180)
+    pts = [(x + rnd.uniform(-3, 3), y + rnd.uniform(-3, 3)) for x, y in pts]
+    d = f"M{f((pts[0][0] + pts[-1][0]) / 2)} {f((pts[0][1] + pts[-1][1]) / 2)} "
+    for i, (x, y) in enumerate(pts):
+        nx, ny = pts[(i + 1) % len(pts)]
+        d += f"Q{f(x)} {f(y)} {f((x + nx) / 2)} {f((y + ny) / 2)} "
+    return d + "Z"
+
+
+def grid(t, rnd):
+    """standing spots only: a soft trodden patch + faint dashed ring under each unit's feet. No board, no tiles."""
+    out = []
+    worn = mix(t["ground"], t["road"], 0.5)
+    for sx, sy in SPOTS:
+        out.append(f'<ellipse cx="{sx}" cy="{sy}" rx="19" ry="7.5" fill="{worn}" opacity=".7"/>')
+        out.append(f'<ellipse cx="{sx}" cy="{sy}" rx="15" ry="5.5" fill="#000" opacity=".08"/>')
+        out.append(f'<ellipse cx="{sx}" cy="{sy}" rx="15" ry="5.5" fill="none" stroke="{t["hi"]}" '
+                   f'stroke-width="1.2" stroke-dasharray="3 3" opacity=".5"/>')
     return out
 
 
@@ -299,7 +337,7 @@ def build_one(n):
         elif side == 2: x, y = PX0 + off, PY0 + u * (PY1 - PY0)
         else: x, y = PX1 + off, PY0 + u * (PY1 - PY0)
         parts.append(f'<ellipse cx="{f(x)}" cy="{f(y)}" rx="{f(rnd.uniform(1, 2.2))}" ry="{f(rnd.uniform(.8, 1.5))}" fill="{t["edge"]}" opacity=".35"/>')
-    parts += grid(t)
+    parts += grid(t, rnd)
     svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300">\n  '
            + "\n  ".join(parts) + "\n</svg>\n")
     (OUT / f"bg_field_{n}.svg").write_text(svg)

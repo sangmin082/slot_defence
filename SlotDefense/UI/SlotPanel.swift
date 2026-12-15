@@ -79,7 +79,7 @@ struct SlotPanel: View {
                         }
                         .font(.display(14))
                     }
-                    .frame(maxWidth: .infinity, minHeight: 58)
+                    .frame(maxWidth: .infinity, minHeight: 64)
                     .foregroundStyle(canSpin ? Theme.ink : Theme.parchment.opacity(0.6))
                     .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(canSpin ? Theme.brass : Theme.slateLight))
                     .overlay(alignment: .top) {
@@ -127,10 +127,14 @@ struct ReelView: View {
             let elapsed = context.date.timeIntervalSince(spinStart)
             let rolling = spinning && !held && elapsed < stopDelay
             let shown = rolling ? pool[Int(elapsed * 22) % pool.count] : (spinning ? finalSymbol : symbol)
-            SymbolView(symbolId: shown, size: 54, sealed: !rolling && shown == sealedSymbol)
+            // 릴이 멈추는 순간 심볼이 툭 튀어 오른다
+            let since = elapsed - stopDelay
+            let bounce: CGFloat = (spinning && !held && since >= 0 && since < 0.25) ? 1 + 0.2 * sin(CGFloat(since / 0.25) * .pi) : 1
+            SymbolView(symbolId: shown, size: 66, sealed: !rolling && shown == sealedSymbol)
+                .scaleEffect(bounce)
                 .blur(radius: rolling ? 1.5 : 0)
                 .offset(y: rolling ? CGFloat((elapsed * 22).truncatingRemainder(dividingBy: 1)) * 14 - 7 : 0)
-                .frame(maxWidth: .infinity, minHeight: 70)
+                .frame(maxWidth: .infinity, minHeight: 86)
                 .background(Theme.parchment)
                 // 위아래 안쪽 그림자 (둥근 릴 느낌)
                 .overlay(alignment: .top) { Theme.parchmentShade.frame(height: 9) }
