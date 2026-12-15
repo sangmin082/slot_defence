@@ -81,7 +81,7 @@ jobs:
           ADMOB_BANNER_IOS: ${{ secrets.ADMOB_BANNER_IOS }}
         run: |
           f=SlotDefense/Config/Release.xcconfig
-          set_id() { [ -n "$2" ] && sed -i '' "s|^$1 = .*|$1 = $2|" "$f" && echo "$1 설정됨" || echo "$1: 테스트 ID 유지"; }
+          set_id() { [ -n "$2" ] && sed -i '' "s|^$1 = .*|$1 = $2|" "$f" && echo "$1 설정됨" || echo "$1: Secret 없음 — Release.xcconfig 값 사용"; }
           set_id ADMOB_APP_ID "$ADMOB_APP_ID_IOS"
           set_id ADMOB_REWARDED_ID "$ADMOB_REWARDED_IOS"
           set_id ADMOB_INTERSTITIAL_ID "$ADMOB_INTERSTITIAL_IOS"
