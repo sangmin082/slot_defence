@@ -113,14 +113,18 @@ final class BattleScene: SKScene {
         syncCombo()
     }
 
+    /// 스크린샷 모드: 이벤트 없이 황금 고블린으로 표시
+    func registerGoldGoblin(_ id: Int) { goldGoblins.insert(id) }
+
     private func syncCombo() {
         let combo = battle.combo
         guard combo != shownCombo else { return }
         let showFrom = battle.data.features.combo.showFrom
         shownCombo = combo
         if combo >= showFrom {
+            // 숫자마다 새 그림이라 캐시에 넣지 않는다
             let texture = Textures.text(String(localized: "\(combo) 콤보"), size: combo >= 50 ? 22 : 18,
-                                        color: combo >= 25 ? UIColor(Theme.crimson) : UIColor(Theme.brass))
+                                        color: combo >= 25 ? UIColor(Theme.crimson) : UIColor(Theme.brass), cached: false)
             comboLabel.texture = texture
             comboLabel.size = texture.size()
             comboLabel.removeAction(forKey: "fade")

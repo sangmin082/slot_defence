@@ -23,7 +23,8 @@ enum Textures {
     }
 
     /// 굵은 숫자/글자 (데미지 숫자 대신 쓰지 않음, 7 심볼 등)
-    static func text(_ text: String, size: CGFloat, color: UIColor, weight: UIFont.Weight = .black) -> SKTexture {
+    static func text(_ text: String, size: CGFloat, color: UIColor, weight: UIFont.Weight = .black,
+                     cached: Bool = true) -> SKTexture {
         let key = "t|\(text)|\(size)|\(color.description)|\(weight.rawValue)"
         if let texture = cache[key] { return texture }
         let font = UIFont(name: "BlackHanSans-Regular", size: size) ?? UIFont.systemFont(ofSize: size, weight: weight)
@@ -53,7 +54,7 @@ enum Textures {
             UIBezierPath(ovalIn: rect).fill()
         }
         let texture = SKTexture(image: image)
-        cache[key] = texture
+        if cached { cache[key] = texture }
         return texture
     }
 

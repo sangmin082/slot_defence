@@ -115,8 +115,8 @@ struct ScreenshotMode {
         }
         if demo == "fever" {
             battle.debugStartFever()
-            battle.debugSpawnGoldGoblin()
             battle.debugSetCombo(27)
+            battle.debugSpawnGoldGoblin()
             for _ in 0..<Int(1.2 / Battle.tick) { battle.step() }
             session.holdBanner = true
             session.showBanner(String(localized: "황금 고블린 출현! 놓치지 마세요"), icon: "enemy_goldGoblin")
@@ -124,6 +124,9 @@ struct ScreenshotMode {
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) { session.paused = true }
         }
         _ = battle.drainEvents()
+        if demo == "fever", let goblin = battle.enemies.last(where: { $0.escapeDistance != nil }) {
+            session.scene?.registerGoldGoblin(goblin.id)
+        }
         session.refreshHUD()
     }
 }

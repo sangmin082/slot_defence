@@ -394,6 +394,9 @@ extension GameData {
                 throw GameDataError.invalid("축복 \(blessing.id) 의 유닛이 없습니다")
             }
         }
+        if features.fever.maxPoints > 0 && features.fever.duration <= 0 {
+            throw GameDataError.invalid("피버 지속 시간이 0 입니다")
+        }
         if features.blessing.firstWave > 0 && (features.blessing.every < 1 || features.blessing.choices < 1) {
             throw GameDataError.invalid("축복 일정이 잘못되었습니다")
         }

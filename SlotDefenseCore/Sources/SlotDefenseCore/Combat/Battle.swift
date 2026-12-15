@@ -340,7 +340,7 @@ public final class Battle {
             return enemies[a].distance > enemies[b].distance
         }
         var dead = Set<Int>()
-        for index in order where removed < rules.reviveKill {
+        for index in order where removed < rules.reviveKill && enemies[index].escapeDistance == nil {
             removed += enemies[index].countWeight
             dead.insert(enemies[index].id)
         }
@@ -388,6 +388,8 @@ public final class Battle {
     }
 
     private func startWave(_ number: Int) {
+        // 아직 안 나온 황금 고블린은 이 웨이브로 넘기지 않는다
+        goblinTimer = nil
         let wave: WaveDefinition
         if let params = stage.endless {
             wave = generator.endlessWave(number, params: params, seed: stage.seed)
@@ -823,7 +825,7 @@ public final class Battle {
             }
             return
         }
-        let cleared = spawnQueue.isEmpty && enemies.isEmpty && waveElapsed >= rules.earlyWaveDelay
+        let cleared = spawnQueue.isEmpty && enemies.isEmpty && goblinTimer == nil && waveElapsed >= rules.earlyWaveDelay
         if waveTimer <= 0 || cleared {
             stats.wavesCleared = waveNumber
             addGold(waveBonus())

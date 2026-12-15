@@ -8,7 +8,7 @@
    "nameEn": "Meadow",
    "feature": "basic",
    "waves": 10,
-   "hpMultiplier": 16.22,
+   "hpMultiplier": 18.11,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.14,
    "enemiesPerWave": 12,
