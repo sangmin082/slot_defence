@@ -485,6 +485,9 @@ def attach_build(app_id, version_id, target):
             print(f"  최근 빌드 {item['attributes'].get('version')}: 버전 {versions.get(pre.get('id'), '?')}, "
                   f"처리 상태 {item['attributes'].get('processingState')}")
         raise ApiError(f"버전 {target}으로 처리가 끝난 빌드가 없습니다 — iOS TestFlight 를 돌리고 10~30분 뒤 다시 실행하세요")
+    recent = call("GET", "/v1/builds", {"filter[app]": app_id, "sort": "-uploadedDate", "limit": 3})["data"]
+    for item in recent:
+        print(f"  최근 업로드 빌드 {item['attributes'].get('version')}: 처리 상태 {item['attributes'].get('processingState')}")
     build = builds[0]
     call("PATCH", f"/v1/appStoreVersions/{version_id}/relationships/build", body=ref("builds", build["id"]))
     print(f"빌드 {build['attributes'].get('version')}을 붙였습니다")
