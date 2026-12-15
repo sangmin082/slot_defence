@@ -313,7 +313,9 @@ def set_app_info(app_id):
             text = LOCALES.get(locale) or LOCALES.get(locale.split("-")[0])
             if not text:
                 continue
-            attributes = {"subtitle": text["subtitle"], "privacyPolicyUrl": PRIVACY_URL, "name": text.get("name", STORE_NAME)}
+            wanted = text.get("name", STORE_NAME)
+            print(f"{locale} 현재 앱 이름: '{loc['attributes'].get('name')}' / 원하는 이름: '{wanted}'")
+            attributes = {"subtitle": text["subtitle"], "privacyPolicyUrl": PRIVACY_URL, "name": wanted}
             try:
                 call("PATCH", f"/v1/appInfoLocalizations/{loc['id']}", body={"data": {
                     "type": "appInfoLocalizations", "id": loc["id"], "attributes": attributes}})
@@ -324,7 +326,7 @@ def set_app_info(app_id):
                 attributes.pop("name")
                 call("PATCH", f"/v1/appInfoLocalizations/{loc['id']}", body={"data": {
                     "type": "appInfoLocalizations", "id": loc["id"], "attributes": attributes}})
-                print(f"::warning::앱 이름 '{attributes.get('name', STORE_NAME)}'은 쓸 수 없어 기존 이름을 둡니다")
+                print(f"::warning::{locale} 앱 이름 '{wanted}'은 쓸 수 없어 기존 이름 '{loc['attributes'].get('name')}'을 둡니다")
         # 영어(미국) 등 아직 없는 언어는 새로 만든다
         have = {loc["attributes"]["locale"].split("-")[0] for loc in locs}
         for locale, text in LOCALES.items():
