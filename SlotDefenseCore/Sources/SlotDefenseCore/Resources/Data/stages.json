@@ -95,7 +95,7 @@
    "nameEn": "Bat Cave",
    "feature": "flying",
    "waves": 19,
-   "hpMultiplier": 35.007,
+   "hpMultiplier": 39.086,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 15,
@@ -125,7 +125,7 @@
    "nameEn": "Turtle Fort",
    "feature": "shield",
    "waves": 22,
-   "hpMultiplier": 62.701,
+   "hpMultiplier": 81.088,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 16,
@@ -156,7 +156,7 @@
    "nameEn": "Slime Swamp",
    "feature": "split",
    "waves": 25,
-   "hpMultiplier": 66.675,
+   "hpMultiplier": 92.801,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 17,
@@ -188,7 +188,7 @@
    "nameEn": "Troll Peaks",
    "feature": "regen",
    "waves": 28,
-   "hpMultiplier": 89.741,
+   "hpMultiplier": 134.428,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 18,
@@ -353,17 +353,17 @@
   {
    "chapter": 5,
    "stage": 15,
-   "hpScale": 0.78
+   "hpScale": 0.705
   },
   {
    "chapter": 6,
    "stage": 15,
-   "hpScale": 0.78
+   "hpScale": 0.705
   },
   {
    "chapter": 7,
    "stage": 15,
-   "hpScale": 0.705
+   "hpScale": 0.638
   },
   {
    "chapter": 8,

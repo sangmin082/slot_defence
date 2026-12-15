@@ -73,7 +73,9 @@ final class BattleScene: SKScene {
         gate.run(.repeatForever(.rotate(byAngle: -.pi * 2, duration: 3)))
         addChild(gate)
         comboLabel.anchorPoint = CGPoint(x: 1, y: 1)
-        comboLabel.position = CGPoint(x: size.width - 10, y: size.height - 8)
+        // 화면 위쪽은 잘릴 수 있어 길 안쪽 오른쪽 위에 둔다
+        comboLabel.position = CGPoint(x: size.width - CGFloat(rules.pathInset) - 22,
+                                      y: size.height - CGFloat(rules.pathInset) - 22)
         comboLabel.zPosition = 60
         comboLabel.alpha = 0
         addChild(comboLabel)
