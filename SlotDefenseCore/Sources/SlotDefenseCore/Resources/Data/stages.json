@@ -66,7 +66,7 @@
    "nameEn": "Lucky Canyon",
    "feature": "seven",
    "waves": 16,
-   "hpMultiplier": 19.492,
+   "hpMultiplier": 28.556,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.14,
    "enemiesPerWave": 14,
@@ -343,7 +343,7 @@
   {
    "chapter": 3,
    "stage": 15,
-   "hpScale": 0.454
+   "hpScale": 0.522
   },
   {
    "chapter": 4,
