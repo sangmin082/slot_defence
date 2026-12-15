@@ -40,6 +40,8 @@ final class BattleSession: ObservableObject {
     @Published var holdIndex: Int?
     @Published var selectedCell: Int?
     @Published private(set) var banner: String?
+    /// 배너 옆 그림 (Assets 이름)
+    @Published private(set) var bannerIcon: String?
     @Published private(set) var lastOutcome: SlotOutcome?
     @Published var paused = false
     @Published var speed: Double = 1
@@ -191,14 +193,14 @@ final class BattleSession: ObservableObject {
             AudioManager.shared.play(.jackpot)
             Haptics.heavyImpact()
             scene?.jackpot()
-            showBanner(String(localized: "🔥 777 잭팟! 신화 소환!"))
+            showBanner(String(localized: "777 잭팟! 신화 소환!"), icon: "sym_seven")
         } else if outcome.isTriple {
             AudioManager.shared.play(.merge)
             Haptics.success()
             if outcome.fromPity {
                 showBanner(String(localized: "천장 발동! 3개 일치 확정"))
             } else if outcome.gold > 0 && outcome.summons.isEmpty {
-                showBanner(String(localized: "골드 잭팟! +\(outcome.gold)"))
+                showBanner(String(localized: "골드 잭팟! +\(outcome.gold)"), icon: "sym_coin")
             } else {
                 showBanner(String(localized: "3개 일치! 희귀 유닛 소환"))
             }
@@ -228,8 +230,11 @@ final class BattleSession: ObservableObject {
     /// 스크린샷 모드: 배너를 지우지 않는다
     var holdBanner = false
 
-    func showBanner(_ text: String) {
-        withAnimation(.spring(response: 0.3)) { banner = text }
+    func showBanner(_ text: String, icon: String? = nil) {
+        withAnimation(.spring(response: 0.3)) {
+            banner = text
+            bannerIcon = icon
+        }
         if holdBanner { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) { [weak self] in
             withAnimation { if self?.banner == text { self?.banner = nil } }
@@ -251,7 +256,7 @@ final class BattleSession: ObservableObject {
             AudioManager.shared.play(.merge)
             Haptics.success()
             if merged.unit.grade >= battle.rules.maxGrade {
-                showBanner(String(localized: "✨ 신화 유닛 탄생!"))
+                showBanner(String(localized: "신화 유닛 탄생!"), icon: "fx_sparkle")
                 scene?.jackpot()
             }
             if tutorial == .merge || tutorial == .drag { tutorial = .done }
@@ -304,7 +309,7 @@ final class BattleSession: ObservableObject {
         holdBanner = true
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
             self?.scene?.jackpot(hold: true)
-            self?.showBanner(String(localized: "🔥 777 잭팟! 신화 소환!"))
+            self?.showBanner(String(localized: "777 잭팟! 신화 소환!"), icon: "sym_seven")
         }
     }
 

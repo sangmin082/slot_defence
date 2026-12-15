@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs><clipPath id="miss1"><rect x="28" y="22" width="72" height="84" rx="4"/></clipPath><clipPath id="miss2"><rect x="18" y="14" width="92" height="16" rx="8"/></clipPath><clipPath id="miss3"><rect x="18" y="98" width="92" height="16" rx="8"/></clipPath></defs>
+  <g stroke="#2A1D2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="28" y="22" width="72" height="84" rx="4" fill="#D9C39A" stroke="none"/>
+    <g clip-path="url(#miss1)"><g transform="translate(-9 -9)"><rect x="28" y="22" width="72" height="84" rx="4" fill="#F4E6C8" stroke="none"/></g></g>
+    <rect x="28" y="22" width="72" height="84" rx="4" fill="none"/>
+    <rect x="18" y="14" width="92" height="16" rx="8" fill="#B9A06F" stroke="none"/>
+    <g clip-path="url(#miss2)"><g transform="translate(-5 -5)"><rect x="18" y="14" width="92" height="16" rx="8" fill="#D9C39A" stroke="none"/></g></g>
+    <rect x="18" y="14" width="92" height="16" rx="8" fill="none"/>
+    <rect x="18" y="98" width="92" height="16" rx="8" fill="#B9A06F" stroke="none"/>
+    <g clip-path="url(#miss3)"><g transform="translate(-5 -5)"><rect x="18" y="98" width="92" height="16" rx="8" fill="#D9C39A" stroke="none"/></g></g>
+    <rect x="18" y="98" width="92" height="16" rx="8" fill="none"/>
+    <path d="M42 44 H86 M42 58 H72" fill="none" stroke-width="4.5"/>
+    <path d="M46 80 L58 91 L84 66" fill="none" stroke-width="23" stroke-linecap="round"/>
+    <path d="M46 80 L58 91 L84 66" fill="none" stroke="#4F8A2E" stroke-width="9" stroke-linecap="round"/>
+    <path d="M46 80 L58 91 L84 66" fill="none" stroke="#7BBE4A" stroke-width="9" stroke-linecap="round" transform="translate(-3 -3)"/>
+  </g>
+</svg>

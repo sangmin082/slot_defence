@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<g stroke="#2A1D2E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<defs><clipPath id="t"><circle cx="58" cy="70" r="48"/></clipPath></defs>
+<circle cx="58" cy="70" r="48" fill="#A8302C"/>
+<circle cx="53" cy="65" r="47" fill="#E0483E" stroke="none" clip-path="url(#t)"/>
+<circle cx="58" cy="70" r="48" fill="none"/>
+<circle cx="58" cy="70" r="35" fill="#F4E6C8" stroke-width="3"/>
+<circle cx="58" cy="70" r="22" fill="#E0483E" stroke-width="3"/>
+<circle cx="58" cy="70" r="10" fill="#F4E6C8" stroke-width="3"/>
+<path d="M20 56 C24 42 32 32 44 26" stroke="#fff" stroke-width="5" fill="none" opacity=".55"/>
+<g transform="rotate(-45 58 70)">
+<path d="M58 70 L120 70" stroke="#2A1D2E" stroke-width="12" fill="none"/>
+<path d="M58 70 L120 70" stroke="#B5733F" stroke-width="6" fill="none"/>
+<path d="M104 70 L112 57 L128 57 L121 70 Z" fill="#7BBE4A" stroke-width="4"/>
+<path d="M104 70 L112 83 L128 83 L121 70 Z" fill="#4F8A2E" stroke-width="4"/>
+</g>
+</g>
+</svg>

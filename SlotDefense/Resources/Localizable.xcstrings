@@ -1,1686 +1,1696 @@
 {
-  "sourceLanguage" : "ko",
-  "strings" : {
-    "%lld회" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld left"
+  "sourceLanguage": "ko",
+  "strings": {
+    "%lld회": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld left"
           }
         }
       }
     },
-    "15번 안에 3개 일치가 안 나오면 다음 스핀은 3개 일치 확정! 게이지를 확인하세요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No triple in 15 spins? The next spin is a guaranteed triple! Watch the gauge."
+    "15번 안에 3개 일치가 안 나오면 다음 스핀은 3개 일치 확정! 게이지를 확인하세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No triple in 15 spins? The next spin is a guaranteed triple! Watch the gauge."
           }
         }
       }
     },
-    "3개 일치! 같은 심볼 3개면 한 등급 높은 유닛이 나와요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Triple! 3 matching symbols summon a higher-grade unit"
+    "3개 일치! 같은 심볼 3개면 한 등급 높은 유닛이 나와요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Triple! 3 matching symbols summon a higher-grade unit"
           }
         }
       }
     },
-    "3개 일치! 희귀 유닛 소환" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Triple! Rare unit summoned"
+    "3개 일치! 희귀 유닛 소환": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Triple! Rare unit summoned"
           }
         }
       }
     },
-    "Game Center 순위" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Game Center Ranking"
+    "777 잭팟! 신화 소환!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "777 Jackpot! Mythic summon!"
           }
         }
       }
     },
-    "HOLD 는 챕터 2부터 쓸 수 있어요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "HOLD unlocks from Chapter 2"
+    "Game Center 순위": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game Center Ranking"
           }
         }
       }
     },
-    "HOLD 해금! 릴 하나를 고정하고 나머지만 다시 돌릴 수 있어요 (비용 1.5배)." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "HOLD unlocked! Lock one reel and respin the rest (1.5x cost)."
+    "HOLD 는 챕터 2부터 쓸 수 있어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HOLD unlocks from Chapter 2"
           }
         }
       }
     },
-    "SPIN 을 눌러 유닛을 소환하세요!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap SPIN to summon units!"
+    "HOLD 해금! 릴 하나를 고정하고 나머지만 다시 돌릴 수 있어요 (비용 1.5배).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HOLD unlocked! Lock one reel and respin the rest (1.5x cost)."
           }
         }
       }
     },
-    "▶ 플레이" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "▶ Play"
+    "SPIN 을 눌러 유닛을 소환하세요!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap SPIN to summon units!"
           }
         }
       }
     },
-    "♾️ 무한 모드 해금!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "♾️ Endless unlocked!"
+    "▶ 플레이": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "▶ Play"
           }
         }
       }
     },
-    "⚠️ 보스 등장!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "⚠️ Boss incoming!"
+    "강화": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upgrade"
           }
         }
       }
     },
-    "⚡ 폭풍 웨이브! 적이 빨라져요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "⚡ Storm wave! Enemies speed up"
+    "강화하러 가기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go Upgrade"
           }
         }
       }
     },
-    "✅ 구매 완료" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✅ Purchased"
+    "같은 유닛 %lld/3 · 끌어서 겹치면 합성": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same unit %lld/3 · Drag onto one to merge"
           }
         }
       }
     },
-    "✨ 신화 유닛 탄생!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✨ Mythic unit born!"
+    "같은 유닛 3개가 필요해요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Need 3 of the same unit"
           }
         }
       }
     },
-    "✨ 신화 유닛 해금: %@ %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✨ Mythic unit unlocked: %@ %@"
+    "같은 유닛·같은 등급 3개를 모아 보세요. 계속 SPIN!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collect 3 of the same unit and grade. Keep SPINning!"
           }
         }
       }
     },
-    "강화" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Upgrade"
+    "개인정보 옵션 (광고 동의)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy Options (Ad Consent)"
           }
         }
       }
     },
-    "강화하러 가기" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Go Upgrade"
+    "개인정보처리방침": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy Policy"
           }
         }
       }
     },
-    "같은 유닛 %lld/3 · 끌어서 겹치면 합성" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Same unit %lld/3 · Drag onto one to merge"
+    "결과 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See Results"
           }
         }
       }
     },
-    "같은 유닛 3개가 필요해요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Need 3 of the same unit"
+    "계속하기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume"
           }
         }
       }
     },
-    "같은 유닛·같은 등급 3개를 모아 보세요. 계속 SPIN!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Collect 3 of the same unit and grade. Keep SPINning!"
+    "골드 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gold %lld"
           }
         }
       }
     },
-    "개인정보 옵션 (광고 동의)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privacy Options (Ad Consent)"
+    "골드 잭팟! +%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gold jackpot! +%lld"
           }
         }
       }
     },
-    "개인정보처리방침" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privacy Policy"
+    "골드가 부족해요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not enough Gold"
           }
         }
       }
     },
-    "결과 보기" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "See Results"
+    "공격력 +%lld%% · 공속 +%lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ATK +%lld%% · ATK SPD +%lld%%"
           }
         }
       }
     },
-    "계속하기" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Resume"
+    "광고 보고 1회 더": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch ad for +1"
           }
         }
       }
     },
-    "골드 %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gold %lld"
+    "광고 보고 보석 2배": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch Ad for 2x Gems"
           }
         }
       }
     },
-    "골드 잭팟! +%lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gold jackpot! +%lld"
+    "광고 보고 부활": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch Ad to Revive"
           }
         }
       }
     },
-    "골드가 부족해요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not enough Gold"
+    "광고 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch Ad"
           }
         }
       }
     },
-    "공격력 +%lld%% · 공속 +%lld%%" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ATK +%lld%% · ATK SPD +%lld%%"
+    "광고 제거": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Ads"
           }
         }
       }
     },
-    "광고 보고 1회 더" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Watch ad for +1"
+    "광고 준비 중…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing ad…"
           }
         }
       }
     },
-    "광고 보고 보석 2배" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Watch Ad for 2x Gems"
+    "광고가 제거되었어요. 감사합니다!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ads removed. Thank you!"
           }
         }
       }
     },
-    "광고 보고 부활" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Watch Ad to Revive"
+    "광고를 보고 보석 %lld개 받기 · 오늘 %lld회 남음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch an ad for %lld Gems · %lld left today"
           }
         }
       }
     },
-    "광고 보기" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Watch Ad"
+    "광고를 보고 부활하면 적 30마리를 없애고 100 골드를 받아요 (스테이지당 1회)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch an ad to revive: clear 30 enemies and get 100 Gold (once per stage)"
           }
         }
       }
     },
-    "광고 제거" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove Ads"
+    "광고를 불러오는 중이에요. 잠시 후 다시 시도해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading ad. Please try again in a moment."
           }
         }
       }
     },
-    "광고 준비 중…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preparing ad…"
+    "광역 마법 · 방어막에 2배": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Splash magic · 2x vs shields"
           }
         }
       }
     },
-    "광고가 제거되었어요. 감사합니다!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ads removed. Thank you!"
+    "광역 폭발 + 이동 속도 감소": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Splash blast + slow"
           }
         }
       }
     },
-    "광고를 보고 보석 %lld개 받기 · 오늘 %lld회 남음" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Watch an ad for %lld Gems · %lld left today"
+    "구매": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy"
           }
         }
       }
     },
-    "광고를 보고 부활하면 적 30마리를 없애고 100 골드를 받아요 (스테이지당 1회)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Watch an ad to revive: clear 30 enemies and get 100 Gold (once per stage)"
+    "구매 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy %@"
           }
         }
       }
     },
-    "광고를 불러오는 중이에요. 잠시 후 다시 시도해 주세요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Loading ad. Please try again in a moment."
+    "구매 복원": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore Purchases"
           }
         }
       }
     },
-    "광역 마법 · 방어막에 2배" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Splash magic · 2x vs shields"
+    "구매 승인을 기다리고 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for purchase approval."
           }
         }
       }
     },
-    "광역 폭발 + 이동 속도 감소" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Splash blast + slow"
+    "구매 완료": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purchased"
           }
         }
       }
     },
-    "구매" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buy"
+    "구매가 복원되었어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purchases restored."
           }
         }
       }
     },
-    "구매 %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buy %@"
+    "구매를 확인하지 못했어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't verify the purchase."
           }
         }
       }
     },
-    "구매 복원" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restore Purchases"
+    "구매에 실패했어요. 다시 시도해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purchase failed. Please try again."
           }
         }
       }
     },
-    "구매 승인을 기다리고 있어요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Waiting for purchase approval."
+    "기본: 스핀으로 소환하고 3개를 합성하세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basics: Spin to summon, merge 3 of a kind"
           }
         }
       }
     },
-    "구매가 복원되었어요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Purchases restored."
+    "내일 다시": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back tomorrow"
           }
         }
       }
     },
-    "구매를 확인하지 못했어요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn't verify the purchase."
+    "다시 도전": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try Again"
           }
         }
       }
     },
-    "구매에 실패했어요. 다시 시도해 주세요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Purchase failed. Please try again."
+    "다시 하기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play Again"
           }
         }
       }
     },
-    "기본: 스핀으로 소환하고 3개를 합성하세요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Basics: Spin to summon, merge 3 of a kind"
+    "다음 스테이지 %lld-%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next Stage %lld-%lld"
           }
         }
       }
     },
-    "내일 다시" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Back tomorrow"
+    "단일 근접 · 높은 DPS · 비행 적 공격 불가": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Single melee · High DPS · Can't hit flying"
           }
         }
       }
     },
-    "다시 도전" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Try Again"
+    "단일 원거리 · 긴 사거리 · 빠른 공속": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Single ranged · Long range · Fast attacks"
           }
         }
       }
     },
-    "다시 하기" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Play Again"
+    "데일리": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily"
           }
         }
       }
     },
-    "다음 스테이지 %lld-%lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Next Stage %lld-%lld"
+    "데일리 챌린지": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily Challenge"
           }
         }
       }
     },
-    "단일 근접 · 높은 DPS · 비행 적 공격 불가" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Single melee · High DPS · Can't hit flying"
+    "데일리 챌린지 종료": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily Challenge Over"
           }
         }
       }
     },
-    "단일 원거리 · 긴 사거리 · 빠른 공속" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Single ranged · Long range · Fast attacks"
+    "돌리고 · 합치고 · 막아라!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spin · Merge · Defend!"
           }
         }
       }
     },
-    "데일리" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Daily"
+    "뒤로": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
           }
         }
       }
     },
-    "데일리 챌린지" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Daily Challenge"
+    "로비로": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To Lobby"
           }
         }
       }
     },
-    "데일리 챌린지 종료" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Daily Challenge Over"
+    "릴 %lld 고정": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold reel %lld"
           }
         }
       }
     },
-    "돌리고 · 합치고 · 막아라!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spin · Merge · Defend!"
+    "매일 자정에 새 미션 3개가 나와요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 new missions every day at midnight"
           }
         }
       }
     },
-    "뒤로" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Back"
+    "무료": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free"
           }
         }
       }
     },
-    "로비로" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "To Lobby"
+    "무료 보석": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free Gems"
           }
         }
       }
     },
-    "릴 %lld 고정" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hold reel %lld"
+    "무료 스핀": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free Spin"
           }
         }
       }
     },
-    "매일 자정에 새 미션 3개가 나와요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "3 new missions every day at midnight"
+    "무료 스핀을 모두 썼어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No free spins left"
           }
         }
       }
     },
-    "무료" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Free"
+    "무한 모드": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endless"
           }
         }
       }
     },
-    "무료 보석" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Free Gems"
+    "무한 모드 종료": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endless Over"
           }
         }
       }
     },
-    "무료 스핀" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Free Spin"
+    "무한 모드 해금!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endless unlocked!"
           }
         }
       }
     },
-    "무료 스핀을 모두 썼어요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No free spins left"
+    "문의·도움말": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support & Help"
           }
         }
       }
     },
-    "무한 모드" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Endless"
+    "미션": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missions"
           }
         }
       }
     },
-    "무한 모드 종료" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Endless Over"
+    "반짝이는 유닛을 끌어서 같은 유닛 위에 놓으면 합성!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag a glowing unit onto a matching one to merge!"
           }
         }
       }
     },
-    "문의·도움말" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Support & Help"
+    "방어막 적 등장! 마법사·폭탄병의 광역 공격이 방어막에 2배 피해.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shielded enemies! Mage and Bomber splash deals 2x to shields."
           }
         }
       }
     },
-    "미션" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Missions"
+    "방어선이 무너졌어요!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your defense has fallen!"
           }
         }
       }
     },
-    "반짝이는 유닛을 끌어서 같은 유닛 위에 놓으면 합성!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Drag a glowing unit onto a matching one to merge!"
+    "배경음악": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music"
           }
         }
       }
     },
-    "방어막 적 등장! 마법사·폭탄병의 광역 공격이 방어막에 2배 피해." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shielded enemies! Mage and Bomber splash deals 2x to shields."
+    "배속": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed"
           }
         }
       }
     },
-    "방어선이 무너졌어요!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your defense has fallen!"
+    "버전 %@ (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ (%@)"
           }
         }
       }
     },
-    "배경음악" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Music"
+    "별·보석·강화가 모두 사라지고 되돌릴 수 없어요. 광고 제거 구매는 유지돼요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All stars, Gems and upgrades will be lost and can't be recovered. Your Remove Ads purchase is kept."
           }
         }
       }
     },
-    "배속" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Speed"
+    "보상 %lld개": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld rewards"
           }
         }
       }
     },
-    "버전 %@ (%@)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Version %@ (%@)"
+    "보석 +%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gems +%lld"
           }
         }
       }
     },
-    "별·보석·강화가 모두 사라지고 되돌릴 수 없어요. 광고 제거 구매는 유지돼요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All stars, Gems and upgrades will be lost and can't be recovered. Your Remove Ads purchase is kept."
+    "보석은 판매하지 않아요. 플레이와 광고 보상으로만 얻을 수 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gems aren't sold. Earn them only by playing and from ad rewards."
           }
         }
       }
     },
-    "보상 %lld개" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld rewards"
+    "보스 등장!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boss incoming!"
           }
         }
       }
     },
-    "보석은 판매하지 않아요. 플레이와 광고 보상으로만 얻을 수 있어요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gems aren't sold. Earn them only by playing and from ad rewards."
+    "복원할 구매 내역이 없어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No purchases to restore."
           }
         }
       }
     },
-    "복원할 구매 내역이 없어요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No purchases to restore."
+    "부활! 적 30마리 제거 + 100 골드": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revived! 30 enemies cleared + 100 Gold"
           }
         }
       }
     },
-    "부활! 적 30마리 제거 + 100 골드" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Revived! 30 enemies cleared + 100 Gold"
+    "분열 적 등장! 처치하면 작은 적 여러 마리로 나뉘어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Splitting enemies! They break into smaller ones when defeated."
           }
         }
       }
     },
-    "분열 적 등장! 처치하면 작은 적 여러 마리로 나뉘어요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Splitting enemies! They break into smaller ones when defeated."
+    "비행 적 등장! 검사는 하늘의 적을 공격하지 못해요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flying enemies! Swordsmen can't hit air targets."
           }
         }
       }
     },
-    "비행 적 등장! 검사는 하늘의 적을 공격하지 못해요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Flying enemies! Swordsmen can't hit air targets."
+    "상점": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shop"
           }
         }
       }
     },
-    "상점" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shop"
+    "새 요소: HOLD — 릴 하나를 고정하고 다시 돌리기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New: HOLD — lock one reel and respin"
           }
         }
       }
     },
-    "새 요소: HOLD — 릴 하나를 고정하고 다시 돌리기" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New: HOLD — lock one reel and respin"
+    "새 요소: 방어막 적 — 광역 공격이 효과적": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New: Shielded enemies — splash is effective"
           }
         }
       }
     },
-    "새 요소: 방어막 적 — 광역 공격이 효과적" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New: Shielded enemies — splash is effective"
+    "새 요소: 분열 적 — 처치하면 나뉘어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New: Splitting enemies — split when defeated"
           }
         }
       }
     },
-    "새 요소: 분열 적 — 처치하면 나뉘어요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New: Splitting enemies — split when defeated"
+    "새 요소: 비행 적 — 검사는 공격 불가": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New: Flying enemies — Swordsmen can't hit them"
           }
         }
       }
     },
-    "새 요소: 비행 적 — 검사는 공격 불가" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New: Flying enemies — Swordsmen can't hit them"
+    "새 요소: 심볼 저주 — 일부 심볼이 봉인돼요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New: Symbol curse — some symbols get sealed"
           }
         }
       }
     },
-    "새 요소: 심볼 저주 — 일부 심볼이 봉인돼요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New: Symbol curse — some symbols get sealed"
+    "새 요소: 재생 보스 — 빠르게 처치하세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New: Regen boss — defeat it fast"
           }
         }
       }
     },
-    "새 요소: 재생 보스 — 빠르게 처치하세요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New: Regen boss — defeat it fast"
+    "새 요소: 폭풍 웨이브 — 적이 빨라져요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New: Storm waves — enemies speed up"
           }
         }
       }
     },
-    "새 요소: 폭풍 웨이브 — 적이 빨라져요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New: Storm waves — enemies speed up"
+    "새 요소: 행운의 7 — 777 이면 신화 소환": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New: Lucky 7 — 777 summons a Mythic"
           }
         }
       }
     },
-    "새 요소: 행운의 7 — 777 이면 신화 소환" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New: Lucky 7 — 777 summons a Mythic"
+    "설정": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
           }
         }
       }
     },
-    "설정" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Settings"
+    "순위": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ranking"
           }
         }
       }
     },
-    "순위" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ranking"
+    "스테이지": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stages"
           }
         }
       }
     },
-    "스테이지" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stages"
+    "스테이지 %lld-%lld · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stage %lld-%lld · %@"
           }
         }
       }
     },
-    "스테이지 %lld-%lld · %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stage %lld-%lld · %@"
+    "스테이지 %lld-%lld, 별 %lld개": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stage %lld-%lld, %lld stars"
           }
         }
       }
     },
-    "스테이지 %lld-%lld, 별 %lld개" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stage %lld-%lld, %lld stars"
+    "스테이지 선택": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select Stage"
           }
         }
       }
     },
-    "스테이지 선택" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select Stage"
+    "스토어에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't connect to the Store. Please try again later."
           }
         }
       }
     },
-    "스토어에 연결할 수 없어요. 잠시 후 다시 시도해 주세요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Can't connect to the Store. Please try again later."
+    "스핀": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spin"
           }
         }
       }
     },
-    "스핀" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spin"
+    "스핀 비용 -%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spin cost -%lld"
           }
         }
       }
     },
-    "스핀 비용 -%lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spin cost -%lld"
+    "슬롯": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slots"
           }
         }
       }
     },
-    "슬롯" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Slots"
+    "슬롯디펜스": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slot Defense"
           }
         }
       }
     },
-    "슬롯디펜스" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Slot Defense"
+    "승리!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Victory!"
           }
         }
       }
     },
-    "승리!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Victory!"
+    "시간": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
           }
         }
       }
     },
-    "시간" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Time"
+    "시작 골드 +%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting Gold +%lld"
           }
         }
       }
     },
-    "시작 골드 +%lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Starting Gold +%lld"
+    "신화": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mythic"
           }
         }
       }
     },
-    "신화" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mythic"
+    "신화 · 모든 아군 공속 +30%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mythic · All allies ATK SPD +30%"
           }
         }
       }
     },
-    "신화 · 모든 아군 공속 +30%" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mythic · All allies ATK SPD +30%"
+    "신화 · 주기적으로 모든 적 빙결": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mythic · Periodically freezes all enemies"
           }
         }
       }
     },
-    "신화 · 주기적으로 모든 적 빙결" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mythic · Periodically freezes all enemies"
+    "신화 · 주기적으로 필드 전체 화염": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mythic · Periodically burns the whole field"
           }
         }
       }
     },
-    "신화 · 주기적으로 필드 전체 화염" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mythic · Periodically burns the whole field"
+    "신화 · 체력 20% 미만 적 즉시 처형": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mythic · Executes enemies below 20% HP"
           }
         }
       }
     },
-    "신화 · 체력 20% 미만 적 즉시 처형" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mythic · Executes enemies below 20% HP"
+    "신화 유닛 탄생!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mythic unit born!"
           }
         }
       }
     },
-    "신화 유닛은 더 합성할 수 없어요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mythic units can't be merged further"
+    "신화 유닛 해금: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mythic unit unlocked: %@"
           }
         }
       }
     },
-    "신화 유닛은 합성할 수 없어요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mythic units can't be merged"
+    "신화 유닛은 더 합성할 수 없어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mythic units can't be merged further"
           }
         }
       }
     },
-    "심볼 저주! 일부 웨이브에서는 특정 심볼이 봉인돼요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Symbol curse! Some waves seal a specific symbol."
+    "신화 유닛은 합성할 수 없어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mythic units can't be merged"
           }
         }
       }
     },
-    "여기서 끝내기" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "End here"
+    "심볼 저주! 일부 웨이브에서는 특정 심볼이 봉인돼요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symbol curse! Some waves seal a specific symbol."
           }
         }
       }
     },
-    "영웅" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hero"
+    "여기서 끝내기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End here"
           }
         }
       }
     },
-    "오늘 %lld회 남음" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld left today"
+    "영웅": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hero"
           }
         }
       }
     },
-    "완료" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Done"
+    "오늘 %lld회 남음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld left today"
           }
         }
       }
     },
-    "웨이브 %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wave %lld"
+    "완료": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
           }
         }
       }
     },
-    "웨이브 %lld 돌파" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cleared %lld waves"
+    "웨이브 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wave %lld"
           }
         }
       }
     },
-    "웨이브 %lld/%lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wave %lld/%lld"
+    "웨이브 %lld 돌파": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cleared %lld waves"
           }
         }
       }
     },
-    "유닛" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Units"
+    "웨이브 %lld/%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wave %lld/%lld"
           }
         }
       }
     },
-    "유닛·슬롯" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Units · Slots"
+    "유닛": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Units"
           }
         }
       }
     },
-    "유닛을 길게 누르면 합성할 수 있는 짝이 빛나요. 필요 없는 유닛은 판매해 골드로!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Long-press a unit to light up its merge partners. Sell units you don't need for Gold!"
+    "유닛·슬롯": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Units · Slots"
           }
         }
       }
     },
-    "유닛을 끌어 같은 유닛 위에 놓으면 3개가 합쳐져요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Drag a unit onto a matching one to merge 3"
+    "유닛을 길게 누르면 합성할 수 있는 짝이 빛나요. 필요 없는 유닛은 판매해 골드로!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Long-press a unit to light up its merge partners. Sell units you don't need for Gold!"
           }
         }
       }
     },
-    "음악" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Music"
+    "유닛을 끌어 같은 유닛 위에 놓으면 3개가 합쳐져요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag a unit onto a matching one to merge 3"
           }
         }
       }
     },
-    "일반" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Common"
+    "음악": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music"
           }
         }
       }
     },
-    "일시정지" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pause"
+    "일반": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Common"
           }
         }
       }
     },
-    "일일 미션" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Daily Missions"
+    "일시정지": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
           }
         }
       }
     },
-    "재생 보스 등장! 체력이 계속 회복되니 화력을 모으세요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Regenerating boss! It keeps healing, so focus your firepower."
+    "일일 미션": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily Missions"
           }
         }
       }
     },
-    "저주! %@ 심볼 봉인" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Curse! %@ symbol sealed"
+    "재생 보스 등장! 체력이 계속 회복되니 화력을 모으세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regenerating boss! It keeps healing, so focus your firepower."
           }
         }
       }
     },
-    "전면 광고와 배너가 사라지고, 무료 스핀을 스테이지마다 1회 광고 없이 받아요. 부활·보상 2배 같은 선택형 광고는 그대로 쓸 수 있어요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Removes interstitial and banner ads, and gives you one ad-free free spin per stage. Optional ads like Revive and 2x rewards stay available."
+    "저주! 심볼 봉인": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Curse! A symbol is sealed"
           }
         }
       }
     },
-    "전설" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Legend"
+    "전면 광고와 배너가 사라지고, 무료 스핀을 스테이지마다 1회 광고 없이 받아요. 부활·보상 2배 같은 선택형 광고는 그대로 쓸 수 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removes interstitial and banner ads, and gives you one ad-free free spin per stage. Optional ads like Revive and 2x rewards stay available."
           }
         }
       }
     },
-    "지우기" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erase"
+    "전설": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legend"
           }
         }
       }
     },
-    "진동" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Haptics"
+    "지우기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erase"
           }
         }
       }
     },
-    "진행 상황 초기화" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reset Progress"
+    "진동": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haptics"
           }
         }
       }
     },
-    "진행 상황을 모두 지울까요?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erase all progress?"
+    "진행 상황 초기화": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset Progress"
           }
         }
       }
     },
-    "챕터 %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chapter %lld"
+    "진행 상황을 모두 지울까요?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erase all progress?"
           }
         }
       }
     },
-    "챕터 %lld 보스 처치 시 해금" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Defeat the Chapter %lld boss to unlock"
+    "챕터 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chapter %lld"
           }
         }
       }
     },
-    "챕터 %lld 클리어 시 해금" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clear Chapter %lld to unlock"
+    "챕터 %lld 보스 처치 시 해금": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Defeat the Chapter %lld boss to unlock"
           }
         }
       }
     },
-    "챕터 1 보스를 물리치면 신화 합성이 열려요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Defeat the Chapter 1 boss to unlock Mythic merges"
+    "챕터 %lld 클리어 시 해금": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Chapter %lld to unlock"
           }
         }
       }
     },
-    "챕터 1 클리어 시 해금" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clear Chapter 1 to unlock"
+    "챕터 1 보스를 물리치면 신화 합성이 열려요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Defeat the Chapter 1 boss to unlock Mythic merges"
           }
         }
       }
     },
-    "처치" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kills"
+    "챕터 1 클리어 시 해금": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Chapter 1 to unlock"
           }
         }
       }
     },
-    "천장 %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pity %lld"
+    "처치": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kills"
           }
         }
       }
     },
-    "천장 -%lld회" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pity -%lld spins"
+    "천장 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pity %lld"
           }
         }
       }
     },
-    "천장 발동! 3개 일치 확정" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pity triggered! Guaranteed triple"
+    "천장 -%lld회": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pity -%lld spins"
           }
         }
       }
     },
-    "천장까지 %lld회" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld spins to pity"
+    "천장 발동! 3개 일치 확정": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pity triggered! Guaranteed triple"
           }
         }
       }
     },
-    "최고 %lld 웨이브" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Best: Wave %lld"
+    "천장까지 %lld회": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld spins to pity"
           }
         }
       }
     },
-    "최대 필드 적" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Peak field enemies"
+    "최고 %lld 웨이브": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best: Wave %lld"
           }
         }
       }
     },
-    "최종 챕터: 모든 위협이 한꺼번에 몰려옵니다!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Final chapter: every threat at once!"
+    "최고 기록!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New best!"
           }
         }
       }
     },
-    "최종 챕터: 모든 위협이 한꺼번에!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Final chapter: every threat at once!"
+    "최대 필드 적": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peak field enemies"
           }
         }
       }
     },
-    "취소" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel"
+    "최종 챕터: 모든 위협이 한꺼번에 몰려옵니다!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Final chapter: every threat at once!"
           }
         }
       }
     },
-    "칸이 꽉 찼어요 — 합성하거나 판매하세요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grid full — merge or sell units"
+    "최종 챕터: 모든 위협이 한꺼번에!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Final chapter: every threat at once!"
           }
         }
       }
     },
-    "칸이 꽉 찼어요! 합성하거나 판매하세요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grid full! Merge or sell units"
+    "취소": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
           }
         }
       }
     },
-    "판매 +%lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sell +%lld"
+    "칸이 꽉 찼어요 — 합성하거나 판매하세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grid full — merge or sell units"
           }
         }
       }
     },
-    "판매 +%lld 골드" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sold +%lld Gold"
+    "칸이 꽉 찼어요! 합성하거나 판매하세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grid full! Merge or sell units"
           }
         }
       }
     },
-    "패배" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Defeat"
+    "코인 심볼 골드 +%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coin symbol Gold +%lld"
           }
         }
       }
     },
-    "포기하고 나가기" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Give up & quit"
+    "판매 +%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sell +%lld"
           }
         }
       }
     },
-    "폭풍 웨이브! 몇몇 웨이브의 적이 1.5배 빨라요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Storm waves! Enemies in some waves are 1.5x faster."
+    "판매 +%lld 골드": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sold +%lld Gold"
           }
         }
       }
     },
-    "필드의 적 %lld / %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enemies on field %lld / %lld"
+    "패배": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Defeat"
           }
         }
       }
     },
-    "합성" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Merges"
+    "포기하고 나가기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Give up & quit"
           }
         }
       }
     },
-    "행운의 7 등장! 7 세 개가 맞으면 신화 유닛 소환!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lucky 7 appears! Three 7s summon a Mythic unit!"
+    "폭풍 웨이브! 몇몇 웨이브의 적이 1.5배 빨라요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storm waves! Enemies in some waves are 1.5x faster."
           }
         }
       }
     },
-    "확정!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Locked in!"
+    "폭풍 웨이브! 적이 빨라져요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storm wave! Enemies speed up"
           }
         }
       }
     },
-    "효과음" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sound"
+    "필드의 적 %lld / %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enemies on field %lld / %lld"
           }
         }
       }
     },
-    "희귀" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rare"
+    "합성": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merges"
           }
         }
       }
     },
-    "🔥 777 잭팟! 신화 소환!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🔥 777 Jackpot! Mythic summon!"
+    "행운의 7 등장! 7 세 개가 맞으면 신화 유닛 소환!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lucky 7 appears! Three 7s summon a Mythic unit!"
           }
         }
       }
     },
-    "🏆 최고 기록!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🏆 New best!"
+    "확정!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locked in!"
           }
         }
       }
     },
-    "🪙 심볼 골드 +%lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🪙 symbol Gold +%lld"
+    "효과음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound"
+          }
+        }
+      }
+    },
+    "희귀": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rare"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

@@ -89,7 +89,7 @@ struct ScreenshotMode {
         if demo == "boss" {
             battle.debugSpawn("bossOgreKing", count: 1, hpScale: 60, offset: 160)
             session.holdBanner = true
-            session.showBanner(String(localized: "⚠️ 보스 등장!"))
+            session.showBanner(String(localized: "보스 등장!"), icon: "ic_skull")
         }
         if demo == "merge" {
             session.select(8)

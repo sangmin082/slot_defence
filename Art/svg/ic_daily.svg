@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs><clipPath id="dail1"><rect x="18" y="26" width="92" height="88" rx="13"/></clipPath></defs>
+  <g stroke="#2A1D2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="18" y="26" width="92" height="88" rx="13" fill="#D9C39A" stroke="none"/>
+    <g clip-path="url(#dail1)"><g transform="translate(-9 -9)"><rect x="18" y="26" width="92" height="88" rx="13" fill="#F4E6C8" stroke="none"/></g></g>
+    <rect x="18" y="26" width="92" height="88" rx="13" fill="none"/>
+    <path d="M18 52 V39 C18 32 24 26 31 26 H97 C104 26 110 32 110 39 V52 Z" fill="#E0483E"/>
+    <path d="M96 27 C104 28 110 32 110 40 V52 H98 Z" fill="#A8302C" stroke="none"/>
+    <path d="M18 52 V39 C18 32 24 26 31 26 H97 C104 26 110 32 110 39 V52 Z" fill="none"/>
+    <rect x="36" y="14" width="12" height="24" rx="6" fill="#C9D3DB"/>
+    <rect x="80" y="14" width="12" height="24" rx="6" fill="#C9D3DB"/>
+    <path d="M42 80 L57 95 L88 64" fill="none" stroke-width="25" stroke-linecap="round"/>
+    <path d="M42 80 L57 95 L88 64" fill="none" stroke="#4F8A2E" stroke-width="11" stroke-linecap="round"/>
+    <path d="M42 80 L57 95 L88 64" fill="none" stroke="#7BBE4A" stroke-width="11" stroke-linecap="round" transform="translate(-3 -3)"/>
+  </g>
+</svg>

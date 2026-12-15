@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs><clipPath id="musi1"><path d="M52 96 V24 C52 20 54 18 58 17 L106 8 C110 7 112 9 112 13 V84 H104 V30 L60 40 V96 Z"/></clipPath><clipPath id="musi2"><ellipse cx="40" cy="96" rx="18" ry="13" transform="rotate(-20 40 96)"/></clipPath><clipPath id="musi3"><ellipse cx="92" cy="86" rx="18" ry="13" transform="rotate(-20 92 86)"/></clipPath></defs>
+  <g stroke="#2A1D2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M52 96 V24 C52 20 54 18 58 17 L106 8 C110 7 112 9 112 13 V84 H104 V30 L60 40 V96 Z" fill="#5E3AA0" stroke="none"/>
+    <g clip-path="url(#musi1)"><g transform="translate(-5 -5)"><path d="M52 96 V24 C52 20 54 18 58 17 L106 8 C110 7 112 9 112 13 V84 H104 V30 L60 40 V96 Z" fill="#8A5CD6" stroke="none"/></g></g>
+    <path d="M52 96 V24 C52 20 54 18 58 17 L106 8 C110 7 112 9 112 13 V84 H104 V30 L60 40 V96 Z" fill="none"/>
+    <ellipse cx="40" cy="96" rx="18" ry="13" transform="rotate(-20 40 96)" fill="#5E3AA0" stroke="none"/>
+    <g clip-path="url(#musi2)"><g transform="translate(-6 -6)"><ellipse cx="40" cy="96" rx="18" ry="13" transform="rotate(-20 40 96)" fill="#8A5CD6" stroke="none"/></g></g>
+    <ellipse cx="40" cy="96" rx="18" ry="13" transform="rotate(-20 40 96)" fill="none"/>
+    <ellipse cx="92" cy="86" rx="18" ry="13" transform="rotate(-20 92 86)" fill="#5E3AA0" stroke="none"/>
+    <g clip-path="url(#musi3)"><g transform="translate(-6 -6)"><ellipse cx="92" cy="86" rx="18" ry="13" transform="rotate(-20 92 86)" fill="#8A5CD6" stroke="none"/></g></g>
+    <ellipse cx="92" cy="86" rx="18" ry="13" transform="rotate(-20 92 86)" fill="none"/>
+    <path d="M30 92 C32 88 36 86 40 86" stroke="#fff" stroke-width="4" fill="none" opacity="0.7"/>
+    <path d="M82 82 C84 78 88 76 92 76" stroke="#fff" stroke-width="4" fill="none" opacity="0.7"/>
+  </g>
+</svg>

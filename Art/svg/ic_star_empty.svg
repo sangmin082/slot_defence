@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs><clipPath id="star1"><path d="M64 12 L78.7 47.8 L117.3 50.7 L87.8 75.7 L96.9 113.3 L64 93 L31.1 113.3 L40.2 75.7 L10.7 50.7 L49.3 47.8 Z"/></clipPath></defs>
+  <g stroke="#2A1D2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M64 12 L78.7 47.8 L117.3 50.7 L87.8 75.7 L96.9 113.3 L64 93 L31.1 113.3 L40.2 75.7 L10.7 50.7 L49.3 47.8 Z" fill="#241A29" stroke="none"/>
+    <g clip-path="url(#star1)"><g transform="translate(8 8)"><path d="M64 12 L78.7 47.8 L117.3 50.7 L87.8 75.7 L96.9 113.3 L64 93 L31.1 113.3 L40.2 75.7 L10.7 50.7 L49.3 47.8 Z" fill="#3A3046" stroke="none"/></g></g>
+    <path d="M64 12 L78.7 47.8 L117.3 50.7 L87.8 75.7 L96.9 113.3 L64 93 L31.1 113.3 L40.2 75.7 L10.7 50.7 L49.3 47.8 Z" fill="none"/>
+  </g>
+</svg>

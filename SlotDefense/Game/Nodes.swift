@@ -1,7 +1,7 @@
 import SlotDefenseCore
 import SpriteKit
 
-/// 그리드 위 유닛: 등급 색 테두리 + 이모지 + 등급 별
+/// 그리드 위 유닛: 등급 색 판 + 유닛 그림 + 등급 별
 @MainActor
 final class UnitNode: SKNode {
     let frameSprite: SKSpriteNode
@@ -14,12 +14,12 @@ final class UnitNode: SKNode {
 
     init(size: CGFloat) {
         frameSprite = SKSpriteNode(texture: nil, size: CGSize(width: size, height: size))
-        icon = SKSpriteNode(texture: nil, size: CGSize(width: size * 0.78, height: size * 0.78))
+        icon = SKSpriteNode(texture: nil, size: CGSize(width: size * 0.92, height: size * 0.92))
         starsSprite = SKSpriteNode()
         highlight = SKSpriteNode(texture: Textures.ring(radius: size * 0.55, width: 3, color: .white))
         super.init()
         addChild(frameSprite)
-        icon.position = CGPoint(x: 0, y: 2)
+        icon.position = CGPoint(x: 0, y: 3)
         addChild(icon)
         starsSprite.position = CGPoint(x: 0, y: -size * 0.36)
         addChild(starsSprite)
@@ -35,7 +35,7 @@ final class UnitNode: SKNode {
         unitId = unit.unitId
         grade = unit.grade
         frameSprite.texture = Textures.unitFrame(size: size, grade: unit.grade)
-        icon.texture = Textures.emoji(def.emoji, size: size * 0.62)
+        icon.texture = Textures.art(ArtName.unit(def.id))
         let starTexture = Textures.stars(def.mythic ? 5 : unit.grade, color: Theme.gradeUIColor(unit.grade).lighter())
         starsSprite.texture = starTexture
         starsSprite.size = starTexture.size()
@@ -64,7 +64,7 @@ final class UnitNode: SKNode {
     }
 }
 
-/// 적: 이모지 + 체력바 (+방어막바)
+/// 적: 그림 + 체력바 (+방어막바)
 @MainActor
 final class EnemyNode: SKNode {
     let body = SKSpriteNode()
@@ -95,12 +95,12 @@ final class EnemyNode: SKNode {
     func configure(enemy: EnemyInstance, def: EnemyDef) {
         defId = def.id
         let size = 20 * CGFloat(def.scale) * (enemy.elite && !enemy.boss ? 1.2 : 1)
-        body.texture = Textures.emoji(def.emoji, size: size)
-        body.size = CGSize(width: size * 1.25, height: size * 1.25)
+        body.texture = Textures.art(ArtName.enemy(def.id))
+        body.size = CGSize(width: size * 1.4, height: size * 1.4)
         body.colorBlendFactor = 0
         body.alpha = 1
         barWidth = max(18, size * 1.05)
-        let barY = size * 0.62 + 4
+        let barY = size * 0.72 + 3
         for bar in [barBack, barFill] {
             bar.size = CGSize(width: barWidth, height: enemy.boss ? 4.5 : 3.5)
             bar.position = CGPoint(x: -barWidth / 2, y: barY)
@@ -157,5 +157,12 @@ extension UIColor {
         var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
         getRed(&r, green: &g, blue: &b, alpha: &a)
         return UIColor(red: min(1, r + amount), green: min(1, g + amount), blue: min(1, b + amount), alpha: a)
+    }
+
+    func darker(_ amount: CGFloat = 0.25) -> UIColor {
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        getRed(&r, green: &g, blue: &b, alpha: &a)
+        let k = 1 - amount
+        return UIColor(red: r * k, green: g * k, blue: b * k, alpha: a)
     }
 }

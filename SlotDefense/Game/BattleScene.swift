@@ -52,7 +52,8 @@ final class BattleScene: SKScene {
         addChild(background)
         addChild(world)
         // 출발 지점 표시
-        let gate = SKSpriteNode(texture: Textures.emoji("🌀", size: 22))
+        let gate = SKSpriteNode(texture: Textures.art("fx_portal"))
+        gate.size = CGSize(width: 34, height: 34)
         gate.position = CGPoint(x: rules.pathInset, y: rules.fieldHeight - rules.pathInset)
         gate.zPosition = 1
         gate.run(.repeatForever(.rotate(byAngle: -.pi * 2, duration: 3)))
@@ -210,13 +211,13 @@ final class BattleScene: SKScene {
         case .waveStarted(let number, let boss, let sealed, let speedUp):
             if boss {
                 AudioManager.shared.play(.boss)
-                session?.showBanner(String(localized: "⚠️ 보스 등장!"))
+                session?.showBanner(String(localized: "보스 등장!"), icon: "ic_skull")
                 shake(intensity: 4)
                 Haptics.warning()
             } else if let sealed {
-                session?.showBanner(String(localized: "저주! \(AppState.shared.symbolEmoji(sealed)) 심볼 봉인"))
+                session?.showBanner(String(localized: "저주! 심볼 봉인"), icon: ArtName.symbol(sealed))
             } else if speedUp {
-                session?.showBanner(String(localized: "⚡ 폭풍 웨이브! 적이 빨라져요"))
+                session?.showBanner(String(localized: "폭풍 웨이브! 적이 빨라져요"), icon: "ic_fire")
             } else if number > 1 {
                 session?.showBanner(String(localized: "웨이브 \(number)"))
             }
@@ -250,8 +251,13 @@ final class BattleScene: SKScene {
             return
         }
         let color = projectileColor(unitId)
-        bullet.texture = Textures.circle(radius: splash > 0 ? 4.5 : 3, color: color, glow: true)
-        bullet.size = bullet.texture!.size()
+        let art = projectileArt(unitId)
+        bullet.texture = Textures.art(art.name)
+        bullet.size = CGSize(width: art.size, height: art.size)
+        bullet.color = color
+        bullet.colorBlendFactor = art.tint ? 0.55 : 0
+        // 그림은 오른쪽을 향해 그려져 있다
+        bullet.zRotation = atan2(to.y - from.y, to.x - from.x)
         bullet.position = from
         bullet.zPosition = 20
         bullet.alpha = 1
@@ -267,6 +273,16 @@ final class BattleScene: SKScene {
                 if splash > 0 { self.explosion(at: to, radius: splash, color: color) }
             },
         ]))
+    }
+
+    private func projectileArt(_ unitId: String) -> (name: String, size: CGFloat, tint: Bool) {
+        switch unitId {
+        case "archer": return ("proj_arrow", 18, false)
+        case "bomber": return ("proj_bomb", 14, false)
+        case "dragon": return ("proj_fire", 18, false)
+        case "mage": return ("proj_orb", 13, false)
+        default: return ("proj_orb", 13, true)
+        }
     }
 
     private func effectSprite() -> SKSpriteNode? {
@@ -289,8 +305,8 @@ final class BattleScene: SKScene {
 
     private func slash(at point: CGPoint) {
         guard let sprite = effectSprite() else { return }
-        sprite.texture = Textures.emoji("💥", size: 14)
-        sprite.size = CGSize(width: 16, height: 16)
+        sprite.texture = Textures.art("fx_hit")
+        sprite.size = CGSize(width: 20, height: 20)
         sprite.position = point
         sprite.zPosition = 21
         sprite.zRotation = CGFloat.random(in: -0.8...0.8)
@@ -300,8 +316,9 @@ final class BattleScene: SKScene {
 
     private func explosion(at point: CGPoint, radius: CGFloat, color: UIColor) {
         guard let sprite = effectSprite() else { return }
-        sprite.texture = Textures.circle(radius: 20, color: color.withAlphaComponent(0.45))
+        sprite.texture = Textures.art("fx_explosion")
         sprite.size = CGSize(width: radius * 2, height: radius * 2)
+        sprite.alpha = 0.85
         sprite.position = point
         sprite.zPosition = 19
         sprite.setScale(0.3)
@@ -312,8 +329,8 @@ final class BattleScene: SKScene {
 
     private func puff(at point: CGPoint, boss: Bool) {
         guard let sprite = effectSprite() else { return }
-        sprite.texture = Textures.emoji(boss ? "💥" : "💨", size: boss ? 40 : 16)
-        sprite.size = boss ? CGSize(width: 60, height: 60) : CGSize(width: 20, height: 20)
+        sprite.texture = Textures.art(boss ? "fx_explosion" : "fx_smoke")
+        sprite.size = boss ? CGSize(width: 64, height: 64) : CGSize(width: 22, height: 22)
         sprite.position = point
         sprite.zPosition = 18
         world.addChild(sprite)
@@ -376,7 +393,7 @@ final class BattleScene: SKScene {
         summonBurst(at: point, grade: grade)
         for index in 0..<6 {
             guard let sprite = effectSprite() else { break }
-            sprite.texture = Textures.emoji("✨", size: 12)
+            sprite.texture = Textures.art("fx_sparkle")
             sprite.size = CGSize(width: 14, height: 14)
             sprite.position = point
             sprite.zPosition = 13
@@ -408,7 +425,8 @@ final class BattleScene: SKScene {
         shake(intensity: 8)
         let center = CGPoint(x: size.width / 2, y: size.height / 2)
         for index in 0..<16 {
-            let sprite = SKSpriteNode(texture: Textures.emoji(index % 2 == 0 ? "⭐" : "✨", size: 18))
+            let sprite = SKSpriteNode(texture: Textures.art(index % 2 == 0 ? "fx_star" : "fx_sparkle"))
+            sprite.size = CGSize(width: 24, height: 24)
             sprite.position = center
             sprite.zPosition = 50
             addChild(sprite)

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs><clipPath id="paus1"><rect x="26" y="20" width="28" height="88" rx="10"/></clipPath><clipPath id="paus2"><rect x="74" y="20" width="28" height="88" rx="10"/></clipPath></defs>
+  <g stroke="#2A1D2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="26" y="20" width="28" height="88" rx="10" fill="#D9C39A" stroke="none"/>
+    <g clip-path="url(#paus1)"><g transform="translate(-8 -8)"><rect x="26" y="20" width="28" height="88" rx="10" fill="#F4E6C8" stroke="none"/></g></g>
+    <rect x="26" y="20" width="28" height="88" rx="10" fill="none"/>
+    <path d="M35 32 V48" stroke="#fff" stroke-width="5" fill="none" opacity="0.8"/>
+    <rect x="74" y="20" width="28" height="88" rx="10" fill="#D9C39A" stroke="none"/>
+    <g clip-path="url(#paus2)"><g transform="translate(-8 -8)"><rect x="74" y="20" width="28" height="88" rx="10" fill="#F4E6C8" stroke="none"/></g></g>
+    <rect x="74" y="20" width="28" height="88" rx="10" fill="none"/>
+    <path d="M83 32 V48" stroke="#fff" stroke-width="5" fill="none" opacity="0.8"/>
+  </g>
+</svg>

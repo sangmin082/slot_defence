@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs><clipPath id="skul1"><path d="M20 60 C20 32 40 16 64 16 C88 16 108 32 108 60 C108 76 100 84 90 88 V102 C90 108 86 112 80 112 H48 C42 112 38 108 38 102 V88 C28 84 20 76 20 60 Z"/></clipPath></defs>
+  <g stroke="#2A1D2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M20 60 C20 32 40 16 64 16 C88 16 108 32 108 60 C108 76 100 84 90 88 V102 C90 108 86 112 80 112 H48 C42 112 38 108 38 102 V88 C28 84 20 76 20 60 Z" fill="#D9C39A" stroke="none"/>
+    <g clip-path="url(#skul1)"><g transform="translate(-9 -9)"><path d="M20 60 C20 32 40 16 64 16 C88 16 108 32 108 60 C108 76 100 84 90 88 V102 C90 108 86 112 80 112 H48 C42 112 38 108 38 102 V88 C28 84 20 76 20 60 Z" fill="#F4E6C8" stroke="none"/></g></g>
+    <path d="M20 60 C20 32 40 16 64 16 C88 16 108 32 108 60 C108 76 100 84 90 88 V102 C90 108 86 112 80 112 H48 C42 112 38 108 38 102 V88 C28 84 20 76 20 60 Z" fill="none"/>
+    <ellipse cx="45" cy="62" rx="13" ry="14" fill="#2A1D2E" stroke="none"/>
+    <circle cx="41" cy="57" r="4" fill="#fff" stroke="none"/>
+    <ellipse cx="83" cy="62" rx="13" ry="14" fill="#2A1D2E" stroke="none"/>
+    <circle cx="79" cy="57" r="4" fill="#fff" stroke="none"/>
+    <path d="M64 76 L58 86 H70 Z" fill="#2A1D2E" stroke-width="3"/>
+    <path d="M54 100 V112 M64 100 V112 M74 100 V112 M44 98 H84" fill="none" stroke-width="3.5"/>
+    <path d="M32 44 C36 34 44 28 52 26" stroke="#fff" stroke-width="6" fill="none" opacity="0.7"/>
+  </g>
+</svg>

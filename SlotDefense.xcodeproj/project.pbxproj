@@ -15,8 +15,11 @@
 		0AF08603369ABE99E3118924 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = EADADC50BF9A1401D0EA2582 /* GoogleMobileAds */; };
 		0B28F2F53EFC19A9D171FCE2 /* explosion.wav in Resources */ = {isa = PBXBuildFile; fileRef = 301CC586716C2595F93A60B3 /* explosion.wav */; };
 		1ABFC2D80E13D429AF743EE7 /* AppTrackingTransparency.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B21674DD83903350FB53E29D /* AppTrackingTransparency.framework */; };
+		2254E3E640F1FC971C02E56B /* OFL-Jua.txt in Resources */ = {isa = PBXBuildFile; fileRef = CDAD500440A3C852291435AB /* OFL-Jua.txt */; };
 		2C9DD91D858B2303F221D75F /* AudioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7B5602E1ACF4A230DBF2D9A /* AudioManager.swift */; };
 		43A19992E1A022B18EDF17A2 /* SlotDefenseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA222B2282C4E3B85CE2739 /* SlotDefenseApp.swift */; };
+		455ED57C8159DDA90532A428 /* BlackHanSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8B4241E1D299BB37182A93E0 /* BlackHanSans-Regular.ttf */; };
+		53CF35DACCA4C9E764BFCC45 /* Jua-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 37A5285AF2983815CE6331E7 /* Jua-Regular.ttf */; };
 		56765647351A88446A680413 /* coin.wav in Resources */ = {isa = PBXBuildFile; fileRef = 9F043E023E4DE49E4197CE72 /* coin.wav */; };
 		5B09316BC361DF30A1F72FD4 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD3C51A2DE98F31B3EB59B79 /* Theme.swift */; };
 		5B25DF3B058336E3FCC49B6D /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89E65DC8CCC519056BA79AB4 /* ResultView.swift */; };
@@ -39,6 +42,7 @@
 		B3914467D0874C024AA97CBD /* LobbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2F6A5C475B7FB5F0EAC5E2B /* LobbyView.swift */; };
 		B975F6D168CA419D3797CD6A /* button.wav in Resources */ = {isa = PBXBuildFile; fileRef = 22C4D8A0DA2A0F53E9DBC741 /* button.wav */; };
 		C3FC750FCD3BE006A4B308E2 /* AdManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A02A403DC36DE435035454E /* AdManager.swift */; };
+		CB2AB85254FAE875EBF5FBD7 /* OFL-BlackHanSans.txt in Resources */ = {isa = PBXBuildFile; fileRef = C8833ADB0F8AA9B8C3EE63C4 /* OFL-BlackHanSans.txt */; };
 		CF0F8430DAB17C69524E90F1 /* enemy_die.wav in Resources */ = {isa = PBXBuildFile; fileRef = 139AFA4C070FAFE350E4700A /* enemy_die.wav */; };
 		D61235C1AE5DA41EFE280E86 /* BattleScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C5017AF9B3548CC528EA0AF /* BattleScene.swift */; };
 		D62FAC83B9652FFB7EE3ABEE /* SlotPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E6D0278408AFB36C78E466 /* SlotPanel.swift */; };
@@ -68,6 +72,7 @@
 		2C67FF5A25312B15444C48A6 /* Nodes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Nodes.swift; sourceTree = "<group>"; };
 		301CC586716C2595F93A60B3 /* explosion.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = explosion.wav; sourceTree = "<group>"; };
 		352528AC660EA379589A2301 /* hit.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hit.wav; sourceTree = "<group>"; };
+		37A5285AF2983815CE6331E7 /* Jua-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Jua-Regular.ttf"; sourceTree = "<group>"; };
 		39608477803CD9336DE6BECA /* IAPManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IAPManager.swift; sourceTree = "<group>"; };
 		3C5017AF9B3548CC528EA0AF /* BattleScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattleScene.swift; sourceTree = "<group>"; };
 		4028B52F6C3942E68C1B6035 /* ScreenshotMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotMode.swift; sourceTree = "<group>"; };
@@ -88,6 +93,7 @@
 		7F43C6061AA75E69F9628DAE /* SaveManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveManager.swift; sourceTree = "<group>"; };
 		89C24567EE8733BA2DFEDD08 /* BattleSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattleSession.swift; sourceTree = "<group>"; };
 		89E65DC8CCC519056BA79AB4 /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
+		8B4241E1D299BB37182A93E0 /* BlackHanSans-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "BlackHanSans-Regular.ttf"; sourceTree = "<group>"; };
 		9397B99EECCF45A88C9F7212 /* GameKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GameKit.framework; path = System/Library/Frameworks/GameKit.framework; sourceTree = SDKROOT; };
 		9F043E023E4DE49E4197CE72 /* coin.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = coin.wav; sourceTree = "<group>"; };
 		9F28AE7BC85059F8300423BB /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -95,7 +101,9 @@
 		B21674DD83903350FB53E29D /* AppTrackingTransparency.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppTrackingTransparency.framework; path = System/Library/Frameworks/AppTrackingTransparency.framework; sourceTree = SDKROOT; };
 		BD3C51A2DE98F31B3EB59B79 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		C2F6A5C475B7FB5F0EAC5E2B /* LobbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LobbyView.swift; sourceTree = "<group>"; };
+		C8833ADB0F8AA9B8C3EE63C4 /* OFL-BlackHanSans.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-BlackHanSans.txt"; sourceTree = "<group>"; };
 		CC7B3FAC48066FDB337CB255 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		CDAD500440A3C852291435AB /* OFL-Jua.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-Jua.txt"; sourceTree = "<group>"; };
 		D720E900336B953CDB99FDD3 /* SlotDefense.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SlotDefense.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DCCCB6359345700D7A52F256 /* summon.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = summon.wav; sourceTree = "<group>"; };
 		DEDB41B7B5662A4E93A9D1DE /* jackpot.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = jackpot.wav; sourceTree = "<group>"; };
@@ -172,6 +180,17 @@
 			name = Packages;
 			sourceTree = "<group>";
 		};
+		65EE92CF46C652B7B5BAD2A0 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				8B4241E1D299BB37182A93E0 /* BlackHanSans-Regular.ttf */,
+				37A5285AF2983815CE6331E7 /* Jua-Regular.ttf */,
+				C8833ADB0F8AA9B8C3EE63C4 /* OFL-BlackHanSans.txt */,
+				CDAD500440A3C852291435AB /* OFL-Jua.txt */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
 		74702F452FDF1C2E79DC497B /* Sounds */ = {
 			isa = PBXGroup;
 			children = (
@@ -245,6 +264,7 @@
 		D518D55D52E7807F51015D14 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				65EE92CF46C652B7B5BAD2A0 /* Fonts */,
 				AD08A895C8BB99D842C53D5C /* InfoPlist.strings */,
 				74702F452FDF1C2E79DC497B /* Sounds */,
 				1CCBFC0D8BE63361E9605643 /* Assets.xcassets */,
@@ -333,8 +353,12 @@
 			buildActionMask = 2147483647;
 			files = (
 				E24DB67987EAB19A0C0FCCE9 /* Assets.xcassets in Resources */,
+				455ED57C8159DDA90532A428 /* BlackHanSans-Regular.ttf in Resources */,
 				FA93312A89D1753DE6D44009 /* InfoPlist.strings in Resources */,
+				53CF35DACCA4C9E764BFCC45 /* Jua-Regular.ttf in Resources */,
 				A6CE7859AF0A7BCF1DD0B522 /* Localizable.xcstrings in Resources */,
+				CB2AB85254FAE875EBF5FBD7 /* OFL-BlackHanSans.txt in Resources */,
+				2254E3E640F1FC971C02E56B /* OFL-Jua.txt in Resources */,
 				5F95E89C13B6CC1DF3C2F100 /* PrivacyInfo.xcprivacy in Resources */,
 				92C5C55DB6E966DE81D59A1F /* bgm_battle.wav in Resources */,
 				0260C609E3B22EAE4C514156 /* bgm_lobby.wav in Resources */,

@@ -34,10 +34,11 @@ struct SlotPanel: View {
                                 session.toggleHold(index)
                             } label: {
                                 Text("HOLD")
-                                    .font(.system(size: 11, weight: .black, design: .rounded))
-                                    .frame(maxWidth: .infinity).padding(.vertical, 5)
-                                    .background(Capsule().fill(session.holdIndex == index ? Theme.gold : .white.opacity(0.12)))
-                                    .foregroundStyle(session.holdIndex == index ? .black : .white.opacity(0.85))
+                                    .font(.display(12))
+                                    .frame(maxWidth: .infinity).padding(.vertical, 4)
+                                    .background(Capsule().fill(session.holdIndex == index ? Theme.brass : Theme.ink.opacity(0.55)))
+                                    .overlay(Capsule().strokeBorder(Theme.ink, lineWidth: 2))
+                                    .foregroundStyle(session.holdIndex == index ? Theme.ink : Theme.parchment.opacity(0.85))
                             }
                             .accessibilityLabel(Text("릴 \(index + 1) 고정"))
                         }
@@ -51,15 +52,18 @@ struct SlotPanel: View {
                     } label: {
                         VStack(spacing: 1) {
                             HStack(spacing: 3) {
-                                if session.freeSpinNeedsAd { Image(systemName: "play.rectangle.fill").font(.system(size: 11)) }
-                                Text("무료").font(.system(size: 13, weight: .heavy, design: .rounded))
+                                if session.freeSpinNeedsAd { ArtImage("ic_ad", size: 16) }
+                                Text("무료").font(.display(15))
                             }
-                            Text("\(hud.freeSpinsLeft)회").font(.system(size: 10, weight: .bold))
+                            Text("\(hud.freeSpinsLeft)회").font(.game(11))
                         }
-                        .frame(width: 64, height: 56)
-                        .background(RoundedRectangle(cornerRadius: 14).fill(Theme.good.opacity(0.85)))
+                        .frame(width: 66, height: 58)
                         .foregroundStyle(.white)
+                        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.teal))
+                        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Theme.ink, lineWidth: 3))
+                        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.ink).offset(y: 4))
                     }
+                    .buttonStyle(.plain)
                     .disabled(session.spinning)
                     .accessibilityLabel(Text("무료 스핀"))
                 }
@@ -68,40 +72,38 @@ struct SlotPanel: View {
                 } label: {
                     VStack(spacing: 0) {
                         Text(session.holdIndex == nil ? "SPIN" : "HOLD SPIN")
-                            .font(.system(size: 22, weight: .black, design: .rounded))
+                            .font(.display(26))
                         HStack(spacing: 3) {
-                            Text("🪙")
+                            ArtImage("sym_coin", size: 16)
                             Text("\(session.holdIndex == nil ? hud.spinCost : hud.holdCost)").monospacedDigit()
                         }
-                        .font(.system(size: 13, weight: .heavy, design: .rounded))
+                        .font(.display(14))
                     }
-                    .frame(maxWidth: .infinity, minHeight: 56)
+                    .frame(maxWidth: .infinity, minHeight: 58)
+                    .foregroundStyle(canSpin ? Theme.ink : Theme.parchment.opacity(0.6))
+                    .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(canSpin ? Theme.brass : Theme.slateLight))
+                    .overlay(alignment: .top) {
+                        Capsule().fill(.white.opacity(canSpin ? 0.35 : 0.1)).frame(height: 5).padding(.horizontal, 16).padding(.top, 5)
+                    }
+                    .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.ink, lineWidth: 3))
                     .background(
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .fill(LinearGradient(colors: canSpin ? [Color(red: 1, green: 0.8, blue: 0.3), Color(red: 0.93, green: 0.55, blue: 0.1)]
-                                                 : [Color.gray.opacity(0.6), Color.gray.opacity(0.4)],
-                                                 startPoint: .top, endPoint: .bottom))
+                        RoundedRectangle(cornerRadius: 16, style: .continuous).fill(canSpin ? Theme.brassDark : Theme.slateLip)
+                            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.ink, lineWidth: 3))
+                            .offset(y: 5)
                     )
-                    .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(.white.opacity(0.5), lineWidth: 1.5))
-                    .foregroundStyle(canSpin ? Color.black : Color.white.opacity(0.8))
-                    .shadow(color: canSpin ? Theme.gold.opacity(0.6) : .clear, radius: 8, y: 3)
                 }
+                .buttonStyle(.plain)
                 .disabled(session.spinning)
                 .accessibilityLabel(Text("스핀"))
             }
             if hud.spinBlock == .gridFull {
                 Text("칸이 꽉 찼어요 — 합성하거나 판매하세요")
-                    .font(.system(size: 12, weight: .bold, design: .rounded))
+                    .font(.game(12))
                     .foregroundStyle(Theme.danger)
             }
         }
-        .padding(12)
-        .background(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(LinearGradient(colors: [Color(red: 0.32, green: 0.16, blue: 0.42), Color(red: 0.18, green: 0.09, blue: 0.28)],
-                                     startPoint: .top, endPoint: .bottom))
-        )
-        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Theme.gold.opacity(0.55), lineWidth: 2))
+        .padding(.horizontal, 14).padding(.top, 12).padding(.bottom, 16)
+        .background(WoodCabinet())
     }
 
     private var canSpin: Bool {
@@ -125,20 +127,24 @@ struct ReelView: View {
             let elapsed = context.date.timeIntervalSince(spinStart)
             let rolling = spinning && !held && elapsed < stopDelay
             let shown = rolling ? pool[Int(elapsed * 22) % pool.count] : (spinning ? finalSymbol : symbol)
-            SymbolView(symbolId: shown, size: 50, sealed: !rolling && shown == sealedSymbol)
+            SymbolView(symbolId: shown, size: 54, sealed: !rolling && shown == sealedSymbol)
                 .blur(radius: rolling ? 1.5 : 0)
                 .offset(y: rolling ? CGFloat((elapsed * 22).truncatingRemainder(dividingBy: 1)) * 14 - 7 : 0)
-                .frame(maxWidth: .infinity, minHeight: 66)
-                .background(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(LinearGradient(colors: [Color.white.opacity(0.95), Color(red: 0.85, green: 0.82, blue: 0.92)],
-                                             startPoint: .top, endPoint: .bottom))
+                .frame(maxWidth: .infinity, minHeight: 70)
+                .background(Theme.parchment)
+                // 위아래 안쪽 그림자 (둥근 릴 느낌)
+                .overlay(alignment: .top) { Theme.parchmentShade.frame(height: 9) }
+                .overlay(alignment: .bottom) { Theme.parchmentShade.frame(height: 9) }
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .strokeBorder(Theme.ink, lineWidth: 3)
                 )
                 .overlay(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .strokeBorder(held ? Theme.gold : Color.black.opacity(0.25), lineWidth: held ? 3 : 1)
+                    RoundedRectangle(cornerRadius: 13, style: .continuous)
+                        .strokeBorder(Theme.brass, lineWidth: held ? 4 : 0)
+                        .padding(-4)
                 )
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
         .accessibilityLabel(Text(symbol))
     }
@@ -147,15 +153,8 @@ struct ReelView: View {
 struct GoldLabel: View {
     let gold: Int
     var body: some View {
-        HStack(spacing: 4) {
-            Text("🪙")
-            Text("\(gold)").font(.system(size: 18, weight: .black, design: .rounded)).monospacedDigit()
-                .contentTransition(.numericText())
-                .animation(.easeOut(duration: 0.2), value: gold)
-        }
-        .foregroundStyle(Theme.gold)
-        .padding(.horizontal, 10).padding(.vertical, 4)
-        .background(Capsule().fill(.black.opacity(0.35)))
+        CurrencyPill(icon: "sym_coin", amount: gold, tint: Theme.brass)
+            .animation(.easeOut(duration: 0.2), value: gold)
         .accessibilityLabel(Text("골드 \(gold)"))
     }
 }
@@ -168,16 +167,53 @@ struct PityGauge: View {
     var body: some View {
         HStack(spacing: 6) {
             Text(progress >= 1 ? String(localized: "확정!") : String(localized: "천장 \(left)"))
-                .font(.system(size: 11, weight: .heavy, design: .rounded))
-                .foregroundStyle(progress >= 1 ? Theme.gold : .white.opacity(0.75))
+                .font(.display(13))
+                .foregroundStyle(progress >= 1 ? Theme.brass : Theme.parchment.opacity(0.85))
             ZStack(alignment: .leading) {
-                Capsule().fill(.black.opacity(0.4)).frame(width: 90, height: 8)
-                Capsule().fill(LinearGradient(colors: [Color.purple, Theme.gold], startPoint: .leading, endPoint: .trailing))
-                    .frame(width: max(4, 90 * progress), height: 8)
+                Capsule().fill(Theme.ink.opacity(0.7)).frame(width: 96, height: 12)
+                Capsule().fill(progress >= 1 ? Theme.brass : Theme.teal)
+                    .frame(width: max(6, 92 * progress), height: 8)
+                    .padding(.leading, 2)
                     .animation(.easeOut, value: progress)
+                Capsule().strokeBorder(Theme.ink, lineWidth: 2).frame(width: 96, height: 12)
             }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("천장까지 \(left)회"))
+    }
+}
+
+/// 슬롯머신 몸체: 나무판 + 황동 테두리 + 리벳
+struct WoodCabinet: View {
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
+        ZStack {
+            shape.fill(Theme.ink).offset(y: 5)
+            shape.fill(Color(hex: 0xB5733F))
+            // 나뭇결
+            Canvas { context, size in
+                for index in 0..<7 {
+                    let y = size.height * (CGFloat(index) + 0.5) / 7
+                    var line = Path()
+                    line.move(to: CGPoint(x: 18, y: y))
+                    line.addCurve(to: CGPoint(x: size.width - 18, y: y + 3),
+                                  control1: CGPoint(x: size.width * 0.35, y: y - 4),
+                                  control2: CGPoint(x: size.width * 0.65, y: y + 6))
+                    context.stroke(line, with: .color(Color(hex: 0x7E4A25).opacity(0.35)), lineWidth: 2)
+                }
+            }
+            shape.inset(by: 6).strokeBorder(Theme.brass, lineWidth: 3)
+            shape.strokeBorder(Theme.ink, lineWidth: 3.5)
+            // 리벳
+            GeometryReader { proxy in
+                ForEach(0..<4, id: \.self) { index in
+                    Circle().fill(Theme.brass)
+                        .overlay(Circle().strokeBorder(Theme.ink, lineWidth: 2))
+                        .frame(width: 9, height: 9)
+                        .position(x: index % 2 == 0 ? 13 : proxy.size.width - 13,
+                                  y: index < 2 ? 13 : proxy.size.height - 13)
+                }
+            }
+        }
     }
 }

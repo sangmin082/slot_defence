@@ -14,33 +14,46 @@ struct StageMapView: View {
             ScreenHeader(title: String(localized: "스테이지"), onBack: { app.go(.lobby) },
                          trailing: AnyView(GemLabel(amount: progression.save.gems)))
             HStack {
-                Button {
+                IconButton(icon: "ic_back", size: 40) {
                     app.selectedChapter = max(1, chapter - 1)
-                } label: {
-                    Image(systemName: "chevron.left.circle.fill").font(.system(size: 30))
                 }
                 .disabled(chapter <= 1)
+                .opacity(chapter <= 1 ? 0.35 : 1)
                 Spacer()
-                VStack(spacing: 2) {
-                    Text("챕터 \(chapter)").font(.system(size: 14, weight: .bold, design: .rounded)).foregroundStyle(.white.opacity(0.7))
-                    Text(params.localizedName).font(.system(size: 24, weight: .black, design: .rounded))
-                    Text("⭐ \(progression.chapterStars(chapter))/\(app.data.stagesPerChapter * 3)")
-                        .font(.system(size: 13, weight: .bold, design: .rounded)).foregroundStyle(Theme.gold)
+                HStack(spacing: 10) {
+                    ArtImage(ArtName.enemy(params.bossId), size: 58)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("챕터 \(chapter)").font(.game(14)).foregroundStyle(Theme.parchment.opacity(0.65))
+                        Text(params.localizedName).font(.display(24)).foregroundStyle(Theme.parchment).inkOutline(1.2)
+                        HStack(spacing: 4) {
+                            ArtImage("ic_star", size: 18)
+                            Text("\(progression.chapterStars(chapter))/\(app.data.stagesPerChapter * 3)")
+                                .font(.display(14)).foregroundStyle(Theme.brass)
+                        }
+                    }
                 }
                 Spacer()
-                Button {
+                IconButton(icon: "ic_back", size: 40) {
                     app.selectedChapter = min(app.data.chapterCount, chapter + 1)
-                } label: {
-                    Image(systemName: "chevron.right.circle.fill").font(.system(size: 30))
                 }
+                .scaleEffect(x: -1, y: 1)
                 .disabled(chapter >= app.data.chapterCount)
+                .opacity(chapter >= app.data.chapterCount ? 0.35 : 1)
             }
-            .foregroundStyle(.white)
-            .padding(.horizontal, 20)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .panel()
+            .padding(.horizontal, 14)
 
             if let tip = featureText(params.feature) {
-                Text(tip).font(.system(size: 12, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.white.opacity(0.8)).padding(.horizontal, 24).multilineTextAlignment(.center)
+                HStack(spacing: 8) {
+                    ArtImage("ic_hint", size: 22)
+                    Text(tip).font(.game(14)).multilineTextAlignment(.leading)
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, 12).padding(.vertical, 8)
+                .parchment()
+                .padding(.horizontal, 14)
             }
 
             ScrollView {
@@ -93,29 +106,32 @@ struct StageNode: View {
         } label: {
             VStack(spacing: 4) {
                 ZStack {
-                    Circle()
-                        .fill(unlocked ? (boss ? Theme.danger.opacity(0.8) : Theme.panelLight) : Color.black.opacity(0.35))
-                        .frame(width: 62, height: 62)
-                        .overlay(Circle().strokeBorder(isNext ? Theme.gold : .white.opacity(0.2), lineWidth: isNext ? 3 : 1))
+                    let fill: Color = unlocked ? (boss ? Theme.crimson : (isNext ? Theme.brass : Theme.slateLight)) : Theme.nightDeep
+                    Circle().fill(Theme.ink).frame(width: 66, height: 66).offset(y: 4)
+                    Circle().fill(fill).frame(width: 66, height: 66)
+                    Circle().fill(.white.opacity(0.22)).frame(width: 40, height: 14).offset(x: -8, y: -20)
+                    Circle().strokeBorder(Theme.ink, lineWidth: 3).frame(width: 66, height: 66)
                     if unlocked {
-                        VStack(spacing: 0) {
-                            if boss { Text(stage == app.data.stagesPerChapter ? "👑" : "💀").font(.system(size: 16)) }
-                            Text("\(chapter)-\(stage)").font(.system(size: boss ? 14 : 18, weight: .black, design: .rounded))
+                        VStack(spacing: -2) {
+                            if boss { ArtImage(stage == app.data.stagesPerChapter ? "ic_crown" : "ic_skull", size: 22) }
+                            Text("\(chapter)-\(stage)").font(.display(boss ? 16 : 20))
+                                .foregroundStyle(isNext && !boss ? Theme.ink : Theme.parchment)
                         }
                     } else {
-                        Image(systemName: "lock.fill").font(.system(size: 20))
+                        ArtImage("ic_lock", size: 28).opacity(0.7)
                     }
                 }
-                HStack(spacing: 1) {
+                .scaleEffect(isNext ? 1.08 : 1)
+                HStack(spacing: 0) {
                     ForEach(0..<3, id: \.self) { index in
-                        Image(systemName: index < stars ? "star.fill" : "star")
-                            .font(.system(size: 11, weight: .bold))
-                            .foregroundStyle(index < stars ? Theme.gold : .white.opacity(0.25))
+                        ArtImage(index < stars ? "ic_star" : "ic_star_empty", size: 17)
+                            .offset(y: index == 1 ? -2 : 0)
                     }
                 }
+                .opacity(unlocked ? 1 : 0.35)
             }
-            .foregroundStyle(.white)
         }
+        .buttonStyle(.plain)
         .disabled(!unlocked)
         .accessibilityLabel(Text("스테이지 \(chapter)-\(stage), 별 \(stars)개"))
     }
@@ -131,11 +147,10 @@ struct UpgradeView: View {
         VStack(spacing: 10) {
             ScreenHeader(title: String(localized: "강화"), onBack: { app.go(.lobby) },
                          trailing: AnyView(GemLabel(amount: app.progression.save.gems)))
-            Picker("", selection: $tab) {
-                Text("유닛").tag(0)
-                Text("슬롯").tag(1)
+            HStack(spacing: 10) {
+                TabChip(title: String(localized: "유닛"), on: tab == 0) { tab = 0 }
+                TabChip(title: String(localized: "슬롯"), on: tab == 1) { tab = 1 }
             }
-            .pickerStyle(.segmented)
             .padding(.horizontal, 16)
             ScrollView {
                 VStack(spacing: 10) {
@@ -153,7 +168,6 @@ struct UpgradeView: View {
             }
             BannerAdView()
         }
-        .foregroundStyle(.white)
     }
 }
 
@@ -167,16 +181,24 @@ struct UnitUpgradeRow: View {
         let cost = progression.unitUpgradeCost(unit.id)
         let locked = unit.mythic && !progression.unlockedMythics.contains(unit.id)
         HStack(spacing: 12) {
-            Text(locked ? "🔒" : unit.emoji).font(.system(size: 32))
-                .frame(width: 54, height: 54)
-                .background(RoundedRectangle(cornerRadius: 12).fill(Theme.grade(unit.mythic ? 5 : 1).opacity(0.3)))
+            ZStack {
+                ArtImage(ArtName.unit(unit.id), size: 58)
+                    .saturation(locked ? 0 : 1)
+                    .opacity(locked ? 0.4 : 1)
+                if locked { ArtImage("ic_lock", size: 28) }
+            }
+            .frame(width: 66, height: 66)
+            .parchment()
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(unit.localizedName)  Lv.\(level)").font(.system(size: 16, weight: .heavy, design: .rounded))
-                Text(roleText).font(.system(size: 11, weight: .semibold)).foregroundStyle(.white.opacity(0.65))
+                HStack(spacing: 6) {
+                    Text(unit.localizedName).font(.display(18))
+                    Text("Lv.\(level)").font(.display(14)).foregroundStyle(Theme.brass)
+                }
+                Text(roleText).font(.game(12)).foregroundStyle(Theme.parchment.opacity(0.6))
                 Text("공격력 +\(Int((progression.unitDamageMultiplier(unit.id) - 1) * 100))% · 공속 +\(Int((progression.unitSpeedMultiplier(unit.id) - 1) * 100))%")
-                    .font(.system(size: 11, weight: .bold)).foregroundStyle(Theme.good)
+                    .font(.game(12)).foregroundStyle(Theme.good)
                 if locked, let chapter = unit.unlockChapter {
-                    Text("챕터 \(chapter) 보스 처치 시 해금").font(.system(size: 11, weight: .bold)).foregroundStyle(Theme.gold)
+                    Text("챕터 \(chapter) 보스 처치 시 해금").font(.game(12)).foregroundStyle(Theme.brass)
                 }
             }
             Spacer()
@@ -212,11 +234,16 @@ struct SlotUpgradeRow: View {
         let progression = app.progression
         let level = progression.slotLevel(params.id)
         HStack(spacing: 12) {
-            Text(params.emoji).font(.system(size: 30)).frame(width: 54, height: 54)
-                .background(RoundedRectangle(cornerRadius: 12).fill(.white.opacity(0.1)))
-            VStack(alignment: .leading, spacing: 2) {
-                Text("\(params.localizedName)  \(level)/\(params.maxLevel)").font(.system(size: 16, weight: .heavy, design: .rounded))
-                Text(effect(progression.slotValue(params.id))).font(.system(size: 12, weight: .bold)).foregroundStyle(Theme.good)
+            ArtImage(ArtName.upgrade(params.id.rawValue), size: 50)
+                .frame(width: 66, height: 66)
+                .parchment()
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 6) {
+                    Text(params.localizedName).font(.display(18))
+                    Text("\(level)/\(params.maxLevel)").font(.display(14)).foregroundStyle(Theme.brass)
+                }
+                LevelPips(level: level, max: params.maxLevel)
+                Text(effect(progression.slotValue(params.id))).font(.game(13)).foregroundStyle(Theme.good)
             }
             Spacer()
             UpgradeButton(cost: progression.slotUpgradeCost(params.id), gems: progression.save.gems) {
@@ -234,7 +261,7 @@ struct SlotUpgradeRow: View {
         case .startGold: return String(localized: "시작 골드 +\(value)")
         case .spinDiscount: return String(localized: "스핀 비용 -\(value)")
         case .pityReduce: return String(localized: "천장 -\(value)회")
-        case .coinBonus: return String(localized: "🪙 심볼 골드 +\(value)")
+        case .coinBonus: return String(localized: "코인 심볼 골드 +\(value)")
         }
     }
 }
@@ -248,17 +275,22 @@ struct UpgradeButton: View {
         Button(action: action) {
             if let cost {
                 VStack(spacing: 0) {
-                    Text("강화").font(.system(size: 13, weight: .heavy))
-                    Text("💎\(cost)").font(.system(size: 12, weight: .bold)).monospacedDigit()
+                    Text("강화").font(.display(15))
+                    HStack(spacing: 2) {
+                        ArtImage("ic_gem", size: 15)
+                        Text("\(cost)").font(.display(14)).monospacedDigit()
+                    }
                 }
-                .frame(width: 70, height: 46)
-                .background(RoundedRectangle(cornerRadius: 12).fill(gems >= cost ? Theme.gold : Color.gray.opacity(0.4)))
-                .foregroundStyle(gems >= cost ? .black : .white.opacity(0.7))
+                .frame(width: 74, height: 50)
+                .chunky(fill: gems >= cost ? Theme.brass : Theme.slateLight)
+                .foregroundStyle(gems >= cost ? Theme.ink : Theme.parchment.opacity(0.55))
             } else {
-                Text("MAX").font(.system(size: 14, weight: .black)).frame(width: 70, height: 46)
-                    .background(RoundedRectangle(cornerRadius: 12).fill(Theme.grade(4)))
+                Text("MAX").font(.display(16)).frame(width: 74, height: 50)
+                    .chunky(fill: Theme.grade(4))
+                    .foregroundStyle(Theme.ink)
             }
         }
+        .buttonStyle(.plain)
         .disabled(cost == nil || gems < (cost ?? 0))
     }
 }
@@ -278,12 +310,15 @@ struct ShopView: View {
             ScrollView {
                 VStack(spacing: 14) {
                     VStack(spacing: 10) {
-                        Text("🚫📺").font(.system(size: 40))
-                        Text("광고 제거").font(.system(size: 22, weight: .black, design: .rounded))
+                        ArtImage("ic_noads", size: 76)
+                        Text("광고 제거").font(.display(24)).inkOutline(1.2)
                         Text("전면 광고와 배너가 사라지고, 무료 스핀을 스테이지마다 1회 광고 없이 받아요. 부활·보상 2배 같은 선택형 광고는 그대로 쓸 수 있어요.")
-                            .font(.system(size: 13, weight: .semibold)).multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.8))
+                            .font(.game(14)).multilineTextAlignment(.center).foregroundStyle(Theme.parchment.opacity(0.75))
                         if iap.adsRemoved || app.progression.save.adsRemoved {
-                            Text("✅ 구매 완료").font(.system(size: 17, weight: .heavy)).foregroundStyle(Theme.good)
+                            HStack(spacing: 6) {
+                                ArtImage("ic_check", size: 24)
+                                Text("구매 완료").font(.display(18)).foregroundStyle(Theme.good)
+                            }
                         } else {
                             Button {
                                 Task { await iap.buyRemoveAds() }
@@ -298,37 +333,38 @@ struct ShopView: View {
                     .panel()
 
                     VStack(spacing: 10) {
-                        Text("💎").font(.system(size: 40))
-                        Text("무료 보석").font(.system(size: 22, weight: .black, design: .rounded))
+                        ArtImage("ic_gem", size: 70)
+                        Text("무료 보석").font(.display(24)).inkOutline(1.2)
                         Text("광고를 보고 보석 \(app.data.upgrades.gems.freeGemsAd)개 받기 · 오늘 \(left)회 남음")
-                            .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white.opacity(0.8))
+                            .font(.game(14)).foregroundStyle(Theme.parchment.opacity(0.75))
                         Button {
                             ads.showRewarded { earned in
                                 guard earned else { return }
                                 var gained = 0
                                 app.mutate { gained = $0.grantFreeGems(day: app.today) }
-                                if gained > 0 { app.showToast(String(localized: "💎 +\(gained)")) }
+                                if gained > 0 { app.showToast(String(localized: "보석 +\(gained)")) }
                             }
                         } label: {
-                            Label(ads.isRewardedReady ? String(localized: "광고 보기") : String(localized: "광고 준비 중…"),
-                                  systemImage: "play.rectangle.fill")
+                            HStack(spacing: 8) {
+                                ArtImage("ic_ad", size: 24)
+                                Text(ads.isRewardedReady ? String(localized: "광고 보기") : String(localized: "광고 준비 중…"))
+                            }
                         }
-                        .buttonStyle(GameButtonStyle(color: Theme.good))
+                        .buttonStyle(GameButtonStyle(color: Theme.teal, textColor: .white))
                         .disabled(left <= 0 || !ads.isRewardedReady)
                     }
                     .padding(18)
                     .panel()
 
                     Button("구매 복원") { Task { await iap.restore() } }
-                        .buttonStyle(GameButtonStyle(color: Theme.panelLight, textColor: .white))
+                        .buttonStyle(GameButtonStyle(color: Theme.slateLight, textColor: Theme.parchment, fontSize: 16))
                         .disabled(iap.isPurchasing)
                     Text("보석은 판매하지 않아요. 플레이와 광고 보상으로만 얻을 수 있어요.")
-                        .font(.system(size: 11, weight: .semibold)).foregroundStyle(.white.opacity(0.5)).multilineTextAlignment(.center)
+                        .font(.game(12)).foregroundStyle(Theme.parchment.opacity(0.5)).multilineTextAlignment(.center)
                 }
                 .padding(16)
             }
         }
-        .foregroundStyle(.white)
         .onChange(of: iap.message) { _, message in
             if let message {
                 app.showToast(message)
@@ -347,7 +383,7 @@ struct MissionsView: View {
         VStack(spacing: 12) {
             ScreenHeader(title: String(localized: "일일 미션"), onBack: { app.go(.lobby) },
                          trailing: AnyView(GemLabel(amount: app.progression.save.gems)))
-            Text("매일 자정에 새 미션 3개가 나와요").font(.system(size: 13, weight: .semibold)).foregroundStyle(.white.opacity(0.7))
+            Text("매일 자정에 새 미션 3개가 나와요").font(.game(14)).foregroundStyle(Theme.parchment.opacity(0.7))
             ScrollView {
                 VStack(spacing: 10) {
                     ForEach(app.progression.save.missions.entries) { entry in
@@ -360,7 +396,6 @@ struct MissionsView: View {
             }
             BannerAdView()
         }
-        .foregroundStyle(.white)
         .onAppear { app.mutate { $0.refreshMissions(day: app.today) } }
     }
 }
@@ -373,10 +408,11 @@ struct MissionRow: View {
     var body: some View {
         let done = entry.progress >= def.target
         HStack(spacing: 12) {
+            ArtImage(entry.claimed ? "ic_check" : "ic_missions", size: 40)
             VStack(alignment: .leading, spacing: 6) {
-                Text(def.localizedText).font(.system(size: 15, weight: .heavy, design: .rounded))
-                ProgressView(value: Double(entry.progress), total: Double(def.target)).tint(Theme.gold)
-                Text("\(entry.progress)/\(def.target)").font(.system(size: 11, weight: .bold)).foregroundStyle(.white.opacity(0.7))
+                Text(def.localizedText).font(.display(16))
+                ChunkyBar(progress: Double(min(entry.progress, def.target)) / Double(max(1, def.target)), color: Theme.brass)
+                Text("\(entry.progress)/\(def.target)").font(.game(12)).foregroundStyle(Theme.parchment.opacity(0.65))
             }
             Spacer()
             Button {
@@ -385,15 +421,24 @@ struct MissionRow: View {
                 if gained > 0 {
                     AudioManager.shared.play(.coin)
                     Haptics.success()
-                    app.showToast(String(localized: "💎 +\(gained)"))
+                    app.showToast(String(localized: "보석 +\(gained)"))
                 }
             } label: {
-                Text(entry.claimed ? String(localized: "완료") : "💎\(def.reward)")
-                    .font(.system(size: 14, weight: .heavy))
-                    .frame(width: 72, height: 44)
-                    .background(RoundedRectangle(cornerRadius: 12).fill(done && !entry.claimed ? Theme.gold : .white.opacity(0.12)))
-                    .foregroundStyle(done && !entry.claimed ? .black : .white.opacity(0.7))
+                Group {
+                    if entry.claimed {
+                        Text("완료").font(.display(15))
+                    } else {
+                        HStack(spacing: 3) {
+                            ArtImage("ic_gem", size: 18)
+                            Text("\(def.reward)").font(.display(16))
+                        }
+                    }
+                }
+                .frame(width: 74, height: 46)
+                .chunky(fill: done && !entry.claimed ? Theme.brass : Theme.slateLight)
+                .foregroundStyle(done && !entry.claimed ? Theme.ink : Theme.parchment.opacity(0.55))
             }
+            .buttonStyle(.plain)
             .disabled(!done || entry.claimed)
         }
         .padding(14)
@@ -415,40 +460,39 @@ struct SettingsView: View {
             ScreenHeader(title: String(localized: "설정"), onBack: { app.go(.lobby) })
             ScrollView {
                 VStack(spacing: 10) {
-                    SettingToggle(title: String(localized: "효과음"), icon: "speaker.wave.2.fill", on: settings.sound) {
+                    SettingToggle(title: String(localized: "효과음"), icon: "ic_sound", on: settings.sound) {
                         app.updateSettings { $0.sound.toggle() }
                     }
-                    SettingToggle(title: String(localized: "배경음악"), icon: "music.note", on: settings.music) {
+                    SettingToggle(title: String(localized: "배경음악"), icon: "ic_music", on: settings.music) {
                         app.updateSettings { $0.music.toggle() }
                     }
-                    SettingToggle(title: String(localized: "진동"), icon: "iphone.radiowaves.left.and.right", on: settings.haptics) {
+                    SettingToggle(title: String(localized: "진동"), icon: "ic_vibrate", on: settings.haptics) {
                         app.updateSettings { $0.haptics.toggle() }
                     }
-                    SettingButton(title: String(localized: "구매 복원"), icon: "arrow.clockwise") {
+                    SettingButton(title: String(localized: "구매 복원"), icon: "ic_restore") {
                         Task { await iap.restore() }
                     }
                     if ads.privacyOptionsRequired {
-                        SettingButton(title: String(localized: "개인정보 옵션 (광고 동의)"), icon: "hand.raised.fill") {
+                        SettingButton(title: String(localized: "개인정보 옵션 (광고 동의)"), icon: "ic_lock") {
                             ads.presentPrivacyOptions()
                         }
                     }
-                    SettingButton(title: String(localized: "Game Center 순위"), icon: "trophy.fill") {
+                    SettingButton(title: String(localized: "Game Center 순위"), icon: "ic_ranking") {
                         GameCenterManager.shared.showLeaderboards()
                     }
                     Link(destination: URL(string: "https://github.com/sangmin082/slot_defence/blob/main/docs/privacy_policy.md")!) {
-                        SettingRowLabel(title: String(localized: "개인정보처리방침"), icon: "lock.doc.fill")
+                        SettingRowLabel(title: String(localized: "개인정보처리방침"), icon: "ic_lock")
                     }
                     Link(destination: URL(string: "https://github.com/sangmin082/slot_defence/blob/main/docs/support.md")!) {
-                        SettingRowLabel(title: String(localized: "문의·도움말"), icon: "questionmark.circle.fill")
+                        SettingRowLabel(title: String(localized: "문의·도움말"), icon: "ic_hint")
                     }
-                    SettingButton(title: String(localized: "진행 상황 초기화"), icon: "trash.fill") { confirmReset = true }
+                    SettingButton(title: String(localized: "진행 상황 초기화"), icon: "ic_warning") { confirmReset = true }
                     Text("버전 \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""))")
-                        .font(.system(size: 12, weight: .semibold)).foregroundStyle(.white.opacity(0.5)).padding(.top, 8)
+                        .font(.game(13)).foregroundStyle(Theme.parchment.opacity(0.45)).padding(.top, 8)
                 }
                 .padding(16)
             }
         }
-        .foregroundStyle(.white)
         .alert("진행 상황을 모두 지울까요?", isPresented: $confirmReset) {
             Button("지우기", role: .destructive) {
                 let adsRemoved = app.progression.save.adsRemoved
@@ -480,13 +524,12 @@ struct SettingRowLabel: View {
 
     var body: some View {
         HStack {
-            Image(systemName: icon).frame(width: 28)
-            Text(title).font(.system(size: 16, weight: .bold, design: .rounded))
+            ArtImage(icon, size: 30)
+            Text(title).font(.game(17))
             Spacer()
-            if let trailing { trailing } else { Image(systemName: "chevron.right").opacity(0.5) }
+            if let trailing { trailing } else { ArtImage("ic_back", size: 18).scaleEffect(x: -1, y: 1).opacity(0.6) }
         }
-        .foregroundStyle(.white)
-        .padding(14)
+        .padding(.horizontal, 14).padding(.vertical, 12)
         .panel()
     }
 }
@@ -497,6 +540,7 @@ struct SettingButton: View {
     let action: () -> Void
     var body: some View {
         Button(action: action) { SettingRowLabel(title: title, icon: icon) }
+            .buttonStyle(.plain)
     }
 }
 
@@ -508,10 +552,76 @@ struct SettingToggle: View {
     var body: some View {
         Button(action: action) {
             SettingRowLabel(title: title, icon: icon, trailing: AnyView(
-                Text(on ? "ON" : "OFF").font(.system(size: 14, weight: .black))
-                    .padding(.horizontal, 12).padding(.vertical, 6)
-                    .background(Capsule().fill(on ? Theme.good : .white.opacity(0.15)))
+                Text(on ? "ON" : "OFF").font(.display(15))
+                    .frame(width: 56, height: 30)
+                    .background(Capsule().fill(on ? Theme.teal : Theme.nightDeep))
+                    .overlay(Capsule().strokeBorder(Theme.ink, lineWidth: 2.5))
+                    .foregroundStyle(on ? .white : Theme.parchment.opacity(0.5))
             ))
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+// MARK: - 공용 작은 부품
+
+/// 잉크 외곽선 + 아랫단이 있는 작은 버튼 모양
+extension View {
+    func chunky(fill: Color, radius: CGFloat = 12) -> some View {
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        return background(
+            ZStack {
+                shape.fill(Theme.ink).offset(y: 3)
+                shape.fill(fill)
+                shape.strokeBorder(Theme.ink, lineWidth: 2.5)
+            }
+        )
+    }
+}
+
+struct TabChip: View {
+    let title: String
+    let on: Bool
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            Text(title).font(.display(17))
+                .frame(maxWidth: .infinity).frame(height: 40)
+                .chunky(fill: on ? Theme.brass : Theme.slate)
+                .foregroundStyle(on ? Theme.ink : Theme.parchment.opacity(0.6))
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+struct ChunkyBar: View {
+    let progress: Double
+    var color: Color = Theme.brass
+    var body: some View {
+        GeometryReader { proxy in
+            ZStack(alignment: .leading) {
+                Capsule().fill(Theme.nightDeep)
+                Capsule().fill(color)
+                    .frame(width: max(0, (proxy.size.width - 4) * min(1, progress)))
+                    .padding(.leading, 2)
+                Capsule().strokeBorder(Theme.ink, lineWidth: 2.5)
+            }
+        }
+        .frame(height: 14)
+    }
+}
+
+struct LevelPips: View {
+    let level: Int
+    let max: Int
+    var body: some View {
+        HStack(spacing: 3) {
+            ForEach(0..<max, id: \.self) { index in
+                RoundedRectangle(cornerRadius: 2)
+                    .fill(index < level ? Theme.brass : Theme.nightDeep)
+                    .overlay(RoundedRectangle(cornerRadius: 2).strokeBorder(Theme.ink, lineWidth: 1.5))
+                    .frame(width: 12, height: 8)
+            }
         }
     }
 }

@@ -12,35 +12,33 @@ struct LobbyView: View {
             HStack {
                 GemLabel(amount: progression.save.gems)
                 Spacer()
-                Button { app.go(.settings) } label: {
-                    Image(systemName: "gearshape.fill").font(.system(size: 20, weight: .bold))
-                        .frame(width: 42, height: 42).background(Circle().fill(.white.opacity(0.12)))
-                }
-                .accessibilityLabel(Text("설정"))
+                IconButton(icon: "ic_settings") { app.go(.settings) }
+                    .accessibilityLabel(Text("설정"))
             }
-            .foregroundStyle(.white)
             .padding(.horizontal, 16).padding(.top, 8)
 
             Spacer(minLength: 8)
-            VStack(spacing: 6) {
-                HStack(spacing: 6) {
-                    ForEach(["⚔️", "🏹", "🔮"], id: \.self) { emoji in
-                        Text(emoji).font(.system(size: 40))
-                            .frame(width: 62, height: 62)
-                            .background(RoundedRectangle(cornerRadius: 12).fill(.white.opacity(0.92)))
+            VStack(spacing: 4) {
+                // 로고: 직접 그린 유닛 셋이 깃발처럼 늘어선다
+                ZStack {
+                    Circle().fill(Theme.brass.opacity(0.10)).frame(width: 250, height: 250)
+                    Circle().fill(Theme.brass.opacity(0.10)).frame(width: 190, height: 190)
+                    HStack(spacing: -18) {
+                        ArtImage("unit_archer", size: 96).rotationEffect(.degrees(-8)).offset(y: 14)
+                        ArtImage("unit_sword", size: 124).zIndex(1)
+                        ArtImage("unit_mage", size: 96).rotationEffect(.degrees(8)).offset(y: 14)
                     }
+                    .offset(y: floating ? -5 : 5)
+                    .animation(.easeInOut(duration: 1.8).repeatForever(), value: floating)
                 }
-                .padding(10)
-                .background(RoundedRectangle(cornerRadius: 18).fill(Color(red: 0.35, green: 0.18, blue: 0.45)))
-                .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(Theme.gold, lineWidth: 3))
-                .offset(y: floating ? -6 : 6)
-                .animation(.easeInOut(duration: 1.6).repeatForever(), value: floating)
+                .frame(height: 170)
                 Text("슬롯디펜스")
-                    .font(.system(size: 42, weight: .black, design: .rounded))
-                    .foregroundStyle(LinearGradient(colors: [Color(red: 1, green: 0.9, blue: 0.5), Theme.gold], startPoint: .top, endPoint: .bottom))
-                    .shadow(color: .orange.opacity(0.6), radius: 10)
+                    .font(.display(50))
+                    .foregroundStyle(Theme.brass)
+                    .inkOutline(2.4)
+                    .shadow(color: Theme.brassDark, radius: 0, x: 0, y: 6)
                 Text("돌리고 · 합치고 · 막아라!")
-                    .font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(.white.opacity(0.75))
+                    .font(.game(17)).foregroundStyle(Theme.parchment.opacity(0.85))
             }
             .onAppear { floating = true }
             Spacer(minLength: 8)
@@ -50,28 +48,33 @@ struct LobbyView: View {
                     app.startCampaign(chapter: next.chapter, stage: next.stage)
                 } label: {
                     VStack(spacing: 2) {
-                        Text("▶ 플레이").font(.system(size: 24, weight: .black, design: .rounded))
+                        HStack(spacing: 8) {
+                            ArtImage("ic_play", size: 24)
+                            Text("플레이").font(.display(26))
+                        }
                         Text("스테이지 \(next.chapter)-\(next.stage) · \(app.data.chapter(next.chapter).localizedName)")
-                            .font(.system(size: 13, weight: .bold, design: .rounded)).opacity(0.75)
+                            .font(.game(13)).opacity(0.75)
                     }
                 }
                 .buttonStyle(GameButtonStyle())
-                Button { app.go(.stageMap) } label: { Label("스테이지 선택", systemImage: "map.fill") }
-                    .buttonStyle(GameButtonStyle(color: Theme.panelLight, textColor: .white))
+                Button { app.go(.stageMap) } label: {
+                    HStack(spacing: 8) { ArtImage("ic_map", size: 24); Text("스테이지 선택") }
+                }
+                .buttonStyle(GameButtonStyle(color: Theme.teal, textColor: .white, fontSize: 17))
                 HStack(spacing: 10) {
-                    MenuTile(icon: "♾️", title: String(localized: "무한 모드"),
+                    MenuTile(icon: "ic_endless", title: String(localized: "무한 모드"),
                              subtitle: progression.isEndlessUnlocked ? String(localized: "최고 \(progression.save.endlessBestWave) 웨이브")
                                  : String(localized: "챕터 \(app.data.stages.endlessUnlockChapter) 클리어 시 해금"),
                              locked: !progression.isEndlessUnlocked) { app.startEndless() }
-                    MenuTile(icon: "📅", title: String(localized: "데일리"),
+                    MenuTile(icon: "ic_daily", title: String(localized: "데일리"),
                              subtitle: dailySubtitle, locked: !progression.isDailyUnlocked || !dailyPlayable) { openDaily() }
                 }
                 HStack(spacing: 10) {
-                    MenuTile(icon: "⬆️", title: String(localized: "강화"), subtitle: String(localized: "유닛·슬롯"), locked: false) { app.go(.upgrade) }
-                    MenuTile(icon: "📜", title: String(localized: "미션"), subtitle: String(localized: "보상 \(progression.unclaimedMissionCount)개"),
+                    MenuTile(icon: "ic_upgrade", title: String(localized: "강화"), subtitle: String(localized: "유닛·슬롯"), locked: false) { app.go(.upgrade) }
+                    MenuTile(icon: "ic_missions", title: String(localized: "미션"), subtitle: String(localized: "보상 \(progression.unclaimedMissionCount)개"),
                              locked: false, badge: progression.unclaimedMissionCount) { app.go(.missions) }
-                    MenuTile(icon: "🛒", title: String(localized: "상점"), subtitle: String(localized: "무료 보석"), locked: false) { app.go(.shop) }
-                    MenuTile(icon: "🏆", title: String(localized: "순위"), subtitle: "Game Center", locked: false) {
+                    MenuTile(icon: "ic_shop", title: String(localized: "상점"), subtitle: String(localized: "무료 보석"), locked: false) { app.go(.shop) }
+                    MenuTile(icon: "ic_ranking", title: String(localized: "순위"), subtitle: "Game Center", locked: false) {
                         GameCenterManager.shared.showLeaderboards()
                     }
                 }
@@ -124,22 +127,30 @@ struct MenuTile: View {
     var body: some View {
         Button(action: action) {
             VStack(spacing: 3) {
-                Text(locked ? "🔒" : icon).font(.system(size: 26))
-                Text(title).font(.system(size: 14, weight: .heavy, design: .rounded))
-                Text(subtitle).font(.system(size: 10, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.white.opacity(0.65)).lineLimit(1).minimumScaleFactor(0.7)
+                ZStack {
+                    ArtImage(icon, size: 34).opacity(locked ? 0.35 : 1)
+                    if locked { ArtImage("ic_lock", size: 22).offset(x: 12, y: 10) }
+                }
+                Text(title).font(.game(15))
+                Text(subtitle).font(.game(11))
+                    .foregroundStyle(Theme.parchment.opacity(0.6)).lineLimit(1).minimumScaleFactor(0.7)
             }
-            .frame(maxWidth: .infinity, minHeight: 84)
+            .foregroundStyle(Theme.parchment)
+            .frame(maxWidth: .infinity, minHeight: 88)
             .padding(.horizontal, 4)
             .panel()
             .overlay(alignment: .topTrailing) {
                 if badge > 0 {
-                    Text("\(badge)").font(.system(size: 12, weight: .black))
-                        .frame(width: 22, height: 22).background(Circle().fill(Theme.danger)).offset(x: 4, y: -4)
+                    Text("\(badge)").font(.display(13)).foregroundStyle(.white)
+                        .frame(width: 24, height: 24)
+                        .background(Circle().fill(Theme.crimson))
+                        .overlay(Circle().strokeBorder(Theme.ink, lineWidth: 2.5))
+                        .offset(x: 5, y: -5)
                 }
             }
-            .opacity(locked ? 0.55 : 1)
+            .opacity(locked ? 0.7 : 1)
         }
+        .buttonStyle(.plain)
         .foregroundStyle(.white)
         .disabled(locked)
     }

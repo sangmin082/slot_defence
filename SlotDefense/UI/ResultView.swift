@@ -15,26 +15,29 @@ struct ResultView: View {
 
     var body: some View {
         ZStack {
-            Color.black.opacity(0.7).ignoresSafeArea()
+            Theme.nightDeep.opacity(0.82).ignoresSafeArea()
             VStack(spacing: 14) {
                 Text(title)
-                    .font(.system(size: 30, weight: .black, design: .rounded))
-                    .foregroundStyle(outcome.victory ? Theme.gold : .white)
+                    .font(.display(36))
+                    .foregroundStyle(outcome.victory ? Theme.brass : Theme.parchment)
+                    .inkOutline(2)
                 if case .campaign = outcome.mode {
                     HStack(spacing: 10) {
                         ForEach(0..<3, id: \.self) { index in
-                            Image(systemName: index < shownStars ? "star.fill" : "star")
-                                .font(.system(size: 40, weight: .bold))
-                                .foregroundStyle(index < shownStars ? Theme.gold : .white.opacity(0.3))
-                                .scaleEffect(index < shownStars ? 1 : 0.8)
+                            ArtImage(index < shownStars ? "ic_star" : "ic_star_empty", size: index == 1 ? 64 : 52)
+                                .scaleEffect(index < shownStars ? 1 : 0.85)
+                                .offset(y: index == 1 ? -8 : 0)
                         }
                     }
                     .onAppear { animateStars() }
                 } else {
                     Text("웨이브 \(outcome.stats.wavesCleared) 돌파")
-                        .font(.system(size: 22, weight: .heavy, design: .rounded))
+                        .font(.display(24)).foregroundStyle(Theme.parchment)
                     if outcome.reward.newBest {
-                        Text("🏆 최고 기록!").font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.gold)
+                        HStack(spacing: 6) {
+                            ArtImage("ic_crown", size: 24)
+                            Text("최고 기록!").font(.display(17)).foregroundStyle(Theme.brass)
+                        }
                     }
                 }
                 VStack(spacing: 6) {
@@ -45,22 +48,29 @@ struct ResultView: View {
                     StatRow(label: String(localized: "시간"), value: timeText)
                 }
                 .padding(12)
-                .background(RoundedRectangle(cornerRadius: 12).fill(.black.opacity(0.3)))
+                .parchment()
                 if outcome.reward.gems > 0 {
                     HStack(spacing: 6) {
-                        Text("💎").font(.system(size: 24))
+                        ArtImage("ic_gem", size: 34)
                         Text("+\(outcome.doubled ? outcome.reward.gems * 2 : outcome.reward.gems)")
-                            .font(.system(size: 26, weight: .black, design: .rounded))
-                            .foregroundStyle(Theme.gem)
+                            .font(.display(28))
+                            .foregroundStyle(Theme.parchment)
+                            .inkOutline(1.4)
                             .contentTransition(.numericText())
                     }
                 }
                 if let mythic = outcome.reward.mythicUnlocked, let def = app.data.unit(mythic) {
-                    Text("✨ 신화 유닛 해금: \(def.emoji) \(def.localizedName)")
-                        .font(.system(size: 15, weight: .heavy, design: .rounded)).foregroundStyle(Theme.grade(5))
+                    HStack(spacing: 8) {
+                        ArtImage(ArtName.unit(def.id), size: 40)
+                        Text("신화 유닛 해금: \(def.localizedName)")
+                            .font(.display(16)).foregroundStyle(Theme.grade(5)).inkOutline(1)
+                    }
                 }
                 if outcome.reward.endlessUnlocked {
-                    Text("♾️ 무한 모드 해금!").font(.system(size: 15, weight: .heavy, design: .rounded)).foregroundStyle(Theme.gold)
+                    HStack(spacing: 6) {
+                        ArtImage("ic_endless", size: 28)
+                        Text("무한 모드 해금!").font(.display(16)).foregroundStyle(Theme.brass)
+                    }
                 }
                 if outcome.reward.gems > 0 && !outcome.doubled && ads.isRewardedReady {
                     Button {
@@ -72,16 +82,15 @@ struct ResultView: View {
                             }
                         }
                     } label: {
-                        Label("광고 보고 보석 2배", systemImage: "play.rectangle.fill")
+                        HStack(spacing: 8) { ArtImage("ic_ad", size: 24); Text("광고 보고 보석 2배") }
                     }
-                    .buttonStyle(GameButtonStyle(color: Theme.good))
+                    .buttonStyle(GameButtonStyle(color: Theme.teal, textColor: .white))
                 }
                 buttons
             }
             .padding(22)
             .frame(maxWidth: 340)
             .panel()
-            .foregroundStyle(.white)
             .padding(20)
         }
     }
@@ -112,11 +121,11 @@ struct ResultView: View {
                 Button(outcome.victory ? String(localized: "다시 하기") : String(localized: "다시 도전")) {
                     leave { app.startCampaign(chapter: chapter, stage: stage) }
                 }
-                .buttonStyle(GameButtonStyle(color: outcome.victory ? Theme.panelLight : Theme.gold,
-                                             textColor: outcome.victory ? .white : .black))
+                .buttonStyle(GameButtonStyle(color: outcome.victory ? Theme.slateLight : Theme.brass,
+                                             textColor: outcome.victory ? Theme.parchment : Theme.ink))
                 if !outcome.victory {
                     Button("강화하러 가기") { leave { app.go(.upgrade) } }
-                        .buttonStyle(GameButtonStyle(color: Theme.panelLight, textColor: .white))
+                        .buttonStyle(GameButtonStyle(color: Theme.teal, textColor: .white, fontSize: 17))
                 }
             }
             Button("로비로") {
@@ -124,7 +133,7 @@ struct ResultView: View {
                     if case .campaign = outcome.mode { app.go(.stageMap) } else { app.go(.lobby) }
                 }
             }
-            .buttonStyle(GameButtonStyle(color: Theme.panelLight, textColor: .white))
+            .buttonStyle(GameButtonStyle(color: Theme.slateLight, textColor: Theme.parchment, fontSize: 16))
         }
     }
 
@@ -154,10 +163,9 @@ struct StatRow: View {
     let value: String
     var body: some View {
         HStack {
-            Text(label).foregroundStyle(.white.opacity(0.7))
+            Text(label).font(.game(15)).foregroundStyle(Theme.ink.opacity(0.65))
             Spacer()
-            Text(value).fontWeight(.bold).monospacedDigit()
+            Text(value).font(.display(16)).monospacedDigit().foregroundStyle(Theme.ink)
         }
-        .font(.system(size: 14, design: .rounded))
     }
 }

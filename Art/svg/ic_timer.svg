@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs><clipPath id="time1"><rect x="22" y="12" width="84" height="14" rx="6"/></clipPath><clipPath id="time2"><rect x="22" y="102" width="84" height="14" rx="6"/></clipPath></defs>
+  <g stroke="#2A1D2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M34 24 H94 C94 50 72 56 72 64 C72 72 94 78 94 104 H34 C34 78 56 72 56 64 C56 56 34 50 34 24 Z" fill="#DDEFF4" stroke="none"/>
+    <path d="M40 34 H88 C86 46 72 52 66 58 H62 C56 52 42 46 40 34 Z" fill="#F2B53B" stroke="none"/>
+    <path d="M38 102 C42 88 54 82 64 82 C74 82 86 88 90 102 Z" fill="#F2B53B" stroke="none"/>
+    <path d="M64 60 V92" stroke="#F2B53B" stroke-width="4"/>
+    <path d="M78 82 C84 86 88 94 90 102 H80 Z" fill="#C7821F" stroke="none"/>
+    <path d="M34 24 H94 C94 50 72 56 72 64 C72 72 94 78 94 104 H34 C34 78 56 72 56 64 C56 56 34 50 34 24 Z" fill="none"/>
+    <path d="M42 30 C44 40 50 46 54 50" stroke="#fff" stroke-width="4" fill="none" opacity="0.9"/>
+    <rect x="22" y="12" width="84" height="14" rx="6" fill="#7E4A25" stroke="none"/>
+    <g clip-path="url(#time1)"><g transform="translate(-5 -5)"><rect x="22" y="12" width="84" height="14" rx="6" fill="#B5733F" stroke="none"/></g></g>
+    <rect x="22" y="12" width="84" height="14" rx="6" fill="none"/>
+    <rect x="22" y="102" width="84" height="14" rx="6" fill="#7E4A25" stroke="none"/>
+    <g clip-path="url(#time2)"><g transform="translate(-5 -5)"><rect x="22" y="102" width="84" height="14" rx="6" fill="#B5733F" stroke="none"/></g></g>
+    <rect x="22" y="102" width="84" height="14" rx="6" fill="none"/>
+  </g>
+</svg>

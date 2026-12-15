@@ -38,10 +38,9 @@ struct RootView: View {
             if let toast = app.toast {
                 VStack {
                     Text(toast)
-                        .font(.system(size: 15, weight: .bold, design: .rounded))
-                        .padding(.horizontal, 16).padding(.vertical, 10)
-                        .background(Capsule().fill(.black.opacity(0.8)))
-                        .foregroundStyle(.white)
+                        .font(.display(16))
+                        .padding(.horizontal, 18).padding(.vertical, 10)
+                        .parchment()
                         .padding(.top, 60)
                     Spacer()
                 }

@@ -20,15 +20,20 @@ struct BattleView: View {
                     SpriteView(scene: scene, preferredFramesPerSecond: 60, options: [.ignoresSiblingOrder])
                         .aspectRatio(CGFloat(app.data.rules.fieldWidth / app.data.rules.fieldHeight), contentMode: .fit)
                         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(.white.opacity(0.15), lineWidth: 1))
+                        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.ink, lineWidth: 3.5))
+                        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.ink).offset(y: 4))
                 }
                 if let banner = session.banner {
-                    Text(banner)
-                        .font(.system(size: 16, weight: .heavy, design: .rounded))
-                        .padding(.horizontal, 14).padding(.vertical, 8)
-                        .background(Capsule().fill(.black.opacity(0.72)))
-                        .foregroundStyle(Theme.gold)
-                        .padding(.top, 10)
+                    HStack(spacing: 8) {
+                        if let icon = session.bannerIcon { ArtImage(icon, size: 30) }
+                        Text(banner).font(.display(19))
+                    }
+                    .padding(.horizontal, 16).padding(.vertical, 8)
+                    .background(Capsule().fill(Theme.ink).offset(y: 3))
+                    .background(Capsule().fill(Theme.brass))
+                    .overlay(Capsule().strokeBorder(Theme.ink, lineWidth: 3))
+                    .foregroundStyle(Theme.ink)
+                    .padding(.top, 10)
                         .transition(.scale.combined(with: .opacity))
                         .allowsHitTesting(false)
                 }
@@ -105,28 +110,29 @@ struct TopHUD: View {
         let hud = session.hud
         VStack(spacing: 6) {
             HStack(spacing: 8) {
-                Button(action: pause) {
-                    Image(systemName: "pause.fill").font(.system(size: 15, weight: .bold))
-                        .frame(width: 36, height: 36).background(Circle().fill(.white.opacity(0.14)))
-                }
-                .accessibilityLabel(Text("일시정지"))
+                IconButton(icon: "ic_pause", size: 38, action: pause)
+                    .accessibilityLabel(Text("일시정지"))
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(stageTitle).font(.system(size: 12, weight: .bold, design: .rounded)).foregroundStyle(.white.opacity(0.7))
+                    Text(stageTitle).font(.game(13)).foregroundStyle(Theme.parchment.opacity(0.7))
                     if let total = hud.totalWaves {
-                        Text("웨이브 \(hud.wave)/\(total)").font(.system(size: 16, weight: .heavy, design: .rounded))
+                        Text("웨이브 \(hud.wave)/\(total)").font(.display(19)).foregroundStyle(Theme.parchment)
                     } else {
-                        Text("웨이브 \(hud.wave)").font(.system(size: 16, weight: .heavy, design: .rounded))
+                        Text("웨이브 \(hud.wave)").font(.display(19)).foregroundStyle(Theme.parchment)
                     }
                 }
                 Spacer()
                 if let timer = hud.finalTimer {
-                    Label("\(timer)", systemImage: "timer")
-                        .font(.system(size: 15, weight: .heavy, design: .rounded)).monospacedDigit()
-                        .foregroundStyle(timer <= 10 ? Theme.danger : .white)
+                    HStack(spacing: 4) {
+                        ArtImage("ic_timer", size: 20)
+                        Text("\(timer)").font(.display(18)).monospacedDigit()
+                    }
+                    .foregroundStyle(timer <= 10 ? Theme.danger : Theme.parchment)
                 } else {
-                    Label("\(hud.waveTimer)", systemImage: "hourglass")
-                        .font(.system(size: 13, weight: .bold, design: .rounded)).monospacedDigit()
-                        .foregroundStyle(.white.opacity(0.7))
+                    HStack(spacing: 4) {
+                        ArtImage("ic_timer", size: 18)
+                        Text("\(hud.waveTimer)").font(.display(15)).monospacedDigit()
+                    }
+                    .foregroundStyle(Theme.parchment.opacity(0.8))
                 }
                 Button {
                     session.speed = session.speed >= 2 ? 1 : 2
@@ -134,16 +140,17 @@ struct TopHUD: View {
                     Haptics.tap()
                 } label: {
                     Text(session.speed >= 2 ? "x2" : "x1")
-                        .font(.system(size: 14, weight: .black, design: .rounded))
-                        .frame(width: 40, height: 32)
-                        .background(Capsule().fill(session.speed >= 2 ? Theme.gold.opacity(0.85) : .white.opacity(0.14)))
-                        .foregroundStyle(session.speed >= 2 ? .black : .white)
+                        .font(.display(16))
+                        .frame(width: 46, height: 34)
+                        .background(Capsule().fill(session.speed >= 2 ? Theme.brass : Theme.slateLight))
+                        .overlay(Capsule().strokeBorder(Theme.ink, lineWidth: 2.5))
+                        .foregroundStyle(session.speed >= 2 ? Theme.ink : Theme.parchment)
                 }
+                .buttonStyle(.plain)
                 .accessibilityLabel(Text("배속"))
             }
             EnemyCounter(count: hud.fieldCount, limit: hud.limit)
         }
-        .foregroundStyle(.white)
         .padding(.horizontal, 12)
     }
 
@@ -166,21 +173,23 @@ struct EnemyCounter: View {
         let ratio = min(1, Double(count) / Double(max(1, limit)))
         let color: Color = ratio < 0.5 ? Theme.good : ratio < 0.8 ? Theme.gold : Theme.danger
         HStack(spacing: 8) {
-            Text("👾").font(.system(size: 14))
+            ArtImage("ic_enemy", size: 22)
             GeometryReader { proxy in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(.black.opacity(0.4))
-                    Capsule().fill(color.gradient).frame(width: max(6, proxy.size.width * ratio))
+                    Capsule().fill(Theme.nightDeep)
+                    Capsule().fill(color).frame(width: max(8, (proxy.size.width - 4) * ratio))
+                        .padding(.leading, 2)
                         .animation(.easeOut(duration: 0.2), value: ratio)
                     // 별 기준선 (25%, 50%)
-                    Rectangle().fill(.white.opacity(0.35)).frame(width: 1.5).offset(x: proxy.size.width * 0.25)
-                    Rectangle().fill(.white.opacity(0.35)).frame(width: 1.5).offset(x: proxy.size.width * 0.5)
+                    Rectangle().fill(Theme.parchment.opacity(0.35)).frame(width: 2).offset(x: proxy.size.width * 0.25)
+                    Rectangle().fill(Theme.parchment.opacity(0.35)).frame(width: 2).offset(x: proxy.size.width * 0.5)
+                    Capsule().strokeBorder(Theme.ink, lineWidth: 2.5)
                 }
             }
-            .frame(height: 12)
+            .frame(height: 16)
             Text("\(count)/\(limit)")
-                .font(.system(size: 13, weight: .heavy, design: .rounded)).monospacedDigit()
-                .foregroundStyle(ratio >= 0.8 ? Theme.danger : .white)
+                .font(.display(15)).monospacedDigit()
+                .foregroundStyle(ratio >= 0.8 ? Theme.danger : Theme.parchment)
                 .frame(minWidth: 60, alignment: .trailing)
         }
         .accessibilityElement(children: .ignore)
@@ -197,28 +206,34 @@ struct SelectionBar: View {
         Group {
             if let selected = session.selectedUnit {
                 HStack(spacing: 10) {
-                    Text(selected.def.emoji).font(.system(size: 24))
+                    ArtImage(ArtName.unit(selected.def.id), size: 40)
                     VStack(alignment: .leading, spacing: 1) {
                         Text("\(selected.def.localizedName) · \(gradeName(selected.unit.grade))")
-                            .font(.system(size: 14, weight: .heavy, design: .rounded))
+                            .font(.display(16))
                             .foregroundStyle(Theme.grade(selected.unit.grade))
+                            .inkOutline(1)
                         if selected.def.mythic {
-                            Text("신화 유닛은 합성할 수 없어요").font(.system(size: 11, weight: .semibold)).foregroundStyle(.white.opacity(0.7))
+                            Text("신화 유닛은 합성할 수 없어요").font(.game(12)).foregroundStyle(Theme.parchment.opacity(0.7))
                         } else {
                             Text("같은 유닛 \(min(3, selected.groupCount))/3 · 끌어서 겹치면 합성")
-                                .font(.system(size: 11, weight: .semibold)).foregroundStyle(.white.opacity(0.7))
+                                .font(.game(12)).foregroundStyle(Theme.parchment.opacity(0.7))
                         }
                     }
                     Spacer()
                     Button {
                         session.sellSelected()
                     } label: {
-                        Text("판매 +\(selected.sellValue)")
-                            .font(.system(size: 13, weight: .heavy, design: .rounded))
-                            .padding(.horizontal, 12).padding(.vertical, 8)
-                            .background(Capsule().fill(Theme.danger.opacity(0.85)))
-                            .foregroundStyle(.white)
+                        HStack(spacing: 3) {
+                            Text("판매 +\(selected.sellValue)")
+                            ArtImage("sym_coin", size: 16)
+                        }
+                        .font(.display(15))
+                        .padding(.horizontal, 12).padding(.vertical, 8)
+                        .background(Capsule().fill(Theme.crimson))
+                        .overlay(Capsule().strokeBorder(Theme.ink, lineWidth: 2.5))
+                        .foregroundStyle(.white)
                     }
+                    .buttonStyle(.plain)
                 }
                 .padding(.horizontal, 12).padding(.vertical, 6)
                 .panel()
@@ -226,8 +241,8 @@ struct SelectionBar: View {
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             } else {
                 Text("유닛을 끌어 같은 유닛 위에 놓으면 3개가 합쳐져요")
-                    .font(.system(size: 11, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.white.opacity(0.5))
+                    .font(.game(12))
+                    .foregroundStyle(Theme.parchment.opacity(0.45))
                     .frame(height: 20)
             }
         }
@@ -245,9 +260,9 @@ struct PauseMenu: View {
 
     var body: some View {
         ZStack {
-            Color.black.opacity(0.6).ignoresSafeArea()
+            Theme.nightDeep.opacity(0.75).ignoresSafeArea()
             VStack(spacing: 14) {
-                Text("일시정지").font(.system(size: 26, weight: .black, design: .rounded))
+                Text("일시정지").font(.display(30)).foregroundStyle(Theme.parchment).inkOutline(1.6)
                 Button("계속하기", action: resume).buttonStyle(GameButtonStyle())
                 HStack(spacing: 10) {
                     ToggleChip(title: String(localized: "효과음"), on: app.save.settings.sound) {
@@ -263,12 +278,11 @@ struct PauseMenu: View {
                 Button(isScoreMode ? String(localized: "여기서 끝내기") : String(localized: "포기하고 나가기")) {
                     session.forfeit()
                 }
-                .buttonStyle(GameButtonStyle(color: Theme.panelLight, textColor: .white))
+                .buttonStyle(GameButtonStyle(color: Theme.slateLight, textColor: Theme.parchment, fontSize: 16))
             }
             .padding(24)
             .frame(maxWidth: 320)
             .panel()
-            .foregroundStyle(.white)
         }
     }
 
@@ -286,11 +300,13 @@ struct ToggleChip: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 13, weight: .bold, design: .rounded))
-                .padding(.horizontal, 12).padding(.vertical, 8)
-                .background(Capsule().fill(on ? Theme.good.opacity(0.8) : .white.opacity(0.12)))
-                .foregroundStyle(.white)
+                .font(.game(15))
+                .padding(.horizontal, 14).padding(.vertical, 8)
+                .background(Capsule().fill(on ? Theme.teal : Theme.nightDeep))
+                .overlay(Capsule().strokeBorder(Theme.ink, lineWidth: 2.5))
+                .foregroundStyle(on ? .white : Theme.parchment.opacity(0.5))
         }
+        .buttonStyle(.plain)
     }
 }
 
@@ -300,28 +316,27 @@ struct DefeatPrompt: View {
 
     var body: some View {
         ZStack {
-            Color.black.opacity(0.65).ignoresSafeArea()
+            Theme.nightDeep.opacity(0.8).ignoresSafeArea()
             VStack(spacing: 14) {
-                Text("💥").font(.system(size: 54))
-                Text("방어선이 무너졌어요!").font(.system(size: 24, weight: .black, design: .rounded))
+                ArtImage("fx_explosion", size: 84)
+                Text("방어선이 무너졌어요!").font(.display(26)).foregroundStyle(Theme.parchment).inkOutline(1.6)
                 Text("광고를 보고 부활하면 적 30마리를 없애고 100 골드를 받아요 (스테이지당 1회)")
-                    .font(.system(size: 14, weight: .semibold)).multilineTextAlignment(.center)
-                    .foregroundStyle(.white.opacity(0.8))
+                    .font(.game(14)).multilineTextAlignment(.center)
+                    .foregroundStyle(Theme.parchment.opacity(0.8))
                 if rewardedReady {
                     Button {
                         session.revive()
                     } label: {
-                        Label("광고 보고 부활", systemImage: "play.rectangle.fill")
+                        HStack(spacing: 8) { ArtImage("ic_ad", size: 24); Text("광고 보고 부활") }
                     }
-                    .buttonStyle(GameButtonStyle(color: Theme.good))
+                    .buttonStyle(GameButtonStyle(color: Theme.teal, textColor: .white))
                 }
                 Button("결과 보기") { session.giveUp() }
-                    .buttonStyle(GameButtonStyle(color: Theme.panelLight, textColor: .white))
+                    .buttonStyle(GameButtonStyle(color: Theme.slateLight, textColor: Theme.parchment, fontSize: 16))
             }
             .padding(24)
             .frame(maxWidth: 330)
             .panel()
-            .foregroundStyle(.white)
         }
     }
 }
@@ -332,15 +347,13 @@ struct StageTip: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 8) {
-            Text("💡")
-            Text(text).font(.system(size: 13, weight: .semibold, design: .rounded)).fixedSize(horizontal: false, vertical: true)
+            ArtImage("ic_hint", size: 26)
+            Text(text).font(.game(14)).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
-            Button(action: close) { Image(systemName: "xmark").font(.system(size: 12, weight: .bold)) }
+            Button(action: close) { ArtImage("ic_close", size: 20) }.buttonStyle(.plain)
         }
-        .foregroundStyle(.white)
         .padding(12)
-        .background(RoundedRectangle(cornerRadius: 14).fill(Color(red: 0.2, green: 0.15, blue: 0.4).opacity(0.95)))
-        .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Theme.gold.opacity(0.6), lineWidth: 1))
+        .parchment()
         .padding(.horizontal, 16)
     }
 }
@@ -356,13 +369,12 @@ struct TutorialOverlay: View {
             ZStack {
                 VStack(spacing: 6) {
                     Text(text)
-                        .font(.system(size: 15, weight: .heavy, design: .rounded))
+                        .font(.display(17))
                         .multilineTextAlignment(.center)
                         .padding(12)
-                        .background(RoundedRectangle(cornerRadius: 12).fill(.black.opacity(0.8)))
-                        .foregroundStyle(.white)
-                    Text("👆").font(.system(size: 40))
-                        .offset(y: bounce ? -10 : 0)
+                        .parchment()
+                    ArtImage("ic_hand", size: 54)
+                        .offset(y: bounce ? 10 : 0)
                 }
                 .position(point)
             }

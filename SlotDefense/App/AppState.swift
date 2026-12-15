@@ -72,7 +72,6 @@ final class AppState: ObservableObject {
         return (parts.year ?? 2026) * 10000 + (parts.month ?? 1) * 100 + (parts.day ?? 1)
     }
 
-    func symbolEmoji(_ id: String) -> String { data.symbol(id)?.emoji ?? "❔" }
 
     // MARK: - 저장
 

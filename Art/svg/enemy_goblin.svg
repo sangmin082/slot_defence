@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <g stroke="#2A1D2E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 귀 -->
+    <path d="M30 60 L4 44 L14 70 Z" fill="#7BBE4A"/>
+    <path d="M98 60 L124 44 L114 70 Z" fill="#4F8A2E"/>
+    <!-- 몸 -->
+    <path d="M38 122 C38 104 48 96 64 96 C80 96 90 104 90 122 Z" fill="#B5733F"/>
+    <path d="M76 98 C86 102 90 110 90 122 L78 122 Z" fill="#7E4A25" stroke="none"/>
+    <path d="M38 122 C38 104 48 96 64 96 C80 96 90 104 90 122 Z" fill="none"/>
+    <!-- 머리 -->
+    <path d="M24 64 C24 38 42 24 64 24 C86 24 104 38 104 64 C104 88 88 100 64 100 C40 100 24 88 24 64 Z" fill="#7BBE4A"/>
+    <path d="M88 32 C100 42 104 54 104 64 C104 86 90 98 70 100 C92 88 96 60 88 32 Z" fill="#4F8A2E" stroke="none"/>
+    <path d="M24 64 C24 38 42 24 64 24 C86 24 104 38 104 64 C104 88 88 100 64 100 C40 100 24 88 24 64 Z" fill="none"/>
+  </g>
+  <!-- 눈썹(화난) -->
+  <path d="M40 54 L58 60" stroke="#2A1D2E" stroke-width="5" stroke-linecap="round"/>
+  <path d="M88 54 L70 60" stroke="#2A1D2E" stroke-width="5" stroke-linecap="round"/>
+  <!-- 눈 -->
+  <ellipse cx="51" cy="68" rx="6" ry="6.5" fill="#FFE08A" stroke="#2A1D2E" stroke-width="3"/>
+  <ellipse cx="77" cy="68" rx="6" ry="6.5" fill="#FFE08A" stroke="#2A1D2E" stroke-width="3"/>
+  <circle cx="52" cy="69" r="2.8" fill="#2A1D2E"/>
+  <circle cx="76" cy="69" r="2.8" fill="#2A1D2E"/>
+  <!-- 입 + 송곳니 -->
+  <path d="M48 84 Q64 92 80 84" stroke="#2A1D2E" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M54 86 L56 79 L59 87 Z" fill="#fff" stroke="#2A1D2E" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M74 86 L72 79 L69 87 Z" fill="#fff" stroke="#2A1D2E" stroke-width="2" stroke-linejoin="round"/>
+  <!-- 코 -->
+  <path d="M60 74 Q64 79 68 74" stroke="#4F8A2E" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- 하이라이트 -->
+  <path d="M36 46 C40 38 46 33 53 31" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/>
+</svg>
