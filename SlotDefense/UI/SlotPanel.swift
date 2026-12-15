@@ -57,7 +57,7 @@ struct SlotPanel: View {
                             }
                             Text("\(hud.freeSpinsLeft)회").font(.game(11))
                         }
-                        .frame(width: 66, height: 58)
+                        .frame(width: 70, height: 72)
                         .foregroundStyle(.white)
                         .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.teal))
                         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Theme.ink, lineWidth: 3))
@@ -79,7 +79,7 @@ struct SlotPanel: View {
                         }
                         .font(.display(14))
                     }
-                    .frame(maxWidth: .infinity, minHeight: 64)
+                    .frame(maxWidth: .infinity, minHeight: 72)
                     .foregroundStyle(canSpin ? Theme.ink : Theme.parchment.opacity(0.6))
                     .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(canSpin ? Theme.brass : Theme.slateLight))
                     .overlay(alignment: .top) {
@@ -130,11 +130,11 @@ struct ReelView: View {
             // 릴이 멈추는 순간 심볼이 툭 튀어 오른다
             let since = elapsed - stopDelay
             let bounce: CGFloat = (spinning && !held && since >= 0 && since < 0.25) ? 1 + 0.2 * sin(CGFloat(since / 0.25) * .pi) : 1
-            SymbolView(symbolId: shown, size: 66, sealed: !rolling && shown == sealedSymbol)
+            SymbolView(symbolId: shown, size: 76, sealed: !rolling && shown == sealedSymbol)
                 .scaleEffect(bounce)
                 .blur(radius: rolling ? 1.5 : 0)
                 .offset(y: rolling ? CGFloat((elapsed * 22).truncatingRemainder(dividingBy: 1)) * 14 - 7 : 0)
-                .frame(maxWidth: .infinity, minHeight: 86)
+                .frame(maxWidth: .infinity, minHeight: 100)
                 .background(Theme.parchment)
                 // 위아래 안쪽 그림자 (둥근 릴 느낌)
                 .overlay(alignment: .top) { Theme.parchmentShade.frame(height: 9) }

@@ -487,7 +487,8 @@ final class BattleScene: SKScene {
         dust(at: point, big: radius > 30)
         guard let sprite = effectSprite() else { return }
         sprite.texture = Textures.art("fx_explosion")
-        sprite.size = CGSize(width: radius * 2.2, height: radius * 2.2)
+        let visual = min(64, radius * 1.5)
+        sprite.size = CGSize(width: visual, height: visual)
         sprite.position = point
         sprite.zPosition = 19
         sprite.zRotation = .random(in: -0.4...0.4)

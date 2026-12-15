@@ -72,7 +72,7 @@ final class UnitNode: SKNode {
         ring.zPosition = 0.4
         ring.colorBlendFactor = 1
         ring.isHidden = true
-        icon = SKSpriteNode(texture: nil, size: CGSize(width: size * 1.12, height: size * 1.12))
+        icon = SKSpriteNode(texture: nil, size: CGSize(width: size * 1.02, height: size * 1.02))
         icon.anchorPoint = CGPoint(x: 0.5, y: 0.06)
         icon.zPosition = 1
         super.init()
@@ -84,7 +84,7 @@ final class UnitNode: SKNode {
         addChild(rig)
         rig.addChild(body)
         body.addChild(icon)
-        starsSprite.position = CGPoint(x: 0, y: footY - 6)
+        starsSprite.position = CGPoint(x: 0, y: footY - 4)
         starsSprite.zPosition = 3
         addChild(starsSprite)
     }
@@ -99,7 +99,7 @@ final class UnitNode: SKNode {
         icon.texture = Textures.art(ArtName.unit(def.id))
         let starTexture = Textures.stars(def.mythic ? 5 : unit.grade, color: .white)
         starsSprite.texture = starTexture
-        starsSprite.size = CGSize(width: starTexture.size().width * 0.8, height: starTexture.size().height * 0.8)
+        starsSprite.size = CGSize(width: starTexture.size().width * 0.7, height: starTexture.size().height * 0.7)
 
         // 등급 빛: 일반은 없음, 높을수록 진하게, 전설 이상은 맥동
         let color = Theme.gradeUIColor(unit.grade)
