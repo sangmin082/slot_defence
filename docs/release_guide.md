@@ -11,7 +11,7 @@
 | 밸런스 시뮬레이터 튜닝 ([balance_report.md](balance_report.md)) | ✅ |
 | 서명·번들 ID·App Store Connect 앱 레코드·TestFlight 업로드 | ✅ (커밋 메시지 `[testflight]` 로 자동) |
 | 스토어 문구(한국어·영어)·키워드·스크린샷 10장·가격·판매 지역·연령 등급·인앱결제 심사 정보·심사 메모 | ✅ App Store Connect 에 업로드 완료 (2026-12-15, 버전 1.0.0, 빌드 39 연결) |
-| AdMob 실 광고 ID | ❌ **사람이 해야 함** (지금 Release 빌드도 테스트 광고) |
+| AdMob 실 광고 ID | ✅ Release.xcconfig 에 반영 (2026-12-15). GDPR 메시지만 AdMob 웹에서 확인 필요 |
 | App Privacy 설문, 유료 앱 계약 | ❌ **사람이 해야 함** (웹 전용) |
 | 실기기 플레이 확인 | ❌ **사람이 해야 함** |
 
@@ -22,23 +22,12 @@ TestFlight 앱에서 최신 빌드를 받아 1-1 부터 몇 스테이지 해 보
 - 튜토리얼, 축복 선택, 피버, 황금 고블린, 합성, 결과 화면, 상점(광고 제거 구매는 샌드박스) 확인
 - 너무 어렵거나 쉬운 곳, 어색한 연출이 있으면 Claude 에게 알려 주기
 
-### 2. AdMob 실 광고 ID 넣기 (10분, 웹) — 출시 전 필수
-1. https://apps.admob.com → 앱 추가 → iOS → "앱 스토어에 아직 없음" → 이름 "슬롯디펜스"
-2. 광고 단위 3개: **보상형**, **전면**, **배너**
-3. GitHub 저장소 Settings → Secrets and variables → Actions → New repository secret
-
-| Secret | 값 |
-|---|---|
-| `ADMOB_APP_ID_IOS` | `ca-app-pub-XXXX~YYYY` (앱 ID) |
-| `ADMOB_REWARDED_IOS` | 보상형 광고 단위 ID |
-| `ADMOB_INTERSTITIAL_IOS` | 전면 광고 단위 ID |
-| `ADMOB_BANNER_IOS` | 배너 광고 단위 ID |
-
-4. AdMob → 개인정보 보호 및 메시지 → **GDPR 메시지** 만들기 (유럽 사용자 동의 창)
-5. Claude 에게 "TestFlight 다시 올려줘" (또는 커밋 메시지에 `[testflight]`) → 실 광고 ID 로 빌드됨
-
-실 ID 는 Release 빌드에만 들어가고, Debug 빌드·저장소 파일은 항상 Google 테스트 ID 입니다.
-app-ads.txt 는 sangmin082.github.io 에 이미 있습니다(다른 AdMob 계정을 쓰면 그 게시자 ID 추가 필요).
+### 2. AdMob (실 ID 는 반영 완료)
+실 광고 ID 는 `SlotDefense/Config/Release.xcconfig` 에 들어가 있고(Debug 는 Google 테스트 ID 유지),
+app-ads.txt(sangmin082.github.io)의 게시자 ID 와 일치합니다. 남은 일:
+1. AdMob → 개인정보 보호 및 메시지 → **GDPR 메시지**(유럽 동의 창)가 이 앱에 게시돼 있는지 확인
+2. TestFlight 빌드에서는 **자기 광고를 누르지 말 것**(무효 트래픽으로 계정 제한될 수 있음).
+   필요하면 AdMob → 설정 → 테스트 기기에 본인 아이폰 추가
 
 ### 3. 브랜치를 main 에 병합 (1분)
 작업 브랜치 `claude/funny-pascal-3r8636` → `main`. 이유:
