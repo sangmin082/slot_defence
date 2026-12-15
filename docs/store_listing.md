@@ -214,9 +214,12 @@ First release of Slot Defense! Spin, summon and merge heroes to defend your cast
 | 식별자 (Identifiers) | 기기 ID (Device ID) — IDFA | 제3자 광고 (Third-Party Advertising) | 아니요 (No) | **예 (Yes)** |
 | 사용 데이터 (Usage Data) | 광고 데이터 (Advertising Data) | 제3자 광고, 분석 (Third-Party Advertising, Analytics) | 아니요 (No) | 예 (Yes) |
 | 사용 데이터 (Usage Data) | 제품 상호작용 (Product Interaction) | 제3자 광고, 분석 (Third-Party Advertising, Analytics) | 아니요 (No) | 예 (Yes) |
+| 위치 (Location) | 대략적 위치 (Coarse Location) — IP 기반 | 제3자 광고, 분석 (Third-Party Advertising, Analytics) | 아니요 (No) | 예 (Yes) |
 | 진단 (Diagnostics) | 충돌 데이터 (Crash Data) | 분석 (Analytics) | 아니요 (No) | 아니요 (No) |
-| 진단 (Diagnostics) | 성능 데이터 (Performance Data) | 분석 (Analytics) | 아니요 (No) | 아니요 (No) |
+| 진단 (Diagnostics) | 성능 데이터 (Performance Data) | 분석, 제3자 광고 (Analytics, Third-Party Advertising) | 예 (Yes) | 아니요 (No) |
+| 진단 (Diagnostics) | 기타 진단 데이터 (Other Diagnostic Data) | 분석 (Analytics) | 아니요 (No) | 아니요 (No) |
 
+- (2026-12-15 Google AdMob 데이터 공개 문서 기준: 대략적 위치 추가, 성능 데이터는 사용자 연결)
 - 연락처 정보, 위치(정밀), 건강, 금융 정보, 연락처, 사용자 콘텐츠, 검색 기록, 구매 내역: **수집 안 함**
   - 구매는 Apple App Store가 처리하며 개발자는 결제 정보를 받지 않음
   - Game Center 닉네임/점수는 Apple이 처리 (개발자 수집 아님)
