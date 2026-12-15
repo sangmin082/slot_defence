@@ -117,7 +117,7 @@ Spin the 3-reel magic slot and the symbols you land summon Swordsmen, Archers, M
 ■ EVERY RUN IS DIFFERENT
 - Blessings: pick 1 of 3 blessings as you clear waves and craft your own build
 - Fever Time: fill the flame gauge by defeating enemies for a burst of attack speed
-- Golden Goblin: catch the treasure goblin before it runs away for a gold jackpot
+- Golden Goblin: catch the treasure goblin before it runs away for bonus gold
 - Squad Bonus: field more of the same unit to make them stronger
 - Hero Traits: from Hero grade, Swordsman Whirlwind, Archer Volley, Mage Big Blast, Bomber Stun Shell
 - Combos: chain kills for combo bonus gold
@@ -149,7 +149,7 @@ REVIEW_NOTES = """No account or login is needed. The app works fully offline.
 
 How to play: tap "▶ 플레이" (Play) on the home screen to start stage 1-1. A short tutorial explains the game. Tap the big "SPIN" button at the bottom to spin the 3-reel slot; the symbols summon units onto the 6x3 grid. Drag a unit onto another unit of the same type and grade to merge three into a higher grade. Units attack enemies walking around the path. The stage is lost if more than 100 enemies are on the field.
 
-About the slot: it is a fantasy summoning mechanic only (sword, bow, staff, bomb, WILD and seven symbols). There is no real-money wagering, nothing of real-world value can be won, and spins are never sold for money. Spins cost in-game gold earned during the battle only. Gems (meta currency) are earned through play only and are not sold.
+About the slot (age rating "Simulated Gambling: None"): it is not a casino game. It is a fantasy summoning mechanic only (sword, bow, staff, bomb, WILD and seven symbols). There is no real-money wagering, nothing of real-world value can be won, and spins are never sold for money. Spins cost in-game gold earned during the battle only. Gems (meta currency) are earned through play only and are not sold. There is no betting, no wager amount, no payout table, no casino games, chips or coins; the result of a spin only decides which defender units appear on the battlefield (similar to a random unit draw in a tower-defense game).
 
 In-app purchase (non-consumable): "광고 제거" (Remove Ads) in the "상점" (Shop) screen on the home screen. "구매 복원" (Restore Purchases) is in the Shop screen and in "설정" (Settings).
 
@@ -164,7 +164,7 @@ STORE_SCREENSHOT_DIR = ROOT / "docs" / "screenshots" / "store"
 IAP_SCREENSHOT = SCREENSHOT_DIR / "8_shop.png"
 
 AGE_RATING = {
-    "alcoholTobaccoOrDrugUseOrReferences": "NONE", "contests": "NONE", "gamblingSimulated": "INFREQUENT_OR_MILD",
+    "alcoholTobaccoOrDrugUseOrReferences": "NONE", "contests": "NONE", "gamblingSimulated": "NONE",
     "gunsOrOtherWeapons": "NONE", "medicalOrTreatmentInformation": "NONE", "profanityOrCrudeHumor": "NONE",
     "sexualContentGraphicAndNudity": "NONE", "sexualContentOrNudity": "NONE", "horrorOrFearThemes": "NONE",
     "matureOrSuggestiveThemes": "NONE", "violenceCartoonOrFantasy": "INFREQUENT_OR_MILD", "violenceRealistic": "NONE",

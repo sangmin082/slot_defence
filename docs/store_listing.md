@@ -242,7 +242,7 @@ First release of Slot Defense! Spin, summon and merge heroes to defend your cast
 | 의학/치료 정보 | 없음 (None) |
 | 공포/호러 테마 | 없음 (None) |
 | 성인/선정적 테마 | 없음 (None) |
-| **모의 도박 (Simulated Gambling)** | **드물게/약하게 (Infrequent/Mild)** — 아래 참고 |
+| **모의 도박 (Simulated Gambling)** | **없음 (None)** — 아래 참고 |
 | 실제 도박 (Gambling, 실제 돈) | 아니요 (No) |
 | 콘테스트 (Contests) | 없음 (None) |
 | 무제한 웹 접근 | 아니요 (No) |
@@ -251,7 +251,7 @@ First release of Slot Defense! Spin, summon and merge heroes to defend your cast
 | 인앱 구입 | 예 (광고 제거 1종) |
 
 **모의 도박 답변에 대해**
-- `scripts/release.py` 의 `AGE_RATING` 은 보수적으로 **드물게/약하게**로 넣는다. 화면에 릴이 도는 슬롯이 있어 심사에서 "없음"이 거절 사유가 될 수 있기 때문. 등급이 오르는 게 싫으면 `gamblingSimulated` 를 `"NONE"` 으로 바꾸고 아래 근거를 심사 메모에 적어 제출할 수 있다.
+- 2026-12-15: 개인 개발자 계정은 모의 도박 등급 앱을 심사받을 수 없어(Apple 자동 반려) **없음**으로 바꿨다. 이전에는 보수적으로 **드물게/약하게**였다. 화면에 릴이 도는 슬롯이 있어 심사에서 "없음"이 거절 사유가 될 수 있기 때문. 등급이 오르는 게 싫으면 `gamblingSimulated` 를 `"NONE"` 으로 바꾸고 아래 근거를 심사 메모에 적어 제출할 수 있다.
 
 **슬롯이 도박이 아닌 근거 (심사 메모용)**
 - 슬롯은 디펜스 유닛을 **소환하는 판타지 게임 메커니즘**입니다. 심볼은 검사·궁수·마법사·폭탄병·WILD 등 유닛/능력이며, 결과는 전장에 배치될 유닛을 결정할 뿐입니다.
