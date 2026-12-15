@@ -356,9 +356,10 @@ struct ShopView: View {
                     .padding(18)
                     .panel()
 
-                    Button("구매 복원") { Task { await iap.restore() } }
-                        .buttonStyle(GameButtonStyle(color: Theme.slateLight, textColor: Theme.parchment, fontSize: 16))
-                        .disabled(iap.isPurchasing)
+                    SettingButton(title: String(localized: "구매 복원"), icon: "ic_restore") {
+                        Task { await iap.restore() }
+                    }
+                    .disabled(iap.isPurchasing)
                     Text("보석은 판매하지 않아요. 플레이와 광고 보상으로만 얻을 수 있어요.")
                         .font(.game(12)).foregroundStyle(Theme.parchment.opacity(0.5)).multilineTextAlignment(.center)
                 }
