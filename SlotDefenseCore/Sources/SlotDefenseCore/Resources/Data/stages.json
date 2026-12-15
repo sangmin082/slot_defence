@@ -220,7 +220,7 @@
    "nameEn": "Cursed Temple",
    "feature": "curse",
    "waves": 31,
-   "hpMultiplier": 93.39,
+   "hpMultiplier": 139.894,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 18,
@@ -253,7 +253,7 @@
    "nameEn": "Storm Plains",
    "feature": "speed",
    "waves": 35,
-   "hpMultiplier": 146.078,
+   "hpMultiplier": 253.456,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 18,
@@ -286,7 +286,7 @@
    "nameEn": "Demon Castle",
    "feature": "all",
    "waves": 40,
-   "hpMultiplier": 140.02,
+   "hpMultiplier": 242.945,
    "hpGrowthPerStage": 0.025,
    "hpGrowthPerWave": 0.11,
    "enemiesPerWave": 18,
@@ -333,7 +333,7 @@
   {
    "chapter": 1,
    "stage": 15,
-   "hpScale": 0.638
+   "hpScale": 0.55
   },
   {
    "chapter": 2,
@@ -368,17 +368,17 @@
   {
    "chapter": 8,
    "stage": 15,
-   "hpScale": 0.863
+   "hpScale": 0.78
   },
   {
    "chapter": 9,
    "stage": 15,
-   "hpScale": 0.638
+   "hpScale": 0.577
   },
   {
    "chapter": 10,
    "stage": 15,
-   "hpScale": 0.705
+   "hpScale": 0.638
   }
  ],
  "endlessUnlockChapter": 3,
