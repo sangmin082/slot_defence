@@ -18,10 +18,14 @@ final class UnitNode: SKNode {
         starsSprite = SKSpriteNode()
         highlight = SKSpriteNode(texture: Textures.ring(radius: size * 0.55, width: 3, color: .white))
         super.init()
+        // SpriteView 가 ignoresSiblingOrder 라서 그리는 순서를 zPosition 으로 정해 둔다
+        frameSprite.zPosition = 0
         addChild(frameSprite)
         icon.position = CGPoint(x: 0, y: 3)
+        icon.zPosition = 1
         addChild(icon)
         starsSprite.position = CGPoint(x: 0, y: -size * 0.36)
+        starsSprite.zPosition = 1.5
         addChild(starsSprite)
         highlight.isHidden = true
         highlight.zPosition = 2
@@ -78,6 +82,7 @@ final class EnemyNode: SKNode {
 
     override init() {
         super.init()
+        body.zPosition = 0
         addChild(body)
         barBack.anchorPoint = CGPoint(x: 0, y: 0.5)
         barFill.anchorPoint = CGPoint(x: 0, y: 0.5)
