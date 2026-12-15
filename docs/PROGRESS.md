@@ -42,3 +42,8 @@
 ## 밸런스 결과
 
 `Tools/BalanceSim` 결과 요약은 [balance_report.md](balance_report.md) 참고.
+
+## 스토어 업로드
+
+- 스토어 스크린샷: `docs/screenshots/store/` 10장 (전투, 축복, 피버·황금 고블린, 합성, 777, 보스, 유닛 정보, 스테이지, 강화, 로비)
+- 커밋 메시지 `[store]` → `release.yml` 이 스토어 문구·스크린샷·가격·지역·연령 등급을 App Store Connect 에 올린다 (제출 안 함)
