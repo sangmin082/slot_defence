@@ -29,8 +29,8 @@ struct BattleView: View {
                         Text(banner).font(.display(19))
                     }
                     .padding(.horizontal, 16).padding(.vertical, 8)
-                    .background(Capsule().fill(Theme.ink).offset(y: 3))
                     .background(Capsule().fill(Theme.brass))
+                    .background(Capsule().fill(Theme.ink).offset(y: 3))
                     .overlay(Capsule().strokeBorder(Theme.ink, lineWidth: 3))
                     .foregroundStyle(Theme.ink)
                     .padding(.top, 10)

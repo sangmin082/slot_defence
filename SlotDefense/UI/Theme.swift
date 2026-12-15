@@ -248,8 +248,8 @@ struct IconButton: View {
         Button(action: action) {
             ArtImage(icon, size: size * 0.58)
                 .frame(width: size, height: size)
-                .background(Circle().fill(Theme.ink).offset(y: 3))
                 .background(Circle().fill(Theme.slateLight))
+                .background(Circle().fill(Theme.ink).offset(y: 3))
                 .overlay(Circle().strokeBorder(Theme.ink, lineWidth: 3))
         }
         .buttonStyle(.plain)
