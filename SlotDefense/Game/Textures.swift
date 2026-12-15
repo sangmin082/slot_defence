@@ -10,9 +10,16 @@ enum Textures {
     static func art(_ name: String) -> SKTexture {
         let key = "a|\(name)"
         if let texture = cache[key] { return texture }
-        let texture = SKTexture(imageNamed: name)
+        // UIImage 로 먼저 읽어 두면 첫 프레임부터 그려진다 (SKTexture(imageNamed:) 는 지연 로딩이라 빈 칸이 보일 수 있음)
+        let texture = UIImage(named: name).map { SKTexture(image: $0) } ?? SKTexture(imageNamed: name)
         cache[key] = texture
         return texture
+    }
+
+    /// 전투 시작 전에 쓸 그림을 미리 읽는다
+    static func preload(_ names: [String]) {
+        let textures = names.map { art($0) }
+        SKTexture.preload(textures) {}
     }
 
     /// 굵은 숫자/글자 (데미지 숫자 대신 쓰지 않음, 7 심볼 등)

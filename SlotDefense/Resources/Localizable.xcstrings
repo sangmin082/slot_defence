@@ -1631,6 +1631,16 @@
         }
       }
     },
+    "플레이": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play"
+          }
+        }
+      }
+    },
     "필드의 적 %lld / %lld": {
       "localizations": {
         "en": {

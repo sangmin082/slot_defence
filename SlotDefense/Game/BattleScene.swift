@@ -42,6 +42,10 @@ final class BattleScene: SKScene {
         guard world.parent == nil else { return }
         let rules = battle.rules
         cellSize = CGFloat(rules.cellSize)
+        Textures.preload(battle.data.units.map { ArtName.unit($0.id) }
+            + battle.data.enemies.map { ArtName.enemy($0.id) }
+            + ["proj_arrow", "proj_orb", "proj_bomb", "proj_fire", "fx_hit", "fx_smoke", "fx_explosion",
+               "fx_sparkle", "fx_star", "fx_portal"])
         cellCenters = battle.unitPositionsByCell.map { CGPoint(x: $0.x, y: $0.y) }
         let background = SKSpriteNode(texture: Textures.field(size: size, pathInset: CGFloat(rules.pathInset),
                                                               cellCenters: cellCenters, cellSize: cellSize,
