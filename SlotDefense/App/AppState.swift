@@ -208,7 +208,7 @@ final class AppState: ObservableObject {
         outcome.doubled = true
     }
 
-    /// 결과 화면을 닫을 때: 전면 광고 규칙 확인 → 튜토리얼 직후면 ATT
+    /// 결과 화면을 닫을 때: 전면 광고 규칙 확인 → 튜토리얼 완료 기록
     func leaveResult(then next: @escaping () -> Void) {
         let cleared = progression.save.stars.values.filter { $0 > 0 }.count
         AdManager.shared.stageFinished(clearedStages: cleared) { [weak self] in
@@ -216,12 +216,8 @@ final class AppState: ObservableObject {
             if !self.progression.save.tutorialDone && self.progression.isCleared(1, 1) {
                 self.mutate { $0.save.tutorialDone = true }
             }
-            if self.progression.save.tutorialDone && !self.progression.save.attPrompted {
-                self.mutate { $0.save.attPrompted = true }
-                AdManager.shared.requestTrackingAuthorization { next() }
-            } else {
-                next()
-            }
+            // ATT 는 앱 시작 때 AdManager.start() 에서 묻는다
+            next()
         }
     }
 

@@ -207,7 +207,7 @@ First release of Slot Defense! Spin, summon and merge heroes to defend your cast
 ## 앱 개인정보 보호 (App Privacy) 답변
 
 **데이터 수집 여부: 예** (Google AdMob SDK를 통해 수집 — 개발자 자체 수집 없음)
-**추적 사용: 예** (ATT 허용 시 IDFA를 광고 목적으로 사용 → 앱 실행 후 튜토리얼 완료 시점에 ATT 요청)
+**추적 사용: 예** (ATT 허용 시 IDFA를 광고 목적으로 사용 → 첫 실행 직후, 광고 SDK 시작 전에 ATT 요청)
 
 | 데이터 유형 (Data Type) | 세부 항목 | 사용 목적 (Purposes) | 사용자와 연결 (Linked to User) | 추적 (Used for Tracking) |
 |---|---|---|---|---|

@@ -45,7 +45,8 @@ final class AdManager: NSObject, ObservableObject {
 
     // MARK: - 시작
 
-    /// 앱 시작 시: 동의 정보 갱신 → 필요하면 동의 양식 → SDK 시작
+    /// 앱 시작 시: 동의 정보 갱신 → 필요하면 UMP 동의 양식(EEA/UK) → 앱 추적 투명성(ATT) 요청 → SDK 시작.
+    /// ATT 는 광고 SDK 가 어떤 데이터도 모으기 전에, 첫 실행 직후 묻는다 (App Review 2.1).
     func start() {
         guard !disabled else { return }
         let parameters = RequestParameters()
@@ -57,24 +58,18 @@ final class AdManager: NSObject, ObservableObject {
                 }
             }
         }
-        // 이전 실행에서 이미 동의했다면 바로 시작
-        if ConsentInformation.shared.canRequestAds { startSDK() }
+        // 이전 실행에서 이미 동의했고 ATT 도 답했다면 바로 시작
+        if ConsentInformation.shared.canRequestAds,
+           ATTrackingManager.trackingAuthorizationStatus != .notDetermined {
+            startSDK()
+        }
     }
 
     private func consentFinished() {
         privacyOptionsRequired = ConsentInformation.shared.privacyOptionsRequirementStatus == .required
-        if ConsentInformation.shared.canRequestAds { startSDK() }
-    }
-
-    private func startSDK() {
-        canRequestAds = true
-        guard !started else { return }
-        started = true
-        MobileAds.shared.start { [weak self] _ in
-            Task { @MainActor in
-                self?.loadRewarded()
-                self?.loadInterstitial()
-            }
+        requestTrackingAuthorization { [weak self] in
+            guard let self else { return }
+            if ConsentInformation.shared.canRequestAds { self.startSDK() }
         }
     }
 
@@ -85,16 +80,48 @@ final class AdManager: NSObject, ObservableObject {
         }
     }
 
-    /// 앱 추적 투명성: 튜토리얼이 끝난 뒤 한 번만 묻는다
+    private var trackingRequested = false
+    private var trackingWaiters: [() -> Void] = []
+
+    /// 앱 추적 투명성 요청. 앱이 활성 상태일 때만 팝업이 뜨므로 활성화를 기다렸다가 묻는다.
     func requestTrackingAuthorization(completion: @escaping () -> Void) {
         guard !disabled, ATTrackingManager.trackingAuthorizationStatus == .notDetermined else {
             completion()
             return
         }
-        // 화면 전환 직후에는 팝업이 무시될 수 있어 잠깐 기다린다
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
-            ATTrackingManager.requestTrackingAuthorization { _ in
-                DispatchQueue.main.async { completion() }
+        trackingWaiters.append(completion)
+        guard !trackingRequested else { return }
+        trackingRequested = true
+        whenActive { [weak self] in
+            // 화면이 막 뜬 직후·다른 팝업이 닫힌 직후에는 무시될 수 있어 잠깐 기다린다
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+                ATTrackingManager.requestTrackingAuthorization { _ in
+                    DispatchQueue.main.async {
+                        guard let self else { return }
+                        let waiters = self.trackingWaiters
+                        self.trackingWaiters = []
+                        waiters.forEach { $0() }
+                    }
+                }
+            }
+        }
+    }
+
+    private var activeObserver: NSObjectProtocol?
+
+    private func whenActive(_ action: @escaping () -> Void) {
+        if UIApplication.shared.applicationState == .active {
+            action()
+            return
+        }
+        activeObserver = NotificationCenter.default.addObserver(
+            forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in
+                guard let self, let observer = self.activeObserver else { return }
+                NotificationCenter.default.removeObserver(observer)
+                self.activeObserver = nil
+                action()
             }
         }
     }
