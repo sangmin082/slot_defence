@@ -52,6 +52,15 @@ jobs:
         run: grep -E "error:" build/xcodebuild.log | sort -u | head -80 || true
       - name: 스크린샷 (6.9형)
         run: python3 scripts/screenshots.py build/dd
+      - name: ATT 팝업 확인 녹화 (새로 설치 → 첫 실행)
+        if: always()
+        run: scripts/att_recording.sh build/dd || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: att-recording
+          path: build/att
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: always()
         with:
