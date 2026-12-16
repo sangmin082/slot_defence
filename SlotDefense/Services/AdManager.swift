@@ -73,6 +73,18 @@ final class AdManager: NSObject, ObservableObject {
         }
     }
 
+    private func startSDK() {
+        canRequestAds = true
+        guard !started else { return }
+        started = true
+        MobileAds.shared.start { [weak self] _ in
+            Task { @MainActor in
+                self?.loadRewarded()
+                self?.loadInterstitial()
+            }
+        }
+    }
+
     /// 설정 화면의 "개인정보 옵션" (EEA/UK)
     func presentPrivacyOptions() {
         ConsentForm.presentPrivacyOptionsForm(from: UIApplication.shared.topViewController) { [weak self] _ in
@@ -92,12 +104,21 @@ final class AdManager: NSObject, ObservableObject {
         trackingWaiters.append(completion)
         guard !trackingRequested else { return }
         trackingRequested = true
+        askTracking(attempt: 0)
+    }
+
+    private func askTracking(attempt: Int) {
         whenActive { [weak self] in
             // 화면이 막 뜬 직후·다른 팝업이 닫힌 직후에는 무시될 수 있어 잠깐 기다린다
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
-                ATTrackingManager.requestTrackingAuthorization { _ in
+                ATTrackingManager.requestTrackingAuthorization { status in
                     DispatchQueue.main.async {
                         guard let self else { return }
+                        // 앱이 비활성이라 팝업이 안 떴으면(.notDetermined) 다시 활성화될 때 한 번 더 묻는다
+                        if status == .notDetermined, attempt < 2 {
+                            self.askTracking(attempt: attempt + 1)
+                            return
+                        }
                         let waiters = self.trackingWaiters
                         self.trackingWaiters = []
                         waiters.forEach { $0() }
