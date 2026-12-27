@@ -43,6 +43,15 @@
 - 도감(유닛·몬스터·업적), 스킨 8종(보석 120/200, 현금 판매 없음)
 - 새 신화 유닛: 폭풍 정령(번개 연쇄), 용기사(방패 무시·보스 특화) / 새 적: 흑기사(방패), 도깨비불(비행·재생), 스카라브(빠름·방패)
 
+## 1.0.2 (iCloud·순위·현지화)
+
+- iCloud 진행 동기화: NSUbiquitousKeyValueStore(라이브러리 없음). 병합 규칙은 Core `SaveData.merged(with:)` — 전투 수가 많은 쪽(같으면 최근 쪽)의 보석·설정을 쓰고, 별·강화·기록·도감·업적·스킨·구매는 최댓값/합집합. 초기화는 `resetGeneration` 으로 되살아나지 않음
+- App ID 에 iCloud 기능: fastlane certs 레인이 켜고 프로파일을 다시 만든다
+- 주간 이벤트 리더보드 `com.slotdefense.game.event_wave`: 매주 월요일 0시(KST) 반복. `scripts/liveops.py` 가 만든다
+- 일본어·번체 중국어(대만): 앱 문자열(Localizable.xcstrings), 게임 데이터(Resources/data_l10n.json, 영어 문장 → 번역), InfoPlist, 스토어 문구(scripts/store_l10n.json), 인앱결제·리더보드·업적·앱 내 이벤트 이름. 중국어 이름은 도박 연상을 피해 '轉輪塔防'
+- 일본어·중국어는 한글 글꼴에 글자가 없어 시스템 둥근 글꼴을 쓴다
+- CI 가 언어별 스토어 스크린샷(docs/screenshots/store_<언어>)과 문자열 카탈로그(artifact "strings")를 만든다
+
 ## 컴플라이언스 체크
 
 - Debug 빌드·저장소 파일에는 Google 테스트 광고 ID 만 있다. 실 ID 는 CI 시크릿 → Release 빌드에서만.
