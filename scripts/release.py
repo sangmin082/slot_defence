@@ -639,12 +639,30 @@ def draft_submission(app_id, version_id):
         submission = call("POST", "/v1/reviewSubmissions", body={"data": {
             "type": "reviewSubmissions", "attributes": {"platform": "IOS"},
             "relationships": {"app": ref("apps", app_id)}}})["data"]["id"]
-    items = call("GET", f"/v1/reviewSubmissions/{submission}/items", {"limit": 50})["data"]
-    if not items:
+    items = call("GET", f"/v1/reviewSubmissions/{submission}/items",
+                 {"limit": 50, "include": "appStoreVersion,appEvent"})["data"]
+    linked = {(kind, ((item.get("relationships") or {}).get(kind) or {}).get("data", {}).get("id"))
+              for item in items for kind in ("appStoreVersion", "appEvent")
+              if ((item.get("relationships") or {}).get(kind) or {}).get("data")}
+    if ("appStoreVersion", version_id) not in linked:
         call("POST", "/v1/reviewSubmissionItems", body={"data": {
             "type": "reviewSubmissionItems",
             "relationships": {"reviewSubmission": ref("reviewSubmissions", submission),
                               "appStoreVersion": ref("appStoreVersions", version_id)}}})
+    # 초안 상태의 앱 내 이벤트도 같은 제출에 넣는다 (앱이 한 번 승인된 뒤에만 된다)
+    for event in call("GET", f"/v1/apps/{app_id}/appEvents", {"limit": 50})["data"]:
+        if event["attributes"].get("eventState") not in ("DRAFT", "READY_FOR_REVIEW", "REJECTED"):
+            continue
+        if ("appEvent", event["id"]) in linked:
+            continue
+        try:
+            call("POST", "/v1/reviewSubmissionItems", body={"data": {
+                "type": "reviewSubmissionItems",
+                "relationships": {"reviewSubmission": ref("reviewSubmissions", submission),
+                                  "appEvent": ref("appEvents", event["id"])}}})
+            print(f"앱 내 이벤트 '{event['attributes'].get('referenceName')}' 를 제출에 넣었습니다")
+        except ApiError as e:
+            print(f"::warning::앱 내 이벤트를 제출에 넣지 못했습니다: {' '.join(str(e).split())[:800]}")
     return submission
 
 
