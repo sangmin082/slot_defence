@@ -11,6 +11,8 @@ public enum UnitRole: String, Codable, Sendable {
     case mythicBuff   // 신화: 아군 공속 버프 + 공격
     case mythicFreeze // 신화: 주기적으로 모든 적 빙결
     case mythicExecute // 신화: 체력이 낮은 적 처형
+    case mythicChain  // 신화: 주기적으로 체력 높은 적 여럿에게 번개
+    case mythicPierce // 신화: 방패 무시 + 보스 추가 피해
 }
 
 public struct UnitDef: Codable, Sendable, Identifiable, Equatable {
@@ -33,6 +35,8 @@ public struct UnitDef: Codable, Sendable, Identifiable, Equatable {
     /// 신화 스킬 주기(초)와 위력
     public var skillInterval: Double?
     public var skillPower: Double?
+    /// 신화 연쇄 번개: 맞힐 적 수
+    public var skillTargets: Int?
     /// 영웅 특성: 이 등급부터 생기는 특수 능력
     public var trait: UnitTrait?
 
@@ -197,6 +201,8 @@ public struct EndlessParams: Codable, Sendable, Equatable {
     public var bossEvery: Int
     public var speedGrowthPerWave: Double
     public var maxSpeedMultiplier: Double
+    /// 적 구성 덮어쓰기 (주간 이벤트). 없으면 baseChapter 의 구성
+    public var composition: [String: Double]? = nil
 }
 
 public struct StageTable: Codable, Sendable, Equatable {
@@ -286,10 +292,17 @@ public struct GameData: Sendable {
     public var missions: MissionTable
     public var features: FeatureRules
     public var blessings: [BlessingDef]
+    public var achievements: [AchievementDef]
+    public var events: EventTable
+    public var skins: [SkinDef]
 
     public init(rules: GameRules, units: [UnitDef], symbols: [SymbolDef], enemies: [EnemyDef],
                 stages: StageTable, upgrades: UpgradeTable, missions: MissionTable,
-                features: FeatureRules, blessings: [BlessingDef]) {
+                features: FeatureRules, blessings: [BlessingDef], achievements: [AchievementDef] = [],
+                events: EventTable? = nil, skins: [SkinDef] = []) {
+        self.achievements = achievements
+        self.events = events ?? EventTable(params: stages.endless, gemsPerWave: 0, events: [])
+        self.skins = skins
         self.features = features
         self.blessings = blessings
         self.rules = rules
@@ -305,6 +318,8 @@ public struct GameData: Sendable {
     public func enemy(_ id: String) -> EnemyDef? { enemies.first { $0.id == id } }
     public func symbol(_ id: String) -> SymbolDef? { symbols.first { $0.id == id } }
     public func blessing(_ id: String) -> BlessingDef? { blessings.first { $0.id == id } }
+    public func skin(_ id: String) -> SkinDef? { skins.first { $0.id == id } }
+    public func achievement(_ id: String) -> AchievementDef? { achievements.first { $0.id == id } }
     public var baseUnits: [UnitDef] { units.filter { !$0.mythic } }
     public var mythicUnits: [UnitDef] { units.filter { $0.mythic } }
     public func chapter(_ number: Int) -> ChapterParams {
@@ -331,6 +346,8 @@ extension GameData {
     private struct SymbolsFile: Codable { var symbols: [SymbolDef] }
     private struct EnemiesFile: Codable { var enemies: [EnemyDef] }
     private struct BlessingsFile: Codable { var blessings: [BlessingDef] }
+    private struct AchievementsFile: Codable { var achievements: [AchievementDef] }
+    private struct SkinsFile: Codable { var skins: [SkinDef] }
 
     /// 패키지에 들어 있는 기본 데이터
     public static func bundled() throws -> GameData {
@@ -360,7 +377,10 @@ extension GameData {
             upgrades: try read("upgrades.json", as: UpgradeTable.self),
             missions: try read("missions.json", as: MissionTable.self),
             features: try read("features.json", as: FeatureRules.self),
-            blessings: try read("blessings.json", as: BlessingsFile.self).blessings
+            blessings: try read("blessings.json", as: BlessingsFile.self).blessings,
+            achievements: try read("achievements.json", as: AchievementsFile.self).achievements,
+            events: try read("events.json", as: EventTable.self),
+            skins: try read("skins.json", as: SkinsFile.self).skins
         )
         try game.validate()
         return game
@@ -399,6 +419,29 @@ extension GameData {
         }
         if features.blessing.firstWave > 0 && (features.blessing.every < 1 || features.blessing.choices < 1) {
             throw GameDataError.invalid("축복 일정이 잘못되었습니다")
+        }
+        if Set(achievements.map(\.id)).count != achievements.count {
+            throw GameDataError.invalid("업적 id 가 겹칩니다")
+        }
+        if achievements.reduce(0, { $0 + $1.points }) > 1000 || achievements.contains(where: { $0.points < 1 || $0.points > 100 }) {
+            throw GameDataError.invalid("업적 포인트는 1~100, 합계 1000 이하여야 합니다")
+        }
+        for event in events.events {
+            for id in event.composition.keys where enemy(id) == nil {
+                throw GameDataError.invalid("이벤트 \(event.id) 의 적 \(id) 이 없습니다")
+            }
+            for id in event.symbolWeights.keys where symbol(id) == nil {
+                throw GameDataError.invalid("이벤트 \(event.id) 의 심볼 \(id) 이 없습니다")
+            }
+            if event.composition.isEmpty || event.blessingChoices < 1 {
+                throw GameDataError.invalid("이벤트 \(event.id) 설정이 잘못되었습니다")
+            }
+        }
+        for skin in skins where unit(skin.unitId) == nil || skin.price <= 0 {
+            throw GameDataError.invalid("스킨 \(skin.id) 설정이 잘못되었습니다")
+        }
+        for unit in units where unit.role == .mythicChain && (unit.skillInterval == nil || (unit.skillTargets ?? 0) < 1) {
+            throw GameDataError.invalid("신화 \(unit.id) 의 연쇄 번개 설정이 없습니다")
         }
         if unit(rules.tutorialFirstSpinUnit) == nil {
             throw GameDataError.invalid("튜토리얼 유닛이 없습니다")

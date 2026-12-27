@@ -1,0 +1,188 @@
+{
+  "params": {
+    "baseChapter": 4,
+    "hpGrowthPerWave": 0.09,
+    "enemiesPerWave": 14,
+    "enemiesGrowthPerWave": 0.02,
+    "bossEvery": 10,
+    "speedGrowthPerWave": 0.01,
+    "maxSpeedMultiplier": 1.8
+  },
+  "gemsPerWave": 1.0,
+  "events": [
+    {
+      "id": "archerWeek",
+      "nameKo": "명사수의 주",
+      "nameEn": "Marksman Week",
+      "descKo": "궁수 심볼이 두 배로 자주 나와요. 비행 적이 몰려와요!",
+      "descEn": "Archer symbols appear twice as often. Flying enemies swarm in!",
+      "icon": "unit_archer",
+      "symbolWeights": {
+        "archer": 40
+      },
+      "enemyHp": 1.0,
+      "enemySpeed": 1.0,
+      "gold": 1.0,
+      "startGold": 0,
+      "blessingChoices": 3,
+      "composition": {
+        "bat": 4,
+        "imp": 3,
+        "wisp": 2,
+        "goblin": 2
+      },
+      "milestones": [
+        {
+          "wave": 10,
+          "gems": 30
+        },
+        {
+          "wave": 20,
+          "gems": 60
+        },
+        {
+          "wave": 30,
+          "gems": 100
+        }
+      ]
+    },
+    {
+      "id": "speedWeek",
+      "nameKo": "질풍의 주",
+      "nameEn": "Gale Week",
+      "descKo": "적이 30% 빠르지만 골드를 50% 더 줘요.",
+      "descEn": "Enemies are 30% faster but drop 50% more gold.",
+      "icon": "ic_timer",
+      "symbolWeights": {},
+      "enemyHp": 0.9,
+      "enemySpeed": 1.3,
+      "gold": 1.5,
+      "startGold": 0,
+      "blessingChoices": 3,
+      "composition": {
+        "wolf": 5,
+        "scarab": 3,
+        "goblin": 2
+      },
+      "milestones": [
+        {
+          "wave": 10,
+          "gems": 30
+        },
+        {
+          "wave": 20,
+          "gems": 60
+        },
+        {
+          "wave": 30,
+          "gems": 100
+        }
+      ]
+    },
+    {
+      "id": "blessingWeek",
+      "nameKo": "축복의 주",
+      "nameEn": "Blessing Week",
+      "descKo": "축복을 5개 중에 골라요. 대신 적이 단단해요.",
+      "descEn": "Choose blessings from 5 options, but enemies are tougher.",
+      "icon": "ic_blessing",
+      "symbolWeights": {},
+      "enemyHp": 1.25,
+      "enemySpeed": 1.0,
+      "gold": 1.0,
+      "startGold": 0,
+      "blessingChoices": 5,
+      "composition": {
+        "orc": 3,
+        "knight": 2,
+        "goblin": 4
+      },
+      "milestones": [
+        {
+          "wave": 10,
+          "gems": 30
+        },
+        {
+          "wave": 20,
+          "gems": 60
+        },
+        {
+          "wave": 30,
+          "gems": 100
+        }
+      ]
+    },
+    {
+      "id": "luckyWeek",
+      "nameKo": "행운의 주",
+      "nameEn": "Lucky Week",
+      "descKo": "WILD 와 7 심볼이 자주 나와요. 시작 골드 +50!",
+      "descEn": "WILD and 7 symbols appear more often. +50 starting gold!",
+      "icon": "sym_wild",
+      "symbolWeights": {
+        "wild": 10,
+        "seven": 16
+      },
+      "enemyHp": 1.1,
+      "enemySpeed": 1.0,
+      "gold": 1.0,
+      "startGold": 50,
+      "blessingChoices": 3,
+      "composition": {
+        "goblin": 4,
+        "blob": 3,
+        "turtle": 2
+      },
+      "milestones": [
+        {
+          "wave": 10,
+          "gems": 30
+        },
+        {
+          "wave": 20,
+          "gems": 60
+        },
+        {
+          "wave": 30,
+          "gems": 100
+        }
+      ]
+    },
+    {
+      "id": "ironWeek",
+      "nameKo": "강철의 주",
+      "nameEn": "Iron Week",
+      "descKo": "방패를 든 적이 쏟아져요. 마법사·폭탄병 심볼 증가!",
+      "descEn": "Shielded enemies pour in. More Mage and Bomber symbols!",
+      "icon": "enemy_turtle",
+      "symbolWeights": {
+        "mage": 28,
+        "bomber": 28
+      },
+      "enemyHp": 1.0,
+      "enemySpeed": 1.0,
+      "gold": 1.1,
+      "startGold": 0,
+      "blessingChoices": 3,
+      "composition": {
+        "turtle": 4,
+        "knight": 3,
+        "orc": 2
+      },
+      "milestones": [
+        {
+          "wave": 10,
+          "gems": 30
+        },
+        {
+          "wave": 20,
+          "gems": 60
+        },
+        {
+          "wave": 30,
+          "gems": 100
+        }
+      ]
+    }
+  ]
+}

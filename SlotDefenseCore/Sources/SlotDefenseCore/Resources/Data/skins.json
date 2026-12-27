@@ -1,0 +1,60 @@
+{
+  "skins": [
+    {
+      "id": "sword_shadow",
+      "unitId": "sword",
+      "nameKo": "그림자 검사",
+      "nameEn": "Shadow Swordsman",
+      "price": 120
+    },
+    {
+      "id": "sword_gold",
+      "unitId": "sword",
+      "nameKo": "황금 기사",
+      "nameEn": "Golden Knight",
+      "price": 200
+    },
+    {
+      "id": "archer_frost",
+      "unitId": "archer",
+      "nameKo": "서리 궁수",
+      "nameEn": "Frost Archer",
+      "price": 120
+    },
+    {
+      "id": "archer_forest",
+      "unitId": "archer",
+      "nameKo": "숲의 사냥꾼",
+      "nameEn": "Forest Ranger",
+      "price": 200
+    },
+    {
+      "id": "mage_flame",
+      "unitId": "mage",
+      "nameKo": "화염 마법사",
+      "nameEn": "Flame Mage",
+      "price": 120
+    },
+    {
+      "id": "mage_star",
+      "unitId": "mage",
+      "nameKo": "별빛 마법사",
+      "nameEn": "Starlight Mage",
+      "price": 200
+    },
+    {
+      "id": "bomber_toxic",
+      "unitId": "bomber",
+      "nameKo": "독안개 폭탄병",
+      "nameEn": "Toxic Bomber",
+      "price": 120
+    },
+    {
+      "id": "bomber_royal",
+      "unitId": "bomber",
+      "nameKo": "왕실 포병",
+      "nameEn": "Royal Gunner",
+      "price": 200
+    }
+  ]
+}

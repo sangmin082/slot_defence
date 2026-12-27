@@ -7,6 +7,8 @@ public struct RewardSummary: Equatable, Sendable {
     public var chapterUnlocked: Int?
     public var endlessUnlocked = false
     public var newBest = false
+    /// 이번 판에 받은 주간 이벤트 마일스톤 웨이브
+    public var eventMilestones: [Int] = []
 
     public init() {}
 }
@@ -139,6 +141,9 @@ public struct Progression: Sendable {
         modifiers.coinBonus = slotValue(.coinBonus)
         modifiers.unlockedMythics = unlockedMythics
         modifiers.holdUnlocked = stage.isEndless || stage.chapter >= data.rules.holdUnlockChapter
+        if case .event(let week) = stage.mode, let event = data.events.event(week: week) {
+            applyEvent(event, to: &modifiers)
+        }
         if case .campaign(1, 1) = stage.mode, !isCleared(1, 1) {
             modifiers.tutorialFirstSpin = true
         }
@@ -205,13 +210,21 @@ public struct Progression: Sendable {
         return reward
     }
 
-    private mutating func recordTotals(_ stats: BattleStats, victory: Bool) {
+    mutating func recordTotals(_ stats: BattleStats, victory: Bool) {
         save.totals.battles += 1
         if victory { save.totals.victories += 1 }
         save.totals.spins += stats.spins
         save.totals.kills += stats.kills
         save.totals.jackpots += stats.jackpots
         save.totals.merges += stats.merges
+        save.totals.goldGoblins += stats.goldGoblinsCaught
+        save.totals.fevers += stats.fevers
+        save.totals.bestCombo = max(save.totals.bestCombo, stats.bestCombo)
+        save.totals.blessings += stats.blessingsChosen
+        for (id, count) in stats.killsByEnemy { save.codex.enemyKills[id, default: 0] += count }
+        for (id, grade) in stats.bestGradeByUnit {
+            save.codex.unitBestGrade[id] = max(save.codex.unitBestGrade[id] ?? 0, grade)
+        }
         addMission(.spins, stats.spins)
         addMission(.triples, stats.triples)
         addMission(.jackpots, stats.jackpots)

@@ -6,9 +6,15 @@ public struct FeatureRules: Codable, Sendable, Equatable {
     public var blessing: BlessingSchedule
     public var combo: ComboRules
     public var checkIn: CheckInRules
+    public var review: ReviewRules
+    public var notifications: NotificationRules
 
     public init(fever: FeverRules, synergy: [SynergyTier], goldGoblin: GoldGoblinRules, blessing: BlessingSchedule,
-                combo: ComboRules, checkIn: CheckInRules) {
+                combo: ComboRules, checkIn: CheckInRules,
+                review: ReviewRules = ReviewRules(minVictories: 5, cooldownDays: 60, maxPrompts: 3),
+                notifications: NotificationRules = NotificationRules(hour: 19, comebackDays: [3, 7], weeklyEventHour: 12)) {
+        self.review = review
+        self.notifications = notifications
         self.fever = fever
         self.synergy = synergy
         self.goldGoblin = goldGoblin

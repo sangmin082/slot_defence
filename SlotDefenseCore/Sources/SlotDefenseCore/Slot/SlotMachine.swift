@@ -44,6 +44,8 @@ public struct SlotMachine: Sendable {
     public var sealed: Set<String> = []
     /// 튜토리얼 등에서 정해 둔 결과 (앞에서부터 사용)
     public var scripted: [[String]] = []
+    /// 심볼 등장 가중치 덮어쓰기 (주간 이벤트)
+    public var weightOverrides: [String: Double] = [:]
 
     public init(data: GameData, seed: UInt64, chapter: Int, coinBonus: Int = 0, spinDiscount: Int = 0,
                 pityReduce: Int = 0, holdUnlocked: Bool = true) {
@@ -96,7 +98,7 @@ public struct SlotMachine: Sendable {
             next = [pick, pick, pick]
             if let hold { next[hold] = reels[hold] }
         } else {
-            let weights = available.map(\.weight)
+            let weights = available.map { weightOverrides[$0.id] ?? $0.weight }
             for index in 0..<3 where index != hold {
                 next[index] = available[rng.weightedIndex(weights)].id
             }

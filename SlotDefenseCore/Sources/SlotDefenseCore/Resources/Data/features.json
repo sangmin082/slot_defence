@@ -9,9 +9,18 @@
     "spinDiscount": 5
   },
   "synergy": [
-    {"count": 3, "damageBonus": 0.1},
-    {"count": 5, "damageBonus": 0.2},
-    {"count": 7, "damageBonus": 0.35}
+    {
+      "count": 3,
+      "damageBonus": 0.1
+    },
+    {
+      "count": 5,
+      "damageBonus": 0.2
+    },
+    {
+      "count": 7,
+      "damageBonus": 0.35
+    }
   ],
   "goldGoblin": {
     "enemyId": "goldGoblin",
@@ -30,13 +39,46 @@
     "window": 1.6,
     "showFrom": 5,
     "milestones": [
-      {"count": 10, "gold": 10},
-      {"count": 25, "gold": 25},
-      {"count": 50, "gold": 60},
-      {"count": 100, "gold": 150}
+      {
+        "count": 10,
+        "gold": 10
+      },
+      {
+        "count": 25,
+        "gold": 25
+      },
+      {
+        "count": 50,
+        "gold": 60
+      },
+      {
+        "count": 100,
+        "gold": 150
+      }
     ]
   },
   "checkIn": {
-    "gems": [10, 10, 15, 15, 20, 25, 50]
+    "gems": [
+      10,
+      10,
+      15,
+      15,
+      20,
+      25,
+      50
+    ]
+  },
+  "review": {
+    "minVictories": 5,
+    "cooldownDays": 60,
+    "maxPrompts": 3
+  },
+  "notifications": {
+    "hour": 19,
+    "comebackDays": [
+      3,
+      7
+    ],
+    "weeklyEventHour": 12
   }
 }

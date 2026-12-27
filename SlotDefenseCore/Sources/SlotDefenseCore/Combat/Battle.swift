@@ -45,6 +45,14 @@ public struct BattleModifiers: Sendable, Equatable {
     public var tutorialFirstSpin: Bool = false
     /// 광고 없이 쓰는 무료 스핀 (광고 제거 구매자)
     public var bonusFreeSpins: Int = 0
+    /// 주간 이벤트 규칙
+    public var enemyHpMultiplier: Double = 1
+    public var enemySpeedMultiplier: Double = 1
+    public var goldMultiplier: Double = 1
+    /// 심볼 등장 가중치 덮어쓰기
+    public var symbolWeights: [String: Double] = [:]
+    /// 축복 선택지 수 덮어쓰기
+    public var blessingChoices: Int?
 
     public init() {}
 }
@@ -97,6 +105,9 @@ public struct BattleStats: Sendable, Equatable {
     public var goldGoblinsCaught = 0
     public var blessingsChosen = 0
     public var bestCombo = 0
+    /// 도감용: 적 종류별 처치 수, 유닛별 최고 등급
+    public var killsByEnemy: [String: Int] = [:]
+    public var bestGradeByUnit: [String: Int] = [:]
 }
 
 public enum BattleActionError: Error, Equatable, Sendable {
@@ -191,6 +202,7 @@ public final class Battle {
         slot = SlotMachine(data: data, seed: battleSeed, chapter: symbolChapter, coinBonus: modifiers.coinBonus,
                            spinDiscount: modifiers.spinDiscount, pityReduce: modifiers.pityReduce,
                            holdUnlocked: modifiers.holdUnlocked)
+        slot.weightOverrides = modifiers.symbolWeights
         if modifiers.tutorialFirstSpin,
            let symbol = data.symbols.first(where: { $0.unitId == data.rules.tutorialFirstSpinUnit }) {
             slot.scripted = [[symbol.id, symbol.id, symbol.id]]
@@ -264,6 +276,7 @@ public final class Battle {
             if let cell = grid.place(unit) {
                 nextUnitId += 1
                 stats.highestGrade = max(stats.highestGrade, grade)
+                stats.bestGradeByUnit[unitId] = max(stats.bestGradeByUnit[unitId] ?? 0, grade)
                 emit(.summoned(cell: cell, unit: unit))
             } else {
                 // 자리가 없으면 판매가로 돌려준다
@@ -309,6 +322,7 @@ public final class Battle {
         if case .success(let merged) = result {
             stats.merges += 1
             stats.highestGrade = max(stats.highestGrade, merged.unit.grade)
+            stats.bestGradeByUnit[merged.unit.unitId] = max(stats.bestGradeByUnit[merged.unit.unitId] ?? 0, merged.unit.grade)
             if data.unit(merged.unit.unitId)?.mythic == true { stats.mythicSummons += 1 }
             emit(.merged(merged))
         }
@@ -424,13 +438,13 @@ public final class Battle {
 
     private func spawn(_ entry: SpawnEntry, at distance: Double) {
         guard let def = data.enemy(entry.enemyId) else { return }
-        let hp = def.hp * entry.hpMultiplier
+        let hp = def.hp * entry.hpMultiplier * modifiers.enemyHpMultiplier
         let enemy = EnemyInstance(
             id: nextEnemyId, defId: def.id, hp: hp, maxHp: hp,
             shield: hp * def.shieldRatio, maxShield: hp * def.shieldRatio,
-            baseSpeed: def.speed * (currentWave?.speedMultiplier ?? 1), distance: distance,
+            baseSpeed: def.speed * (currentWave?.speedMultiplier ?? 1) * modifiers.enemySpeedMultiplier, distance: distance,
             flying: def.flying, countWeight: def.countWeight,
-            gold: Int((Double(def.gold) * (currentWave?.goldMultiplier ?? 1)
+            gold: Int((Double(def.gold) * (currentWave?.goldMultiplier ?? 1) * modifiers.goldMultiplier
                 * (entry.elite || def.boss ? rules.eliteGoldMultiplier : 1)).rounded()),
             regenPerSecond: def.regenPerSecond, boss: def.boss, elite: entry.elite,
             splitInto: def.splitInto, splitCount: def.splitCount, hpMultiplier: entry.hpMultiplier, scale: def.scale,
@@ -524,14 +538,14 @@ public final class Battle {
 
     // MARK: - 축복
 
-    private func offerBlessingsIfDue(_ wave: Int) {
+    func offerBlessingsIfDue(_ wave: Int) {
         let schedule = data.features.blessing
         guard schedule.firstWave > 0, wave >= schedule.firstWave,
               (wave - schedule.firstWave) % schedule.every == 0, blessingOffer.isEmpty else { return }
         let taken = Set(chosenBlessings.map(\.id))
         var pool = data.blessings.filter { $0.stackable || !taken.contains($0.id) }
         var offer: [BlessingDef] = []
-        while offer.count < schedule.choices, !pool.isEmpty {
+        while offer.count < (modifiers.blessingChoices ?? schedule.choices), !pool.isEmpty {
             let index = Int(featureRng.nextDouble() * Double(pool.count)) % pool.count
             offer.append(pool.remove(at: index))
         }
@@ -721,6 +735,11 @@ public final class Battle {
                 }
             }
             emit(.damage(position: targetPosition, amount: damage, critical: unit.grade >= 4))
+        } else if def.role == .mythicPierce {
+            // 창기사: 방패를 무시하고, 보스에게 추가 피해
+            let bonus = enemies[target].boss ? 1 + (def.skillPower ?? 0) : 1
+            hit(target, damage * bonus, splash: false, pierce: true)
+            emit(.damage(position: targetPosition, amount: damage * bonus, critical: true))
         } else {
             hit(target, damage, splash: false)
             if def.role == .mythicExecute, let threshold = def.skillPower,
@@ -743,9 +762,9 @@ public final class Battle {
         }
     }
 
-    private func hit(_ index: Int, _ amount: Double, splash: Bool) {
+    private func hit(_ index: Int, _ amount: Double, splash: Bool, pierce: Bool = false) {
         var remaining = amount
-        if enemies[index].shield > 0 {
+        if enemies[index].shield > 0 && !pierce {
             let multiplier = splash ? rules.shieldSplashMultiplier : 1
             let effective = remaining * multiplier
             let absorbed = min(enemies[index].shield, effective)
@@ -774,6 +793,17 @@ public final class Battle {
                     enemies[index].frozenTimer = max(enemies[index].frozenTimer, duration)
                 }
             }
+        case .mythicChain:
+            // 폭풍 정령: 체력이 가장 많은 적 여럿에게 번개
+            let power = damage * (def.skillPower ?? 1)
+            let targets = enemies.indices.filter { enemies[$0].hp > 0 }
+                .sorted { enemies[$0].hp > enemies[$1].hp }
+                .prefix(def.skillTargets ?? 1)
+            guard !targets.isEmpty else { return false }
+            for index in targets {
+                hit(index, power, splash: false)
+                emit(.damage(position: enemyPositions[index], amount: power, critical: true))
+            }
         default:
             return false
         }
@@ -786,6 +816,7 @@ public final class Battle {
         var children: [(SpawnEntry, Double)] = []
         for enemy in enemies where enemy.hp <= 0 {
             stats.kills += 1
+            stats.killsByEnemy[enemy.defId, default: 0] += 1
             if enemy.boss { stats.bossKills += 1 }
             if enemy.escapeDistance != nil { stats.goldGoblinsCaught += 1 }
             let reward = enemy.gold + blessingKillGold

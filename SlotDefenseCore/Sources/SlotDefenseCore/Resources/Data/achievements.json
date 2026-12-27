@@ -1,0 +1,301 @@
+{
+  "achievements": [
+    {
+      "id": "first_clear",
+      "nameKo": "첫 승리",
+      "nameEn": "First Victory",
+      "descKo": "스테이지를 처음 클리어",
+      "descEn": "Clear your first stage",
+      "metric": "stagesCleared",
+      "target": 1,
+      "points": 10,
+      "icon": "ic_star"
+    },
+    {
+      "id": "chapter_1",
+      "nameKo": "초원의 수호자",
+      "nameEn": "Meadow Guardian",
+      "descKo": "챕터 1 클리어",
+      "descEn": "Clear Chapter 1",
+      "metric": "chaptersCleared",
+      "target": 1,
+      "points": 20,
+      "icon": "ic_map"
+    },
+    {
+      "id": "chapter_3",
+      "nameKo": "숙련된 지휘관",
+      "nameEn": "Seasoned Commander",
+      "descKo": "챕터 3 클리어",
+      "descEn": "Clear Chapter 3",
+      "metric": "chaptersCleared",
+      "target": 3,
+      "points": 30,
+      "icon": "ic_map"
+    },
+    {
+      "id": "chapter_5",
+      "nameKo": "전장의 영웅",
+      "nameEn": "Hero of the Field",
+      "descKo": "챕터 5 클리어",
+      "descEn": "Clear Chapter 5",
+      "metric": "chaptersCleared",
+      "target": 5,
+      "points": 40,
+      "icon": "ic_crown"
+    },
+    {
+      "id": "chapter_10",
+      "nameKo": "슬롯의 전설",
+      "nameEn": "Legend of the Slot",
+      "descKo": "모든 챕터 클리어",
+      "descEn": "Clear every chapter",
+      "metric": "chaptersCleared",
+      "target": 10,
+      "points": 100,
+      "icon": "ic_crown"
+    },
+    {
+      "id": "stars_100",
+      "nameKo": "별 수집가",
+      "nameEn": "Star Collector",
+      "descKo": "별 100개 모으기",
+      "descEn": "Collect 100 stars",
+      "metric": "totalStars",
+      "target": 100,
+      "points": 30,
+      "icon": "ic_star"
+    },
+    {
+      "id": "stars_300",
+      "nameKo": "별의 사냥꾼",
+      "nameEn": "Star Hunter",
+      "descKo": "별 300개 모으기",
+      "descEn": "Collect 300 stars",
+      "metric": "totalStars",
+      "target": 300,
+      "points": 50,
+      "icon": "ic_star"
+    },
+    {
+      "id": "stars_450",
+      "nameKo": "완벽주의자",
+      "nameEn": "Perfectionist",
+      "descKo": "모든 스테이지 별 3개",
+      "descEn": "3 stars on every stage",
+      "metric": "totalStars",
+      "target": 450,
+      "points": 80,
+      "icon": "ic_star"
+    },
+    {
+      "id": "mythic_1",
+      "nameKo": "신화의 시작",
+      "nameEn": "First Myth",
+      "descKo": "신화 유닛 해금",
+      "descEn": "Unlock a mythic unit",
+      "metric": "mythicsUnlocked",
+      "target": 1,
+      "points": 20,
+      "icon": "unit_dragon"
+    },
+    {
+      "id": "mythic_all",
+      "nameKo": "신화의 지배자",
+      "nameEn": "Master of Myths",
+      "descKo": "신화 유닛 6종 모두 해금",
+      "descEn": "Unlock all 6 mythic units",
+      "metric": "mythicsUnlocked",
+      "target": 6,
+      "points": 60,
+      "icon": "unit_angel"
+    },
+    {
+      "id": "spins_1000",
+      "nameKo": "슬롯 마니아",
+      "nameEn": "Slot Fanatic",
+      "descKo": "슬롯 1,000번 돌리기",
+      "descEn": "Spin the slot 1,000 times",
+      "metric": "spins",
+      "target": 1000,
+      "points": 20,
+      "icon": "sym_wild"
+    },
+    {
+      "id": "kills_10000",
+      "nameKo": "만 마리 사냥",
+      "nameEn": "Ten Thousand Down",
+      "descKo": "적 10,000마리 처치",
+      "descEn": "Defeat 10,000 enemies",
+      "metric": "kills",
+      "target": 10000,
+      "points": 30,
+      "icon": "ic_skull"
+    },
+    {
+      "id": "jackpot_1",
+      "nameKo": "첫 잭팟",
+      "nameEn": "First Jackpot",
+      "descKo": "잭팟 터뜨리기",
+      "descEn": "Hit a jackpot",
+      "metric": "jackpots",
+      "target": 1,
+      "points": 10,
+      "icon": "sym_seven"
+    },
+    {
+      "id": "jackpot_50",
+      "nameKo": "행운의 주인",
+      "nameEn": "Lord of Luck",
+      "descKo": "잭팟 50번",
+      "descEn": "Hit 50 jackpots",
+      "metric": "jackpots",
+      "target": 50,
+      "points": 30,
+      "icon": "sym_seven"
+    },
+    {
+      "id": "merges_500",
+      "nameKo": "합성 장인",
+      "nameEn": "Merge Artisan",
+      "descKo": "유닛 500번 합성",
+      "descEn": "Merge units 500 times",
+      "metric": "merges",
+      "target": 500,
+      "points": 30,
+      "icon": "ic_upgrade"
+    },
+    {
+      "id": "goblin_1",
+      "nameKo": "보물 사냥",
+      "nameEn": "Treasure Hunt",
+      "descKo": "황금 고블린 잡기",
+      "descEn": "Catch a Golden Goblin",
+      "metric": "goldGoblins",
+      "target": 1,
+      "points": 10,
+      "icon": "enemy_goldGoblin"
+    },
+    {
+      "id": "goblin_50",
+      "nameKo": "고블린 사냥꾼",
+      "nameEn": "Goblin Hunter",
+      "descKo": "황금 고블린 50마리",
+      "descEn": "Catch 50 Golden Goblins",
+      "metric": "goldGoblins",
+      "target": 50,
+      "points": 30,
+      "icon": "enemy_goldGoblin"
+    },
+    {
+      "id": "fever_100",
+      "nameKo": "불타는 전장",
+      "nameEn": "Burning Field",
+      "descKo": "피버 100번 발동",
+      "descEn": "Trigger Fever 100 times",
+      "metric": "fevers",
+      "target": 100,
+      "points": 30,
+      "icon": "ic_fire"
+    },
+    {
+      "id": "combo_50",
+      "nameKo": "연쇄 처치",
+      "nameEn": "Chain Breaker",
+      "descKo": "한 판 50콤보",
+      "descEn": "Reach a 50 combo",
+      "metric": "bestCombo",
+      "target": 50,
+      "points": 20,
+      "icon": "ic_sword_cross"
+    },
+    {
+      "id": "combo_100",
+      "nameKo": "멈출 수 없어",
+      "nameEn": "Unstoppable",
+      "descKo": "한 판 100콤보",
+      "descEn": "Reach a 100 combo",
+      "metric": "bestCombo",
+      "target": 100,
+      "points": 40,
+      "icon": "ic_sword_cross"
+    },
+    {
+      "id": "endless_30",
+      "nameKo": "끝없는 방어",
+      "nameEn": "Endless Defense",
+      "descKo": "무한 모드 30웨이브",
+      "descEn": "Reach wave 30 in Endless",
+      "metric": "endlessBestWave",
+      "target": 30,
+      "points": 30,
+      "icon": "ic_endless"
+    },
+    {
+      "id": "endless_60",
+      "nameKo": "불굴의 성",
+      "nameEn": "Unbreakable Castle",
+      "descKo": "무한 모드 60웨이브",
+      "descEn": "Reach wave 60 in Endless",
+      "metric": "endlessBestWave",
+      "target": 60,
+      "points": 60,
+      "icon": "ic_endless"
+    },
+    {
+      "id": "checkin_7",
+      "nameKo": "꾸준한 영웅",
+      "nameEn": "Steady Hero",
+      "descKo": "출석 보상 7일",
+      "descEn": "Claim 7 daily rewards",
+      "metric": "checkInDays",
+      "target": 7,
+      "points": 20,
+      "icon": "ic_daily"
+    },
+    {
+      "id": "checkin_30",
+      "nameKo": "한 달의 약속",
+      "nameEn": "Month of Duty",
+      "descKo": "출석 보상 30일",
+      "descEn": "Claim 30 daily rewards",
+      "metric": "checkInDays",
+      "target": 30,
+      "points": 40,
+      "icon": "ic_daily"
+    },
+    {
+      "id": "codex_enemies",
+      "nameKo": "몬스터 박사",
+      "nameEn": "Monster Scholar",
+      "descKo": "도감의 적 모두 발견",
+      "descEn": "Discover every enemy in the codex",
+      "metric": "enemiesDiscovered",
+      "target": 20,
+      "points": 30,
+      "icon": "ic_enemy"
+    },
+    {
+      "id": "skin_1",
+      "nameKo": "멋쟁이",
+      "nameEn": "Fashionista",
+      "descKo": "스킨 1개 얻기",
+      "descEn": "Get your first skin",
+      "metric": "skinsOwned",
+      "target": 1,
+      "points": 10,
+      "icon": "ic_shop"
+    },
+    {
+      "id": "event_20",
+      "nameKo": "이벤트 도전자",
+      "nameEn": "Event Challenger",
+      "descKo": "주간 이벤트 20웨이브",
+      "descEn": "Reach wave 20 in a weekly event",
+      "metric": "eventBestWave",
+      "target": 20,
+      "points": 30,
+      "icon": "ic_blessing"
+    }
+  ]
+}

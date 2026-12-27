@@ -70,14 +70,24 @@ public struct StageGenerator: Sendable {
                         isChapterBoss: false, waves: [], endless: data.stages.daily, seed: seed)
     }
 
+    /// 주간 이벤트: 무한 모드처럼 끝없이, 이벤트의 적 구성으로
+    public func event(week: Int, seed: UInt64) -> StageDefinition? {
+        guard let event = data.events.event(week: week) else { return nil }
+        var params = data.events.params
+        params.composition = event.composition
+        return StageDefinition(mode: .event(week: week), chapter: params.baseChapter, isBossStage: false,
+                               isChapterBoss: false, waves: [], endless: params, seed: seed)
+    }
+
     /// 무한·데일리의 n 번째 웨이브 (1부터)
     public func endlessWave(_ number: Int, params: EndlessParams, seed: UInt64) -> WaveDefinition {
         var rng = SeededRandom.derived(seed: seed, stream: 7, index: UInt64(number))
         let chapter = data.chapter(params.baseChapter)
         let hp = chapter.hpMultiplier * ipow(1 + params.hpGrowthPerWave, Double(number - 1))
         let count = Int((Double(params.enemiesPerWave) * (1 + params.enemiesGrowthPerWave * Double(number - 1))).rounded())
-        let ids = chapter.composition.keys.sorted()
-        let weights = ids.map { chapter.composition[$0] ?? 0 }
+        let composition = params.composition ?? chapter.composition
+        let ids = composition.keys.sorted()
+        let weights = ids.map { composition[$0] ?? 0 }
         var spawns = (0..<max(1, count)).map { _ in
             SpawnEntry(enemyId: ids[rng.weightedIndex(weights)], hpMultiplier: hp)
         }

@@ -5,6 +5,7 @@ public struct Settings: Codable, Equatable, Sendable {
     public var music = true
     public var haptics = true
     public var battleSpeed = 1.0
+    public var notifications = true
 
     public init() {}
 
@@ -14,6 +15,7 @@ public struct Settings: Codable, Equatable, Sendable {
         music = try c.decodeIfPresent(Bool.self, forKey: .music) ?? true
         haptics = try c.decodeIfPresent(Bool.self, forKey: .haptics) ?? true
         battleSpeed = try c.decodeIfPresent(Double.self, forKey: .battleSpeed) ?? 1
+        notifications = try c.decodeIfPresent(Bool.self, forKey: .notifications) ?? true
     }
 }
 
@@ -70,6 +72,10 @@ public struct LifetimeStats: Codable, Equatable, Sendable {
     public var merges = 0
     public var battles = 0
     public var victories = 0
+    public var goldGoblins = 0
+    public var fevers = 0
+    public var bestCombo = 0
+    public var blessings = 0
 
     public init() {}
 
@@ -81,6 +87,10 @@ public struct LifetimeStats: Codable, Equatable, Sendable {
         merges = try c.decodeIfPresent(Int.self, forKey: .merges) ?? 0
         battles = try c.decodeIfPresent(Int.self, forKey: .battles) ?? 0
         victories = try c.decodeIfPresent(Int.self, forKey: .victories) ?? 0
+        goldGoblins = try c.decodeIfPresent(Int.self, forKey: .goldGoblins) ?? 0
+        fevers = try c.decodeIfPresent(Int.self, forKey: .fevers) ?? 0
+        bestCombo = try c.decodeIfPresent(Int.self, forKey: .bestCombo) ?? 0
+        blessings = try c.decodeIfPresent(Int.self, forKey: .blessings) ?? 0
     }
 }
 
@@ -90,6 +100,32 @@ public struct CheckInState: Codable, Equatable, Sendable {
     public var lastDay = 0
     /// 지금까지 받은 날 수
     public var claimed = 0
+
+    public init() {}
+}
+
+/// 도감: 처치한 적 종류별 수, 유닛별 최고 등급
+public struct CodexState: Codable, Equatable, Sendable {
+    public var enemyKills: [String: Int] = [:]
+    public var unitBestGrade: [String: Int] = [:]
+
+    public init() {}
+}
+
+/// 별점 리뷰 요청 기록
+public struct ReviewState: Codable, Equatable, Sendable {
+    public var lastDay = 0
+    public var count = 0
+
+    public init() {}
+}
+
+/// 이번 주 이벤트 기록
+public struct WeeklyEventState: Codable, Equatable, Sendable {
+    public var week = Int.min
+    public var bestWave = 0
+    /// 이번 주에 받은 마일스톤 웨이브
+    public var claimed: [Int] = []
 
     public init() {}
 }
@@ -118,6 +154,15 @@ public struct SaveData: Codable, Equatable, Sendable {
     public var adsRemoved = false
     public var lastPlayedChapter = 1
     public var checkIn = CheckInState()
+    public var codex = CodexState()
+    public var ownedSkins: [String] = []
+    /// 유닛 id → 장착한 스킨 id
+    public var equippedSkins: [String: String] = [:]
+    /// 달성한 업적 id
+    public var achievements: [String] = []
+    public var review = ReviewState()
+    public var weekly = WeeklyEventState()
+    public var eventBestWave = 0
 
     public init() {}
 
@@ -140,6 +185,13 @@ public struct SaveData: Codable, Equatable, Sendable {
         adsRemoved = try c.decodeIfPresent(Bool.self, forKey: .adsRemoved) ?? false
         lastPlayedChapter = try c.decodeIfPresent(Int.self, forKey: .lastPlayedChapter) ?? 1
         checkIn = try c.decodeIfPresent(CheckInState.self, forKey: .checkIn) ?? CheckInState()
+        codex = try c.decodeIfPresent(CodexState.self, forKey: .codex) ?? CodexState()
+        ownedSkins = try c.decodeIfPresent([String].self, forKey: .ownedSkins) ?? []
+        equippedSkins = try c.decodeIfPresent([String: String].self, forKey: .equippedSkins) ?? [:]
+        achievements = try c.decodeIfPresent([String].self, forKey: .achievements) ?? []
+        review = try c.decodeIfPresent(ReviewState.self, forKey: .review) ?? ReviewState()
+        weekly = try c.decodeIfPresent(WeeklyEventState.self, forKey: .weekly) ?? WeeklyEventState()
+        eventBestWave = try c.decodeIfPresent(Int.self, forKey: .eventBestWave) ?? 0
         // 이후 버전에서 구조가 바뀌면 여기서 version 을 보고 옮긴다
         version = SaveData.currentVersion
     }
