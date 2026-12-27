@@ -203,12 +203,18 @@ def ensure_event_texts(event):
             call("PATCH", f"/v1/appEventLocalizations/{localization['id']}", body={"data": {
                 "type": "appEventLocalizations", "id": localization["id"], "attributes": attributes}})
         shots = call("GET", f"/v1/appEventLocalizations/{localization['id']}/appEventScreenshots")["data"]
-        kinds = {shot["attributes"].get("appEventAssetType") for shot in shots}
+        kinds = set()
+        for shot in shots:
+            state = (shot["attributes"].get("assetDeliveryState") or {}).get("state")
+            if state in ("AWAITING_UPLOAD", "FAILED", None):
+                call("DELETE", f"/v1/appEventScreenshots/{shot['id']}")
+            else:
+                kinds.add(shot["attributes"].get("appEventAssetType"))
         for kind, file in (("EVENT_CARD", "card_1920x1080.png"), ("EVENT_DETAILS_PAGE", "details_1080x1920.png")):
             path = EVENT_ART / file
             if kind not in kinds and path.exists():
                 upload("appEventScreenshots", {"appEventAssetType": kind},
-                       {"appEventLocalization": ref("appEventLocalizations", localization["id"])}, path)
+                       {"appEventLocalization": ref("appEventLocalizations", localization["id"])}, path, checksum=False)
 
 
 def main():
