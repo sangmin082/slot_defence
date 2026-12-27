@@ -101,7 +101,10 @@ struct EventSheet: View {
                     Button {
                         GameCenterManager.shared.showLeaderboards(.event)
                     } label: {
-                        HStack(spacing: 6) { ArtImage("ic_ranking", size: 20); Text("이번 주 순위") }
+                        HStack(spacing: 6) {
+                            ArtImage("ic_ranking", size: 20)
+                            Text("이번 주 순위").lineLimit(1).minimumScaleFactor(0.6)
+                        }
                     }
                     .buttonStyle(GameButtonStyle(color: Theme.teal, textColor: .white, fontSize: 16))
                     Button("닫기", action: onClose)

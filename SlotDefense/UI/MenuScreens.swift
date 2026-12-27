@@ -619,6 +619,7 @@ struct TabChip: View {
     var body: some View {
         Button(action: action) {
             Text(title).font(.display(17))
+                .lineLimit(1).minimumScaleFactor(0.6).padding(.horizontal, 4)
                 .frame(maxWidth: .infinity).frame(height: 40)
                 .chunky(fill: on ? Theme.brass : Theme.slate)
                 .foregroundStyle(on ? Theme.ink : Theme.parchment.opacity(0.6))

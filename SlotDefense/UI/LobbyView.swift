@@ -36,6 +36,7 @@ struct LobbyView: View {
                 .frame(height: 170)
                 Text("슬롯디펜스")
                     .font(.display(50))
+                    .lineLimit(1).minimumScaleFactor(0.5).padding(.horizontal, 16)
                     .foregroundStyle(Theme.brass)
                     .inkOutline(2.4)
                     .shadow(color: Theme.brassDark, radius: 0, x: 0, y: 6)
