@@ -121,7 +121,7 @@ def ensure_achievement(detail_id, bundle_id, spec, existing):
 
 
 def ensure_achievements(app_id, bundle_id):
-    specs = json.loads((DATA / "achievements.json").read_text())
+    specs = json.loads((DATA / "achievements.json").read_text())["achievements"]
     total = sum(spec["points"] for spec in specs)
     if total > 1000:
         raise SystemExit(f"::error::업적 점수 합계 {total} 가 1000 을 넘습니다")
