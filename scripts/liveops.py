@@ -170,9 +170,10 @@ def ensure_event(app_id, weeks):
                 event["attributes"].get("eventState") in ("DRAFT", "READY_FOR_REVIEW", "REJECTED"):
             print("앱 내 이벤트 초안이 이미 있습니다 — 그림·문구만 확인합니다")
             return event
-    start = next_monday(datetime.date.today())
+    # 이벤트는 심사(보통 하루~이틀)를 거쳐야 하므로 다다음 월요일에 시작, 일주일 전부터 노출
+    start = next_monday(datetime.date.today()) + datetime.timedelta(days=7)
     end = start + datetime.timedelta(days=min(31, weeks * 7) - 1)
-    publish = start - datetime.timedelta(days=7)
+    publish = max(start - datetime.timedelta(days=7), datetime.date.today() + datetime.timedelta(days=1))
     stamp = lambda day, hour=0: f"{day.isoformat()}T{hour:02d}:00:00Z"
     return call("POST", "/v1/appEvents", body={"data": {
         "type": "appEvents",
