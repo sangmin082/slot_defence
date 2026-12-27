@@ -40,7 +40,7 @@ def step(label, fn):
         return result
     except ApiError as e:
         failed.append(label)
-        print(f"::warning::{label} 실패: {str(e)[:400]}")
+        print(f"::warning::{label} 실패: {' '.join(str(e).split())[:1500]}")
         return None
 
 
@@ -48,7 +48,7 @@ def ref(kind, ident):
     return {"data": {"type": kind, "id": ident}}
 
 
-def upload(kind, attributes, relationships, path):
+def upload(kind, attributes, relationships, path, checksum=True):
     """예약 → 조각 올리기 → 확정"""
     data = path.read_bytes()
     made = call("POST", f"/v1/{kind}", body={"data": {
@@ -65,10 +65,11 @@ def upload(kind, attributes, relationships, path):
             urllib.request.urlopen(req).read()
         except urllib.error.HTTPError as e:
             raise ApiError(f"{path.name} 올리기 실패 ({e.code})")
+    done_attributes = {"uploaded": True}
+    if checksum:
+        done_attributes["sourceFileChecksum"] = hashlib.md5(data).hexdigest()
     call("PATCH", f"/v1/{kind}/{made['id']}", body={"data": {
-        "type": kind, "id": made["id"],
-        "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()},
-    }})
+        "type": kind, "id": made["id"], "attributes": done_attributes}})
     return made["id"]
 
 
@@ -110,14 +111,18 @@ def ensure_achievement(detail_id, bundle_id, spec, existing):
             }})["data"]
         if badge.exists():
             try:
-                image = call("GET", f"/v1/gameCenterAchievementLocalizations/{localization['id']}/gameCenterAchievementImage")
-                has_image = bool(image.get("data"))
+                image = call("GET", f"/v1/gameCenterAchievementLocalizations/{localization['id']}/gameCenterAchievementImage").get("data")
             except ApiError:
-                has_image = False
-            if not has_image:
+                image = None
+            state = ((image or {}).get("attributes", {}).get("assetDeliveryState") or {}).get("state")
+            if image and state in ("AWAITING_UPLOAD", "FAILED", None):
+                # 지난번에 예약만 하고 확정하지 못한 그림: 지우고 다시 올린다
+                call("DELETE", f"/v1/gameCenterAchievementImages/{image['id']}")
+                image = None
+            if not image:
                 upload("gameCenterAchievementImages", {},
                        {"gameCenterAchievementLocalization": ref("gameCenterAchievementLocalizations", localization["id"])},
-                       badge)
+                       badge, checksum=False)
 
 
 def ensure_achievements(app_id, bundle_id):
@@ -153,6 +158,11 @@ def next_monday(today):
     return today + datetime.timedelta(days=(7 - today.weekday()) % 7 or 7)
 
 
+def territories():
+    items = call("GET", "/v1/territories", {"limit": 200})["data"]
+    return [t["id"] for t in items if t["id"] not in asc.EXCLUDED_TERRITORIES]
+
+
 def ensure_event(app_id, weeks):
     events = call("GET", f"/v1/apps/{app_id}/appEvents", {"limit": 50})["data"]
     for event in events:
@@ -170,7 +180,7 @@ def ensure_event(app_id, weeks):
             "referenceName": EVENT["reference"], "badge": EVENT["badge"], "deepLink": EVENT["deep_link"],
             "primaryLocale": "ko", "priority": "NORMAL", "purpose": "APPROPRIATE_FOR_ALL_USERS",
             "purchaseRequirement": "NO_COST_ASSOCIATED",
-            "territorySchedules": [{"territories": [], "publishStart": stamp(publish),
+            "territorySchedules": [{"territories": territories(), "publishStart": stamp(publish),
                                     "eventStart": stamp(start), "eventEnd": stamp(end, 23)}],
         },
         "relationships": {"app": ref("apps", app_id)},
