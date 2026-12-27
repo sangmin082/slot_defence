@@ -14,7 +14,7 @@ enum AttackStyle {
     static func of(_ unitId: String) -> AttackStyle {
         switch unitId {
         case "sword", "reaper": return .melee
-        case "archer": return .shoot
+        case "archer", "dragoon": return .shoot
         case "bomber": return .lob
         case "dragon": return .breath
         default: return .cast

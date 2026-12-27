@@ -32,6 +32,28 @@ final class GameCenterManager: ObservableObject {
         }
     }
 
+    /// 업적 진행도 보고 (Game Center 업적 id = 번들 id + ".ach_" + 업적 id)
+    func report(_ progress: [(id: String, percent: Double)]) {
+        guard GKLocalPlayer.local.isAuthenticated, !progress.isEmpty else { return }
+        let achievements = progress.map { item -> GKAchievement in
+            let achievement = GKAchievement(identifier: "com.slotdefense.game.ach_\(item.id)")
+            achievement.percentComplete = min(100, max(0, item.percent))
+            achievement.showsCompletionBanner = true
+            return achievement
+        }
+        Task { try? await GKAchievement.report(achievements) }
+    }
+
+    func showAchievements() {
+        guard GKLocalPlayer.local.isAuthenticated else {
+            authenticate()
+            return
+        }
+        let controller = GKGameCenterViewController(state: .achievements)
+        controller.gameCenterDelegate = GameCenterDismisser.shared
+        UIApplication.shared.topViewController?.present(controller, animated: true)
+    }
+
     func showLeaderboards() {
         guard GKLocalPlayer.local.isAuthenticated else {
             authenticate()

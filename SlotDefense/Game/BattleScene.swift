@@ -486,6 +486,7 @@ final class BattleScene: SKScene {
         case "bomber": return ("proj_bomb", 15, false)
         case "dragon": return ("proj_fire", 22, false)
         case "mage": return ("proj_orb", 14, false)
+        case "dragoon": return ("proj_arrow", 22, false)
         default: return ("proj_orb", 14, true)
         }
     }

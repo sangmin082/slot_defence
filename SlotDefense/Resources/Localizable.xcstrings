@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "ko",
   "strings": {
+    " 외 %lld개": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " +%lld more"
+          }
+        }
+      }
+    },
     "%@ 공격력 +%lld%%": {
       "localizations": {
         "en": {
@@ -51,12 +61,52 @@
         }
       }
     },
+    "%lld시간 남음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lldh left"
+          }
+        }
+      }
+    },
+    "%lld웨이브": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wave %lld"
+          }
+        }
+      }
+    },
+    "%lld웨이브 돌파": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear wave %lld"
+          }
+        }
+      }
+    },
     "%lld일": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Day %lld"
+          }
+        }
+      }
+    },
+    "%lld일 남음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lldd left"
           }
         }
       }
@@ -111,6 +161,16 @@
         }
       }
     },
+    "App Store에서 슬롯디펜스 검색!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find Slot Defense on the App Store!"
+          }
+        }
+      }
+    },
     "FEVER!": {
       "localizations": {
         "en": {
@@ -127,6 +187,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Game Center Ranking"
+          }
+        }
+      }
+    },
+    "Game Center 업적 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game Center Achievements"
           }
         }
       }
@@ -581,6 +651,26 @@
         }
       }
     },
+    "기록 자랑하기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share My Record"
+          }
+        }
+      }
+    },
+    "기본": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default"
+          }
+        }
+      }
+    },
     "기본: 스핀으로 소환하고 3개를 합성하세요": {
       "localizations": {
         "en": {
@@ -681,6 +771,16 @@
         }
       }
     },
+    "달성 %lld / %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earned %lld / %lld"
+          }
+        }
+      }
+    },
     "대폭발": {
       "localizations": {
         "en": {
@@ -727,6 +827,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Daily Challenge Over"
+          }
+        }
+      }
+    },
+    "도감": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codex"
+          }
+        }
+      }
+    },
+    "도전하기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play"
           }
         }
       }
@@ -831,6 +951,16 @@
         }
       }
     },
+    "몬스터": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monsters"
+          }
+        }
+      }
+    },
     "무료": {
       "localizations": {
         "en": {
@@ -921,6 +1051,16 @@
         }
       }
     },
+    "미소환": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not summoned"
+          }
+        }
+      }
+    },
     "반짝이는 유닛을 끌어서 같은 유닛 위에 놓으면 합성!": {
       "localizations": {
         "en": {
@@ -951,6 +1091,16 @@
         }
       }
     },
+    "발견 %lld / %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Found %lld / %lld"
+          }
+        }
+      }
+    },
     "방어막 적 등장! 마법사·폭탄병의 광역 공격이 방어막에 2배 피해.": {
       "localizations": {
         "en": {
@@ -967,6 +1117,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your defense has fallen!"
+          }
+        }
+      }
+    },
+    "방패": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shield"
           }
         }
       }
@@ -1011,6 +1171,16 @@
         }
       }
     },
+    "보물": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treasure"
+          }
+        }
+      }
+    },
     "보상 %lld개": {
       "localizations": {
         "en": {
@@ -1037,6 +1207,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gems aren't sold. Earn them only by playing and from ad rewards."
+          }
+        }
+      }
+    },
+    "보석이 부족해요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not enough gems"
+          }
+        }
+      }
+    },
+    "보스": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boss"
           }
         }
       }
@@ -1071,6 +1261,16 @@
         }
       }
     },
+    "분열": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Splits"
+          }
+        }
+      }
+    },
     "분열 적 등장! 처치하면 작은 적 여러 마리로 나뉘어요.": {
       "localizations": {
         "en": {
@@ -1081,12 +1281,32 @@
         }
       }
     },
+    "비행": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flying"
+          }
+        }
+      }
+    },
     "비행 적 등장! 검사는 하늘의 적을 공격하지 못해요.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Flying enemies! Swordsmen can't hit air targets."
+          }
+        }
+      }
+    },
+    "빠름": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fast"
           }
         }
       }
@@ -1191,6 +1411,16 @@
         }
       }
     },
+    "새 주간 이벤트 시작!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new weekly event has started!"
+          }
+        }
+      }
+    },
     "선택": {
       "localizations": {
         "en": {
@@ -1211,6 +1441,16 @@
         }
       }
     },
+    "성이 위험해요! 슬롯을 돌려 몬스터를 막아 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The castle is in danger! Spin the slots and hold back the monsters."
+          }
+        }
+      }
+    },
     "순위": {
       "localizations": {
         "en": {
@@ -1221,12 +1461,42 @@
         }
       }
     },
+    "스킨": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skins"
+          }
+        }
+      }
+    },
+    "스킨 획득! %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skin unlocked! %@"
+          }
+        }
+      }
+    },
     "스킬: %lld초마다 모든 적 %@초 빙결 (보스는 둔화)": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Skill: every %lld s, freezes all enemies for %@ s (bosses are slowed)"
+          }
+        }
+      }
+    },
+    "스킬: %lld초마다 체력이 가장 많은 적 %lld마리에게 공격력 %lld%% 번개": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skill: every %llds, lightning hits the %lld toughest enemies for %lld%% attack"
           }
         }
       }
@@ -1351,6 +1621,26 @@
         }
       }
     },
+    "슬롯디펜스 %lld-%lld 클리어! 별 %lld개 ⭐ %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cleared %lld-%lld in Slot Defense with %lld stars ⭐ %@"
+          }
+        }
+      }
+    },
+    "슬롯디펜스에서 %lld웨이브까지 버텼어요! 이길 수 있어요? %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I survived %lld waves in Slot Defense! Can you beat it? %@"
+          }
+        }
+      }
+    },
     "승리!": {
       "localizations": {
         "en": {
@@ -1397,6 +1687,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mythic · All allies ATK SPD +30%"
+          }
+        }
+      }
+    },
+    "신화 · 방패 무시, 보스에게 강함": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mythic · Ignores shields, strong vs bosses"
+          }
+        }
+      }
+    },
+    "신화 · 주기적으로 강한 적 여럿에게 번개": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mythic · Periodic lightning on tough enemies"
           }
         }
       }
@@ -1491,6 +1801,46 @@
         }
       }
     },
+    "알림 (출석·이벤트)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications (check-in, events)"
+          }
+        }
+      }
+    },
+    "업적": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achievements"
+          }
+        }
+      }
+    },
+    "업적 %lld/%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld earned"
+          }
+        }
+      }
+    },
+    "업적 달성! %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achievement unlocked! %@"
+          }
+        }
+      }
+    },
     "여기서 끝내기": {
       "localizations": {
         "en": {
@@ -1541,12 +1891,32 @@
         }
       }
     },
+    "영웅들이 기다리고 있어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your heroes are waiting"
+          }
+        }
+      }
+    },
     "오늘 %lld회 남음": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld left today"
+          }
+        }
+      }
+    },
+    "오늘 접속하면 보석 %lld개! 데일리 챌린지도 새로 열렸어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log in today for %lld gems! A new daily challenge is open too."
           }
         }
       }
@@ -1671,6 +2041,16 @@
         }
       }
     },
+    "유닛을 누르면 능력치와 스킨을 볼 수 있어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a unit to see its stats and skins"
+          }
+        }
+      }
+    },
     "음악": {
       "localizations": {
         "en": {
@@ -1681,12 +2061,42 @@
         }
       }
     },
+    "이번 주 최고 기록: %lld웨이브": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best this week: wave %lld"
+          }
+        }
+      }
+    },
+    "이번 주 특별 규칙으로 도전하고 마일스톤 보석을 받으세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take on this week's special rules and earn milestone gems."
+          }
+        }
+      }
+    },
     "이번 판 동안 유지되는 축복이에요": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "These blessings last for this battle"
+          }
+        }
+      }
+    },
+    "이벤트 보상 달성! %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Event reward reached! %@"
           }
         }
       }
@@ -1717,6 +2127,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Daily Missions"
+          }
+        }
+      }
+    },
+    "장착": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Equip"
+          }
+        }
+      }
+    },
+    "장착 중": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Equipped"
+          }
+        }
+      }
+    },
+    "재생": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regen"
           }
         }
       }
@@ -1791,6 +2231,26 @@
         }
       }
     },
+    "주간 이벤트": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly Event"
+          }
+        }
+      }
+    },
+    "주간 이벤트 종료": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly Event Over"
+          }
+        }
+      }
+    },
     "즉시 %lld 골드": {
       "localizations": {
         "en": {
@@ -1851,6 +2311,16 @@
         }
       }
     },
+    "챕터 %lld 보스 처치": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beat chapter %lld boss"
+          }
+        }
+      }
+    },
     "챕터 %lld 보스 처치 시 해금": {
       "localizations": {
         "en": {
@@ -1897,6 +2367,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kills"
+          }
+        }
+      }
+    },
+    "처치 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Defeated %lld"
           }
         }
       }
@@ -1951,12 +2431,42 @@
         }
       }
     },
+    "최고 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best %@"
+          }
+        }
+      }
+    },
     "최고 %lld 웨이브": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Best: Wave %lld"
+          }
+        }
+      }
+    },
+    "최고 %lld웨이브 · 다음 보상 %lld웨이브 +%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best wave %lld · next reward at wave %lld +%lld"
+          }
+        }
+      }
+    },
+    "최고 %lld웨이브 · 이번 주 보상 완료!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best wave %lld · all rewards claimed!"
           }
         }
       }
@@ -2061,6 +2571,26 @@
         }
       }
     },
+    "출석 보상과 일일 미션 보석이 쌓여 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check-in rewards and daily mission gems are piling up."
+          }
+        }
+      }
+    },
+    "출석 보상이 기다려요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your check-in reward is waiting"
+          }
+        }
+      }
+    },
     "취소": {
       "localizations": {
         "en": {
@@ -2097,6 +2627,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Coin symbol Gold +%lld"
+          }
+        }
+      }
+    },
+    "특수: 방패를 무시하고 보스에게 피해 +%lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Special: ignores shields, +%lld%% damage to bosses"
           }
         }
       }

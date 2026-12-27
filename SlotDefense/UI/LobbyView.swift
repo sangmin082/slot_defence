@@ -12,6 +12,8 @@ struct LobbyView: View {
             HStack {
                 GemLabel(amount: progression.save.gems)
                 Spacer()
+                IconButton(icon: "ic_ranking") { GameCenterManager.shared.showLeaderboards() }
+                    .accessibilityLabel(Text("순위"))
                 IconButton(icon: "ic_settings") { app.go(.settings) }
                     .accessibilityLabel(Text("설정"))
             }
@@ -61,6 +63,7 @@ struct LobbyView: View {
                     HStack(spacing: 8) { ArtImage("ic_map", size: 24); Text("스테이지 선택") }
                 }
                 .buttonStyle(GameButtonStyle(color: Theme.teal, textColor: .white, fontSize: 17))
+                EventCard { withAnimation(.spring(response: 0.3)) { showEvent = true } }
                 HStack(spacing: 10) {
                     MenuTile(icon: "ic_endless", title: String(localized: "무한 모드"),
                              subtitle: progression.isEndlessUnlocked ? String(localized: "최고 \(progression.save.endlessBestWave) 웨이브")
@@ -74,14 +77,20 @@ struct LobbyView: View {
                     MenuTile(icon: "ic_missions", title: String(localized: "미션"), subtitle: String(localized: "보상 \(progression.unclaimedMissionCount)개"),
                              locked: false, badge: progression.unclaimedMissionCount) { app.go(.missions) }
                     MenuTile(icon: "ic_shop", title: String(localized: "상점"), subtitle: String(localized: "무료 보석"), locked: false) { app.go(.shop) }
-                    MenuTile(icon: "ic_ranking", title: String(localized: "순위"), subtitle: "Game Center", locked: false) {
-                        GameCenterManager.shared.showLeaderboards()
-                    }
+                    MenuTile(icon: "ic_enemy", title: String(localized: "도감"),
+                             subtitle: String(localized: "업적 \(progression.save.achievements.count)/\(app.data.achievements.count)"),
+                             locked: false) { app.go(.codex) }
                 }
             }
             .padding(.horizontal, 16)
             Spacer(minLength: 8)
             BannerAdView()
+        }
+        .overlay {
+            if showEvent, let event = app.currentEvent {
+                EventSheet(event: event) { withAnimation(.easeOut(duration: 0.15)) { showEvent = false } }
+                    .transition(.opacity)
+            }
         }
         .overlay {
             if showCheckIn, let reward = app.progression.checkInReward(day: app.today) {
@@ -92,12 +101,17 @@ struct LobbyView: View {
                     Haptics.success()
                     AudioManager.shared.play(.coin)
                     app.showToast(String(localized: "출석 보상 보석 +\(gained)"))
+                    app.checkAchievements()
                     withAnimation(.easeOut(duration: 0.2)) { showCheckIn = false }
                 }
                 .transition(.opacity)
             }
         }
         .onAppear {
+            if app.demoEventSheet {
+                app.demoEventSheet = false
+                showEvent = true
+            }
             // 튜토리얼을 마친 뒤, 스크린샷 모드가 아닐 때만 띄운다
             let eligible = (app.demoCheckIn || (app.save.tutorialDone && app.screenshot == nil))
                 && app.progression.checkInReward(day: app.today) != nil
@@ -110,6 +124,7 @@ struct LobbyView: View {
     }
 
     @State private var showCheckIn = false
+    @State private var showEvent = false
 
     private var dailyPlayable: Bool {
         app.progression.dailyAttemptsLeft(day: app.today) > 0 || app.progression.canUnlockDailyExtra(day: app.today)

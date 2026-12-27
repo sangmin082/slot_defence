@@ -1,0 +1,41 @@
+name: 라이브 운영 준비 (업적·앱 내 이벤트)
+
+on:
+  workflow_dispatch:
+    inputs:
+      achievements:
+        description: Game Center 업적 만들기
+        type: boolean
+        default: true
+      event:
+        description: 앱 내 이벤트(주간 이벤트) 초안 만들기
+        type: boolean
+        default: true
+      weeks:
+        description: 앱 내 이벤트 기간(주, 최대 4)
+        default: "4"
+
+jobs:
+  liveops:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: App Store Connect
+        run: |
+          key_path="$RUNNER_TEMP/AuthKey.p8"
+          if printf '%s' "$ASC_KEY_P8" | grep -q "BEGIN PRIVATE KEY"; then
+            printf '%s\n' "$ASC_KEY_P8" > "$key_path"
+          else
+            printf '%s' "$ASC_KEY_P8" | base64 --decode > "$key_path"
+          fi
+          export ASC_KEY_PATH="$key_path"
+          pip install --quiet pyjwt cryptography
+          args=(--bundle-id com.slotdefense.game --weeks "${{ inputs.weeks }}")
+          [ "${{ inputs.achievements }}" = "false" ] && args+=(--no-achievements)
+          [ "${{ inputs.event }}" = "false" ] && args+=(--no-event)
+          python3 scripts/liveops.py "${args[@]}"

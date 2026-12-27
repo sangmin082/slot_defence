@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""App Store Connect 라이브 운영 준비 (API).
+
+- Game Center 업적: achievements.json 그대로 만들고 이름·설명·배지 그림을 올린다.
+  이미 있는 업적은 건너뛴다. 업적은 앱 버전 심사 때 함께 심사된다
+  (버전 페이지의 Game Center 항목에 업적이 들어가 있어야 한다).
+- 앱 내 이벤트(In-App Event): '주간 이벤트'를 초안으로 만든다.
+  이벤트는 앱이 한 번 승인된 뒤에만 심사에 낼 수 있어서, 제출은 웹에서 한다.
+
+필요한 환경 변수: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH
+"""
+
+import argparse
+import datetime
+import hashlib
+import json
+import pathlib
+import urllib.error
+import urllib.request
+
+import asc
+from asc import ApiError
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DATA = ROOT / "SlotDefenseCore/Sources/SlotDefenseCore/Resources/Data"
+BADGES = ROOT / "docs/achievements"
+EVENT_ART = ROOT / "docs/app_event"
+
+done, failed = [], []
+
+
+def call(method, path, params=None, body=None):
+    return asc.call(method, path, params, body, soft=True)
+
+
+def step(label, fn):
+    try:
+        result = fn()
+        done.append(label)
+        return result
+    except ApiError as e:
+        failed.append(label)
+        print(f"::warning::{label} 실패: {str(e)[:400]}")
+        return None
+
+
+def ref(kind, ident):
+    return {"data": {"type": kind, "id": ident}}
+
+
+def upload(kind, attributes, relationships, path):
+    """예약 → 조각 올리기 → 확정"""
+    data = path.read_bytes()
+    made = call("POST", f"/v1/{kind}", body={"data": {
+        "type": kind,
+        "attributes": {"fileName": path.name, "fileSize": len(data), **attributes},
+        "relationships": relationships,
+    }})["data"]
+    for op in made["attributes"]["uploadOperations"]:
+        req = urllib.request.Request(op["url"], data=data[op["offset"]:op["offset"] + op["length"]],
+                                     method=op["method"])
+        for header in op.get("requestHeaders") or []:
+            req.add_header(header["name"], header["value"])
+        try:
+            urllib.request.urlopen(req).read()
+        except urllib.error.HTTPError as e:
+            raise ApiError(f"{path.name} 올리기 실패 ({e.code})")
+    call("PATCH", f"/v1/{kind}/{made['id']}", body={"data": {
+        "type": kind, "id": made["id"],
+        "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()},
+    }})
+    return made["id"]
+
+
+# ---------------------------------------------------------------- Game Center 업적
+
+def game_center_detail(app_id):
+    try:
+        detail = call("GET", f"/v1/apps/{app_id}/gameCenterDetail")["data"]
+    except ApiError:
+        detail = None
+    if detail:
+        return detail
+    return call("POST", "/v1/gameCenterDetails", body={"data": {
+        "type": "gameCenterDetails", "relationships": {"app": ref("apps", app_id)}}})["data"]
+
+
+def ensure_achievement(detail_id, bundle_id, spec, existing):
+    vendor = f"{bundle_id}.ach_{spec['id']}"
+    achievement = existing.get(vendor)
+    if achievement is None:
+        achievement = call("POST", "/v1/gameCenterAchievements", body={"data": {
+            "type": "gameCenterAchievements",
+            "attributes": {"referenceName": spec["nameEn"], "vendorIdentifier": vendor,
+                           "points": spec["points"], "showBeforeEarned": True, "repeatable": False},
+            "relationships": {"gameCenterDetail": ref("gameCenterDetails", detail_id)},
+        }})["data"]
+        print(f"업적 {vendor} 를 만들었습니다")
+    have = call("GET", f"/v1/gameCenterAchievements/{achievement['id']}/localizations", {"limit": 10})["data"]
+    have_locales = {item["attributes"]["locale"]: item for item in have}
+    badge = BADGES / f"{spec['id']}.png"
+    for locale, name, desc in (("ko", spec["nameKo"], spec["descKo"]), ("en-US", spec["nameEn"], spec["descEn"])):
+        localization = have_locales.get(locale)
+        if localization is None:
+            localization = call("POST", "/v1/gameCenterAchievementLocalizations", body={"data": {
+                "type": "gameCenterAchievementLocalizations",
+                "attributes": {"locale": locale, "name": name[:30],
+                               "beforeEarnedDescription": desc[:200], "afterEarnedDescription": desc[:200]},
+                "relationships": {"gameCenterAchievement": ref("gameCenterAchievements", achievement["id"])},
+            }})["data"]
+        if badge.exists():
+            try:
+                image = call("GET", f"/v1/gameCenterAchievementLocalizations/{localization['id']}/gameCenterAchievementImage")
+                has_image = bool(image.get("data"))
+            except ApiError:
+                has_image = False
+            if not has_image:
+                upload("gameCenterAchievementImages", {},
+                       {"gameCenterAchievementLocalization": ref("gameCenterAchievementLocalizations", localization["id"])},
+                       badge)
+
+
+def ensure_achievements(app_id, bundle_id):
+    specs = json.loads((DATA / "achievements.json").read_text())
+    total = sum(spec["points"] for spec in specs)
+    if total > 1000:
+        raise SystemExit(f"::error::업적 점수 합계 {total} 가 1000 을 넘습니다")
+    detail = step("Game Center 켜기", lambda: game_center_detail(app_id))
+    if not detail:
+        return
+    existing = step("기존 업적 찾기", lambda: {
+        item["attributes"]["vendorIdentifier"]: item
+        for item in call("GET", f"/v1/gameCenterDetails/{detail['id']}/gameCenterAchievements", {"limit": 200})["data"]
+    }) or {}
+    for spec in specs:
+        step(f"업적 {spec['id']}", lambda spec=spec: ensure_achievement(detail["id"], bundle_id, spec, existing))
+
+
+# ---------------------------------------------------------------- 앱 내 이벤트
+
+EVENT = {
+    "reference": "Weekly Events",
+    "badge": "CHALLENGE",
+    "deep_link": "slotdefense://event",
+    "texts": {
+        "ko": ("주간 이벤트", "매주 바뀌는 특별 규칙으로 도전하세요", "궁수 주간, 질주 주간, 축복 주간… 매주 월요일 새 규칙! 웨이브를 돌파하고 마일스톤 보석을 받아 가세요."),
+        "en-US": ("Weekly Events", "New special rules every week", "Archer Week, Speed Week, Blessing Week… new rules every Monday. Push through waves for milestone gem rewards."),
+    },
+}
+
+
+def next_monday(today):
+    return today + datetime.timedelta(days=(7 - today.weekday()) % 7 or 7)
+
+
+def ensure_event(app_id, weeks):
+    events = call("GET", f"/v1/apps/{app_id}/appEvents", {"limit": 50})["data"]
+    for event in events:
+        if event["attributes"].get("referenceName") == EVENT["reference"] and \
+                event["attributes"].get("eventState") in ("DRAFT", "READY_FOR_REVIEW", "REJECTED"):
+            print("앱 내 이벤트 초안이 이미 있습니다 — 그림·문구만 확인합니다")
+            return event
+    start = next_monday(datetime.date.today())
+    end = start + datetime.timedelta(days=min(31, weeks * 7) - 1)
+    publish = start - datetime.timedelta(days=7)
+    stamp = lambda day, hour=0: f"{day.isoformat()}T{hour:02d}:00:00Z"
+    return call("POST", "/v1/appEvents", body={"data": {
+        "type": "appEvents",
+        "attributes": {
+            "referenceName": EVENT["reference"], "badge": EVENT["badge"], "deepLink": EVENT["deep_link"],
+            "primaryLocale": "ko", "priority": "NORMAL", "purpose": "APPROPRIATE_FOR_ALL_USERS",
+            "purchaseRequirement": "NO_COST_ASSOCIATED",
+            "territorySchedules": [{"territories": [], "publishStart": stamp(publish),
+                                    "eventStart": stamp(start), "eventEnd": stamp(end, 23)}],
+        },
+        "relationships": {"app": ref("apps", app_id)},
+    }})["data"]
+
+
+def ensure_event_texts(event):
+    have = call("GET", f"/v1/appEvents/{event['id']}/localizations", {"limit": 10})["data"]
+    have_locales = {item["attributes"]["locale"]: item for item in have}
+    for locale, (name, short, long) in EVENT["texts"].items():
+        localization = have_locales.get(locale)
+        attributes = {"name": name[:30], "shortDescription": short[:50], "longDescription": long[:120]}
+        if localization is None:
+            localization = call("POST", "/v1/appEventLocalizations", body={"data": {
+                "type": "appEventLocalizations", "attributes": {"locale": locale, **attributes},
+                "relationships": {"appEvent": ref("appEvents", event["id"])},
+            }})["data"]
+        else:
+            call("PATCH", f"/v1/appEventLocalizations/{localization['id']}", body={"data": {
+                "type": "appEventLocalizations", "id": localization["id"], "attributes": attributes}})
+        shots = call("GET", f"/v1/appEventLocalizations/{localization['id']}/appEventScreenshots")["data"]
+        kinds = {shot["attributes"].get("appEventAssetType") for shot in shots}
+        for kind, file in (("EVENT_CARD", "card_1920x1080.png"), ("EVENT_DETAILS_PAGE", "details_1080x1920.png")):
+            path = EVENT_ART / file
+            if kind not in kinds and path.exists():
+                upload("appEventScreenshots", {"appEventAssetType": kind},
+                       {"appEventLocalization": ref("appEventLocalizations", localization["id"])}, path)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--bundle-id", required=True)
+    parser.add_argument("--no-achievements", action="store_true")
+    parser.add_argument("--no-event", action="store_true")
+    parser.add_argument("--weeks", type=int, default=4, help="앱 내 이벤트 기간 (최대 31일)")
+    args = parser.parse_args()
+
+    app = asc.find_app(args.bundle_id)
+    if app is None:
+        raise SystemExit("::error::App Store Connect에 앱이 없습니다")
+    app_id = app["id"]
+    if not args.no_achievements:
+        ensure_achievements(app_id, args.bundle_id)
+    if not args.no_event:
+        event = step("앱 내 이벤트 초안", lambda: ensure_event(app_id, args.weeks))
+        if event:
+            step("앱 내 이벤트 문구·그림", lambda: ensure_event_texts(event))
+
+    lines = ["## 라이브 운영 준비", "", "### 끝난 것"] + [f"- {label}" for label in done if not label.startswith("업적 ")]
+    made = [label for label in done if label.startswith("업적 ")]
+    if made:
+        lines.append(f"- 업적 {len(made)}개 확인")
+    if failed:
+        lines += ["", "### 실패한 것 (로그의 경고 참고)"] + [f"- {label}" for label in failed]
+    lines += [
+        "", "### 웹에서 할 것",
+        "- 다음 앱 버전 페이지 → **Game Center** 에서 업적·리더보드를 버전에 넣고 함께 심사 제출",
+        "- 앱이 승인된 뒤 **앱 내 이벤트 → 주간 이벤트** 초안을 열어 일정 확인 후 **심사에 제출**",
+    ]
+    asc.summary("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()

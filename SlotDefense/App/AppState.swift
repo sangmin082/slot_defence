@@ -1,5 +1,6 @@
 import Foundation
 import SlotDefenseCore
+import StoreKit
 import SwiftUI
 
 enum Route: Equatable {
@@ -9,6 +10,7 @@ enum Route: Equatable {
     case shop
     case missions
     case settings
+    case codex
     case battle(BattleConfig)
 }
 
@@ -46,6 +48,10 @@ final class AppState: ObservableObject {
     var demoUnitInfo: String?
     /// 스크린샷 모드: 로비에서 출석 보상 창을 띄운다
     var demoCheckIn = false
+    /// 스크린샷 모드: 도감을 이 탭으로 연다
+    var demoCodexTab: Int?
+    /// 스크린샷 모드: 로비에서 이벤트 창을 띄운다
+    var demoEventSheet = false
     @Published var selectedChapter = 1
     @Published var toast: String?
     let screenshot: ScreenshotMode?
@@ -64,6 +70,7 @@ final class AppState: ObservableObject {
             save = SaveData()
         }
         progression = Progression(data: data, save: save)
+        ArtName.skins = save.equippedSkins
         selectedChapter = min(data.chapterCount, max(1, progression.nextStage.chapter))
         applySettings()
     }
@@ -80,6 +87,7 @@ final class AppState: ObservableObject {
     // MARK: - 저장
 
     func persist() {
+        ArtName.skins = progression.save.equippedSkins
         guard screenshot == nil else { return }
         SaveManager.save(progression.save)
     }
@@ -161,6 +169,35 @@ final class AppState: ObservableObject {
         go(.battle(BattleConfig(stage: generator.daily(seed: seed), seed: seed)))
     }
 
+    /// 이번 주 번호 (월요일 0시 기준, 기기 현지 시간)
+    var currentWeek: Int { EventTable.weekIndex(for: Date()) }
+
+    var currentEvent: EventDef? { data.events.event(week: currentWeek) }
+
+    private func isBossBattle(_ stage: StageDefinition) -> Bool {
+        if case .campaign(_, let number) = stage.mode { return generator.isBossStage(number) }
+        return false
+    }
+
+    /// 딥 링크 (slotdefense://event — App Store 앱 내 이벤트에서 연다)
+    func open(_ url: URL) {
+        guard url.scheme == "slotdefense" else { return }
+        if case .battle = route { return }
+        switch url.host {
+        case "event":
+            if progression.isEventUnlocked { startEvent() } else { go(.lobby) }
+        case "codex": go(.codex)
+        default: go(.lobby)
+        }
+    }
+
+    /// 주간 이벤트: 무한처럼 끝없이, 이번 주 규칙으로
+    func startEvent() {
+        guard progression.isEventUnlocked,
+              let stage = generator.event(week: currentWeek, seed: UInt64.random(in: 1...UInt64.max)) else { return }
+        go(.battle(BattleConfig(stage: stage, seed: UInt64.random(in: 1...UInt64.max))))
+    }
+
     func modifiers(for stage: StageDefinition) -> BattleModifiers {
         var modifiers = progression.modifiers(for: stage)
         // 광고 제거 구매자: 스테이지마다 무료 스핀 1회를 광고 없이 더 (하루 최대 10회)
@@ -185,6 +222,8 @@ final class AppState: ObservableObject {
                 reward = progression.recordEndless(stats: battle.stats)
             case .daily:
                 reward = progression.recordDaily(day: today, stats: battle.stats)
+            case .event(let week):
+                reward = progression.recordEvent(week: week, stats: battle.stats)
             }
             if battle.freeSpinsUsed > battle.rules.freeSpinsPerStage {
                 progression.save.adFreeSpins.add(on: today)
@@ -196,6 +235,10 @@ final class AppState: ObservableObject {
         default: break
         }
         if victory { AudioManager.shared.play(.win) } else { AudioManager.shared.play(.lose) }
+        if screenshot == nil, progression.shouldRequestReview(day: today, reward: reward, bossStage: isBossBattle(battle.stage)) {
+            reviewPending = true
+        }
+        checkAchievements()
         return BattleOutcome(mode: battle.stage.mode, victory: victory, stars: stars, reward: reward,
                              stats: battle.stats, time: battle.time)
     }
@@ -218,7 +261,71 @@ final class AppState: ObservableObject {
             }
             // ATT 는 앱 시작 때 AdManager.start() 에서 묻는다
             next()
+            self.afterResult()
         }
+    }
+
+    // MARK: - 업적·리뷰·알림
+
+    /// 리뷰를 물어볼 순간이 왔다 (결과 화면을 닫은 뒤 묻는다)
+    private var reviewPending = false
+
+    /// 새로 달성한 업적을 알리고 Game Center 에 진행도를 보낸다
+    func checkAchievements() {
+        var fresh: [AchievementDef] = []
+        mutate { fresh = $0.collectNewAchievements() }
+        if let first = fresh.first {
+            let more = fresh.count > 1 ? String(localized: " 외 \(fresh.count - 1)개") : ""
+            showToast(String(localized: "업적 달성! \(first.localizedName)") + more)
+            Haptics.success()
+        }
+        guard screenshot == nil else { return }
+        let progress = data.achievements.map { ($0.id, progression.achievementProgress($0) * 100) }
+            .filter { $0.1 > 0 }
+        GameCenterManager.shared.report(progress.map { (id: $0.0, percent: $0.1) })
+    }
+
+    private func afterResult() {
+        guard screenshot == nil else { return }
+        if reviewPending {
+            reviewPending = false
+            mutate { $0.markReviewRequested(day: today) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+                if let scene = UIApplication.shared.connectedScenes.first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene {
+                    AppStore.requestReview(in: scene)
+                }
+            }
+        } else if progression.save.totals.victories >= 3 && progression.save.settings.notifications {
+            // 스테이지를 몇 개 깨서 게임이 마음에 들었을 때 알림 권한을 묻는다 (시스템이 한 번만 띄운다)
+            NotificationManager.shared.requestPermissionIfNeeded()
+        }
+    }
+
+    /// 앱을 떠날 때 알림을 다시 예약한다
+    func scheduleNotifications() {
+        guard screenshot == nil else { return }
+        NotificationManager.shared.reschedule(progression: progression, enabled: progression.save.settings.notifications)
+    }
+
+    // MARK: - 스킨
+
+    func buySkin(_ skin: SkinDef) {
+        do {
+            try progression.buySkin(skin.id)
+            persist()
+            Haptics.success()
+            AudioManager.shared.play(.coin)
+            showToast(String(localized: "스킨 획득! \(skin.localizedName)"))
+            checkAchievements()
+        } catch SkinError.notEnoughGems {
+            showToast(String(localized: "보석이 부족해요"))
+        } catch {}
+    }
+
+    func equipSkin(_ skin: SkinDef?, unitId: String) {
+        try? progression.equipSkin(skin?.id, unitId: unitId)
+        persist()
+        Haptics.impact()
     }
 
     func showToast(_ text: String) {

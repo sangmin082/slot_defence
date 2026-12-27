@@ -9,9 +9,12 @@ struct UnitInfoCard: View {
     /// 처음 보여 줄 등급. 일반 유닛은 카드 안에서 등급을 바꿔 볼 수 있다.
     @State var grade: Int
     let onClose: () -> Void
+    /// 전투 밖(강화·도감)에서만 스킨을 고른다
+    var showsSkins = false
 
-    init(def: UnitDef, grade: Int, onClose: @escaping () -> Void) {
+    init(def: UnitDef, grade: Int, showsSkins: Bool = false, onClose: @escaping () -> Void) {
         self.def = def
+        self.showsSkins = showsSkins
         _grade = State(initialValue: def.mythic ? 5 : max(1, min(4, grade)))
         self.onClose = onClose
     }
@@ -53,6 +56,7 @@ struct UnitInfoCard: View {
                 if let note = upgradeNote {
                     Text(note).font(.game(12)).foregroundStyle(Theme.good)
                 }
+                if showsSkins { SkinPicker(unitId: def.id) }
                 Button(String(localized: "닫기"), action: onClose)
                     .buttonStyle(GameButtonStyle(color: Theme.slateLight, textColor: Theme.parchment, fontSize: 17))
             }
@@ -140,6 +144,10 @@ struct UnitInfoCard: View {
             return String(localized: "스킬: \(interval)초마다 모든 적 \(String(format: "%.0f", power))초 빙결 (보스는 둔화)")
         case .mythicExecute:
             return String(localized: "스킬: 체력 \(Int(power * 100))% 미만인 적을 즉시 처치 (보스 제외)")
+        case .mythicChain:
+            return String(localized: "스킬: \(interval)초마다 체력이 가장 많은 적 \(def.skillTargets ?? 1)마리에게 공격력 \(Int(power * 100))% 번개")
+        case .mythicPierce:
+            return String(localized: "특수: 방패를 무시하고 보스에게 피해 +\(Int(power * 100))%")
         default:
             return nil
         }
@@ -151,7 +159,8 @@ struct UnitInfoCard: View {
         case .ranged: return String(localized: "원거리 딜러")
         case .splash: return String(localized: "광역 마법사")
         case .slowSplash: return String(localized: "광역 + 둔화")
-        case .mythicNuke, .mythicBuff, .mythicFreeze, .mythicExecute: return String(localized: "신화 유닛")
+        case .mythicNuke, .mythicBuff, .mythicFreeze, .mythicExecute, .mythicChain, .mythicPierce:
+            return String(localized: "신화 유닛")
         }
     }
 

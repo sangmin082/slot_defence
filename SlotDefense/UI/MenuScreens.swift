@@ -181,7 +181,7 @@ struct UpgradeView: View {
         }
         .overlay {
             if let info {
-                UnitInfoCard(def: info, grade: 1) {
+                UnitInfoCard(def: info, grade: 1, showsSkins: true) {
                     withAnimation(.easeOut(duration: 0.15)) { self.info = nil }
                 }
             }
@@ -252,6 +252,8 @@ struct UnitUpgradeRow: View {
         case .mythicBuff: return String(localized: "신화 · 모든 아군 공속 +30%")
         case .mythicFreeze: return String(localized: "신화 · 주기적으로 모든 적 빙결")
         case .mythicExecute: return String(localized: "신화 · 체력 20% 미만 적 즉시 처형")
+        case .mythicChain: return String(localized: "신화 · 주기적으로 강한 적 여럿에게 번개")
+        case .mythicPierce: return String(localized: "신화 · 방패 무시, 보스에게 강함")
         }
     }
 }
@@ -496,6 +498,11 @@ struct SettingsView: View {
                     }
                     SettingToggle(title: String(localized: "배경음악"), icon: "ic_music", on: settings.music) {
                         app.updateSettings { $0.music.toggle() }
+                    }
+                    SettingToggle(title: String(localized: "알림 (출석·이벤트)"), icon: "ic_daily", on: settings.notifications) {
+                        app.updateSettings { $0.notifications.toggle() }
+                        if app.save.settings.notifications { NotificationManager.shared.requestPermissionIfNeeded() }
+                        app.scheduleNotifications()
                     }
                     SettingToggle(title: String(localized: "진동"), icon: "ic_vibrate", on: settings.haptics) {
                         app.updateSettings { $0.haptics.toggle() }

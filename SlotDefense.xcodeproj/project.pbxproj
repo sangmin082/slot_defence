@@ -10,6 +10,7 @@
 		023AB109CA157587454F94DC /* hit.wav in Resources */ = {isa = PBXBuildFile; fileRef = 352528AC660EA379589A2301 /* hit.wav */; };
 		0260C609E3B22EAE4C514156 /* bgm_lobby.wav in Resources */ = {isa = PBXBuildFile; fileRef = 10A18AE6AFD8854D1CA821F1 /* bgm_lobby.wav */; };
 		049A693B6236A5818229341F /* ScreenshotMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4028B52F6C3942E68C1B6035 /* ScreenshotMode.swift */; };
+		06F6D0B94821B37000C451B5 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EFC6F6A86A48694A523EDE2 /* NotificationManager.swift */; };
 		07A02CEFA5EDC095942905AF /* jackpot.wav in Resources */ = {isa = PBXBuildFile; fileRef = DEDB41B7B5662A4E93A9D1DE /* jackpot.wav */; };
 		0A865F9A5C0ACA5328272DB3 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49EAEF93D9FE4E46D75EDBE8 /* AppState.swift */; };
 		0AF08603369ABE99E3118924 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = EADADC50BF9A1401D0EA2582 /* GoogleMobileAds */; };
@@ -53,6 +54,7 @@
 		EBE642B9272611DA2196A2C3 /* boss.wav in Resources */ = {isa = PBXBuildFile; fileRef = AEBB7AF8EA5AB75750546267 /* boss.wav */; };
 		F1A44CD86F665BDAD7EDD3C2 /* IAPManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39608477803CD9336DE6BECA /* IAPManager.swift */; };
 		F5EE0CD4E651394C90F06397 /* BattleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E2844FB8DF8D53C98D98BA4 /* BattleView.swift */; };
+		F67154E29B40CF66D1279F55 /* LiveOpsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 295785DC21201595838DF493 /* LiveOpsViews.swift */; };
 		F706271C0BCE2707D46C0785 /* merge.wav in Resources */ = {isa = PBXBuildFile; fileRef = 764B6560D4192B62441E1B61 /* merge.wav */; };
 		F774B1BD2D070B1801E90886 /* win.wav in Resources */ = {isa = PBXBuildFile; fileRef = F42CAF0E4D2215168B6AF55A /* win.wav */; };
 		FA5CB3C7794E10D63203491A /* MenuScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 012716AE8273E3D606982E62 /* MenuScreens.swift */; };
@@ -70,6 +72,7 @@
 		1CCBFC0D8BE63361E9605643 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		22C4D8A0DA2A0F53E9DBC741 /* button.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = button.wav; sourceTree = "<group>"; };
 		276D4CD67869A894470B6BF6 /* bgm_battle.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = bgm_battle.wav; sourceTree = "<group>"; };
+		295785DC21201595838DF493 /* LiveOpsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveOpsViews.swift; sourceTree = "<group>"; };
 		2BDF6EC2BDF2F6A9B0AE97C6 /* reel_stop.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = reel_stop.wav; sourceTree = "<group>"; };
 		2C67FF5A25312B15444C48A6 /* Nodes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Nodes.swift; sourceTree = "<group>"; };
 		301CC586716C2595F93A60B3 /* explosion.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = explosion.wav; sourceTree = "<group>"; };
@@ -77,6 +80,7 @@
 		37A5285AF2983815CE6331E7 /* Jua-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Jua-Regular.ttf"; sourceTree = "<group>"; };
 		39608477803CD9336DE6BECA /* IAPManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IAPManager.swift; sourceTree = "<group>"; };
 		3C5017AF9B3548CC528EA0AF /* BattleScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattleScene.swift; sourceTree = "<group>"; };
+		3EFC6F6A86A48694A523EDE2 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
 		4028B52F6C3942E68C1B6035 /* ScreenshotMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotMode.swift; sourceTree = "<group>"; };
 		403AD5EB7C37F01A22C08B33 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
 		47D72B5BC0F17696C4F022E2 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
@@ -236,6 +240,7 @@
 				4B057926BBBA5BC1F6882BC5 /* GameCenterManager.swift */,
 				5F573A67435327822A175A04 /* Haptics.swift */,
 				39608477803CD9336DE6BECA /* IAPManager.swift */,
+				3EFC6F6A86A48694A523EDE2 /* NotificationManager.swift */,
 				7F43C6061AA75E69F9628DAE /* SaveManager.swift */,
 			);
 			path = Services;
@@ -246,6 +251,7 @@
 			children = (
 				5E2844FB8DF8D53C98D98BA4 /* BattleView.swift */,
 				6D397F01BBB3536189203193 /* FeatureViews.swift */,
+				295785DC21201595838DF493 /* LiveOpsViews.swift */,
 				C2F6A5C475B7FB5F0EAC5E2B /* LobbyView.swift */,
 				012716AE8273E3D606982E62 /* MenuScreens.swift */,
 				89E65DC8CCC519056BA79AB4 /* ResultView.swift */,
@@ -402,9 +408,11 @@
 				9648FF78F1C1310852C4FE6A /* GameCenterManager.swift in Sources */,
 				5D9800055A5D4E63E015C25C /* Haptics.swift in Sources */,
 				F1A44CD86F665BDAD7EDD3C2 /* IAPManager.swift in Sources */,
+				F67154E29B40CF66D1279F55 /* LiveOpsViews.swift in Sources */,
 				B3914467D0874C024AA97CBD /* LobbyView.swift in Sources */,
 				FA5CB3C7794E10D63203491A /* MenuScreens.swift in Sources */,
 				69F02404F84603F55A2D2CFE /* Nodes.swift in Sources */,
+				06F6D0B94821B37000C451B5 /* NotificationManager.swift in Sources */,
 				5B25DF3B058336E3FCC49B6D /* ResultView.swift in Sources */,
 				7FE61DBB4BFE4AD36C8FD361 /* SaveManager.swift in Sources */,
 				049A693B6236A5818229341F /* ScreenshotMode.swift in Sources */,
@@ -486,7 +494,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -601,7 +609,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

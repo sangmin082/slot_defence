@@ -193,6 +193,8 @@ struct TopHUD: View {
             return "\(chapter)-\(stage) · \(name)"
         case .endless: return String(localized: "무한 모드")
         case .daily: return String(localized: "데일리 챌린지")
+        case .event(let week):
+            return AppState.shared.data.events.event(week: week)?.localizedName ?? String(localized: "주간 이벤트")
         }
     }
 }

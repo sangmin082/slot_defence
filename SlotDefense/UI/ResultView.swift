@@ -67,6 +67,13 @@ struct ResultView: View {
                             .font(.display(16)).foregroundStyle(Theme.grade(5)).inkOutline(1)
                     }
                 }
+                if !outcome.reward.eventMilestones.isEmpty {
+                    HStack(spacing: 6) {
+                        ArtImage("ic_blessing", size: 26)
+                        Text("이벤트 보상 달성! \(outcome.reward.eventMilestones.map { String(localized: "\($0)웨이브") }.joined(separator: ", "))")
+                            .font(.display(15)).foregroundStyle(Theme.brass)
+                    }
+                }
                 if outcome.reward.endlessUnlocked {
                     HStack(spacing: 6) {
                         ArtImage("ic_endless", size: 28)
@@ -101,6 +108,7 @@ struct ResultView: View {
         case .campaign: return outcome.victory ? String(localized: "승리!") : String(localized: "패배")
         case .endless: return String(localized: "무한 모드 종료")
         case .daily: return String(localized: "데일리 챌린지 종료")
+        case .event: return String(localized: "주간 이벤트 종료")
         }
     }
 
@@ -129,6 +137,9 @@ struct ResultView: View {
                         .buttonStyle(GameButtonStyle(color: Theme.teal, textColor: .white, fontSize: 17))
                 }
             }
+            if outcome.victory || outcome.reward.newBest || outcome.stats.wavesCleared >= 10 {
+                ShareResultButton(outcome: outcome, title: shareTitle, units: shareUnits)
+            }
             Button("로비로") {
                 leave {
                     if case .campaign = outcome.mode { app.go(.stageMap) } else { app.go(.lobby) }
@@ -136,6 +147,23 @@ struct ResultView: View {
             }
             .buttonStyle(GameButtonStyle(color: Theme.slateLight, textColor: Theme.parchment, fontSize: 16))
         }
+    }
+
+    private var shareTitle: String {
+        switch outcome.mode {
+        case .campaign(let chapter, let stage): return "\(chapter)-\(stage) · \(app.data.chapter(chapter).localizedName)"
+        case .endless: return String(localized: "무한 모드")
+        case .daily: return String(localized: "데일리 챌린지")
+        case .event(let week): return app.data.events.event(week: week)?.localizedName ?? String(localized: "주간 이벤트")
+        }
+    }
+
+    /// 공유 카드에 그릴 유닛: 필드에서 등급 높은 순
+    private var shareUnits: [String] {
+        let units = session.battle.grid.units.map(\.unit).sorted { $0.grade > $1.grade }
+        var seen: [String] = []
+        for unit in units where !seen.contains(unit.unitId) { seen.append(unit.unitId) }
+        return seen.isEmpty ? ["sword", "archer", "mage"] : seen
     }
 
     private func nextStage(_ chapter: Int, _ stage: Int) -> (Int, Int)? {

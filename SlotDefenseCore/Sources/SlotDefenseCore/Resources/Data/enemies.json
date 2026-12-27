@@ -249,7 +249,7 @@
       "gold": 4,
       "countWeight": 1,
       "flying": false,
-      "shieldRatio": 0.6,
+      "shieldRatio": 0.45,
       "splitCount": 0,
       "regenPerSecond": 0,
       "boss": false,
@@ -265,7 +265,7 @@
       "flying": true,
       "shieldRatio": 0,
       "splitCount": 0,
-      "regenPerSecond": 0.03,
+      "regenPerSecond": 0.02,
       "boss": false,
       "scale": 0.95
     },

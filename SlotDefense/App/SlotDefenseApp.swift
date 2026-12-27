@@ -12,9 +12,13 @@ struct SlotDefenseApp: App {
                 .preferredColorScheme(.dark)
                 .statusBarHidden()
                 .onAppear { app.launch() }
+                .onOpenURL { app.open($0) }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background { app.persist() }
+            if phase == .background {
+                app.persist()
+                app.scheduleNotifications()
+            }
             if phase == .active { app.mutate { $0.refreshMissions(day: app.today) } }
         }
     }
@@ -33,6 +37,7 @@ struct RootView: View {
             case .shop: ShopView().transition(.move(edge: .trailing))
             case .missions: MissionsView().transition(.move(edge: .trailing))
             case .settings: SettingsView().transition(.move(edge: .trailing))
+            case .codex: CodexView().transition(.move(edge: .trailing))
             case .battle(let config): BattleView(config: config).id(config.id).transition(.opacity)
             }
             if let toast = app.toast {

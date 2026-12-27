@@ -142,7 +142,13 @@ struct ArtImage: View {
 }
 
 enum ArtName {
-    static func unit(_ id: String) -> String { "unit_\(id)" }
+    /// 유닛 id → 장착한 스킨 id (AppState 가 저장할 때마다 맞춰 둔다)
+    nonisolated(unsafe) static var skins: [String: String] = [:]
+
+    /// 스킨을 장착했으면 스킨 그림
+    static func unit(_ id: String) -> String { skins[id].map { "unit_\($0)" } ?? "unit_\(id)" }
+    static func baseUnit(_ id: String) -> String { "unit_\(id)" }
+    static func skin(_ skinId: String) -> String { "unit_\(skinId)" }
     static func enemy(_ id: String) -> String { "enemy_\(id)" }
     static func upgrade(_ id: String) -> String { "upg_\(id)" }
 
@@ -277,6 +283,20 @@ extension ChapterParams {
 }
 
 extension SlotUpgradeParams {
+    var localizedName: String { Lang.pick(nameKo, nameEn) }
+}
+
+extension AchievementDef {
+    var localizedName: String { Lang.pick(nameKo, nameEn) }
+    var localizedDesc: String { Lang.pick(descKo, descEn) }
+}
+
+extension EventDef {
+    var localizedName: String { Lang.pick(nameKo, nameEn) }
+    var localizedDesc: String { Lang.pick(descKo, descEn) }
+}
+
+extension SkinDef {
     var localizedName: String { Lang.pick(nameKo, nameEn) }
 }
 

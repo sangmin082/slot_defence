@@ -28,6 +28,18 @@ struct ScreenshotMode {
         for kind in SlotUpgradeKind.allCases { save.slotLevels[kind.rawValue] = 4 }
         save.endlessBestWave = 37
         save.checkIn.claimed = 3
+        // 도감·스킨·업적 데모
+        for (index, enemy) in data.enemies.enumerated() where index % 5 != 4 {
+            save.codex.enemyKills[enemy.id] = 40 + index * 23
+        }
+        for unit in data.baseUnits { save.codex.unitBestGrade[unit.id] = 4 }
+        for id in ["dragon", "angel"] { save.codex.unitBestGrade[id] = 5 }
+        save.ownedSkins = ["sword_shadow", "archer_frost"]
+        save.totals.victories = 48
+        save.totals.spins = 760
+        save.totals.jackpots = 12
+        save.totals.goldGoblins = 9
+        save.totals.bestCombo = 64
         return save
     }
 
@@ -41,6 +53,7 @@ struct ScreenshotMode {
                 }
             }
         }
+        app.mutate { _ = $0.collectNewAchievements() }
         switch scene {
         case "stagemap":
             app.selectedChapter = 4
@@ -52,6 +65,15 @@ struct ScreenshotMode {
         case "checkin":
             app.demoCheckIn = true
             app.route = .lobby
+        case "event":
+            app.demoEventSheet = true
+            app.route = .lobby
+        case "codex", "codexenemies", "achievements":
+            app.demoCodexTab = ["codex": 0, "codexenemies": 1, "achievements": 2][scene]
+            app.route = .codex
+        case "skins":
+            app.demoUnitInfo = "sword"
+            app.route = .upgrade
         case "shop": app.route = .shop
         case "missions": app.route = .missions
         case "battle", "merge", "jackpot", "boss", "blessing", "fever":
