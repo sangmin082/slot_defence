@@ -67,13 +67,14 @@ extension Color {
 // MARK: - 글꼴 (Jua: 본문, Black Han Sans: 제목·숫자) — 없으면 시스템 둥근 글꼴
 
 extension Font {
+    // 일본어·중국어: 한글 글꼴에 한자·가나가 없으므로 시스템 둥근 글꼴(히라기노·PingFang 으로 이어짐)
     static func game(_ size: CGFloat) -> Font {
-        UIFont(name: "Jua-Regular", size: size) != nil ? .custom("Jua-Regular", size: size)
+        !Lang.usesSystemFont && UIFont(name: "Jua-Regular", size: size) != nil ? .custom("Jua-Regular", size: size)
             : .system(size: size, weight: .bold, design: .rounded)
     }
 
     static func display(_ size: CGFloat) -> Font {
-        UIFont(name: "BlackHanSans-Regular", size: size) != nil ? .custom("BlackHanSans-Regular", size: size)
+        !Lang.usesSystemFont && UIFont(name: "BlackHanSans-Regular", size: size) != nil ? .custom("BlackHanSans-Regular", size: size)
             : .system(size: size, weight: .black, design: .rounded)
     }
 }
@@ -266,12 +267,24 @@ struct IconButton: View {
 
 /// 한국어/영어 선택 (데이터 JSON 의 nameKo/nameEn)
 enum Lang {
-    static let isKorean: Bool = {
-        let code = Bundle.main.preferredLocalizations.first ?? "ko"
-        return code.hasPrefix("ko")
+    /// 앱이 고른 언어: ko, en, ja, zh-Hant
+    static let code: String = Bundle.main.preferredLocalizations.first ?? "ko"
+    static let isKorean = code.hasPrefix("ko")
+    static let usesSystemFont = code.hasPrefix("ja") || code.hasPrefix("zh")
+
+    /// 게임 데이터(JSON)의 일본어·중국어: 영어 문장 → 번역 (Resources/data_l10n.json)
+    private static let table: [String: String] = {
+        let key = code.hasPrefix("ja") ? "ja" : code.hasPrefix("zh") ? "zh-Hant" : ""
+        guard !key.isEmpty, let url = Bundle.main.url(forResource: "data_l10n", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let all = try? JSONDecoder().decode([String: [String: String]].self, from: data) else { return [:] }
+        return all[key] ?? [:]
     }()
 
-    static func pick(_ ko: String, _ en: String) -> String { isKorean ? ko : en }
+    static func pick(_ ko: String, _ en: String) -> String {
+        if isKorean { return ko }
+        return table[en] ?? en
+    }
 }
 
 extension UnitDef {

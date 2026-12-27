@@ -16,6 +16,8 @@
 	<array>
 		<string>ko</string>
 		<string>en</string>
+		<string>ja</string>
+		<string>zh-Hant</string>
 	</array>
 	<key>CFBundleName</key>
 	<string>$(PRODUCT_NAME)</string>

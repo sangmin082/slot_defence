@@ -55,7 +55,7 @@ jobs:
         run: |
           mkdir -p build/loc
           xcodebuild -exportLocalizations -project SlotDefense.xcodeproj -localizationPath build/loc \
-            -exportLanguage en -derivedDataPath build/dd-loc > build/loc/export.log 2>&1 || tail -40 build/loc/export.log
+            -exportLanguage en > build/loc/export.log 2>&1 || tail -40 build/loc/export.log
           cp SlotDefense/Resources/Localizable.xcstrings build/loc/ || true
           git diff --stat -- SlotDefense/Resources/Localizable.xcstrings || true
       - uses: actions/upload-artifact@v4
