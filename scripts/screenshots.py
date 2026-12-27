@@ -12,6 +12,12 @@ OUT = ROOT / "build" / "screenshots"
 BUNDLE = "com.slotdefense.game"
 SCENES = [("battle", 9), ("merge", 7), ("jackpot", 6), ("stagemap", 4), ("upgrade", 4), ("lobby", 4), ("boss", 7), ("shop", 4), ("missions", 4), ("unitinfo", 4), ("blessing", 6), ("fever", 6), ("checkin", 4), ("event", 4), ("codex", 4), ("codexenemies", 4), ("achievements", 4), ("skins", 4)]
 
+# docs/screenshots/store 와 같은 순서
+STORE_SCENES = ["battle", "event", "blessing", "merge", "fever", "codexenemies", "skins", "boss", "jackpot", "lobby"]
+# (AppleLanguages, AppleLocale, App Store Connect 언어 폴더)
+LANGS = [("en", "en_US", "en-US"), ("ja", "ja_JP", "ja"), ("zh-Hant", "zh_TW", "zh-Hant")]
+
+
 
 def sh(*args, check=True):
     return subprocess.run(args, check=check, capture_output=True, text=True).stdout
@@ -41,12 +47,18 @@ def main():
         path = OUT / f"{index}_{scene}.png"
         sh("xcrun", "simctl", "io", udid, "screenshot", str(path))
         print("찍음:", path.name)
-    # 영어 1장 (현지화 확인용)
+    # 다른 언어: 스토어 스크린샷 순서 그대로 (store_<언어>/01_battle.png …)
+    for lang, locale, folder in LANGS:
+        target = OUT / f"store_{folder}"
+        target.mkdir(parents=True, exist_ok=True)
+        for index, scene in enumerate(STORE_SCENES, start=1):
+            wait = dict(SCENES).get(scene, 5)
+            sh("xcrun", "simctl", "terminate", udid, BUNDLE, check=False)
+            sh("xcrun", "simctl", "launch", udid, BUNDLE, "-screenshot", scene, "-AppleLanguages", f"({lang})", "-AppleLocale", locale)
+            time.sleep(wait)
+            sh("xcrun", "simctl", "io", udid, "screenshot", str(target / f"{index:02d}_{scene}.png"))
+        print(f"{folder} 스토어 스크린샷 {len(STORE_SCENES)}장")
     sh("xcrun", "simctl", "terminate", udid, BUNDLE, check=False)
-    sh("xcrun", "simctl", "launch", udid, BUNDLE, "-screenshot", "lobby", "-AppleLanguages", "(en)", "-AppleLocale", "en_US")
-    time.sleep(4)
-    sh("xcrun", "simctl", "io", udid, "screenshot", str(OUT / "en_lobby.png"))
-    sh("xcrun", "simctl", "launch", udid, BUNDLE, "-screenshot", "battle", "-AppleLanguages", "(en)", "-AppleLocale", "en_US", check=False)
 
 
 if __name__ == "__main__":

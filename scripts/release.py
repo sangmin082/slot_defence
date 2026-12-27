@@ -36,15 +36,11 @@ LOCALES = {
         "name": STORE_NAME,
         "subtitle": '랜덤 디펜스 · 합성 · 운빨 전략',
         # 업데이트할 때마다 바꾼다 (첫 버전에는 쓰이지 않음)
-        "whatsNew": """1.0.1 업데이트
-- 주간 이벤트: 매주 월요일 바뀌는 특별 규칙에 도전하고 마일스톤 보석 받기
-- 새 신화 유닛: 폭풍 정령, 용기사
-- 새 몬스터: 흑기사, 도깨비불, 스카라브
-- 도감: 유닛·몬스터를 모아 보세요
-- 스킨 8종: 보석으로 유닛 모습 바꾸기
-- Game Center 업적 27종
-- 결과 공유 카드, 출석·이벤트 알림(설정에서 끌 수 있음)
-- 밸런스 개선""",
+        "whatsNew": """1.0.2 업데이트
+- iCloud 동기화: 같은 Apple 계정의 다른 기기에서도 진행 상황이 이어져요
+- 주간 이벤트 순위: 이번 주 최고 웨이브로 Game Center 순위 경쟁
+- 일본어·중국어(번체) 지원
+- 안정성 개선""",
         "promotionalText": '슬롯을 돌려 영웅을 소환하고 합성해 신화 등급까지! 축복 3택1, 피버 타임, 황금 고블린으로 매 판이 달라지는 랜덤 디펜스. 150스테이지·엔드리스·일일 도전을 오프라인에서!',
         "keywords": '랜덤디펜스,합성,디펜스,운빨,타워디펜스,슬롯,방치,전략,오프라인,합성디펜스,신화,엔드리스',
         "description": """돌려라, 소환하라, 합성하라!
@@ -82,6 +78,7 @@ LOCALES = {
 - 일일 도전: 매일 모두에게 같은 조건으로 주어지는 오늘의 도전, 점수 랭킹 경쟁
 - 일일 미션·출석 보상: 매일 미션을 깨고 출석해서 보석 받기
 - 도감·업적: 유닛과 몬스터를 모으고 Game Center 업적 27종 달성
+- iCloud 동기화: 기기를 바꿔도 진행 상황 그대로
 - 스킨: 보석으로 유닛의 모습을 바꿔 보세요
 
 ■ 꾸준히 강해지는 재미
@@ -102,15 +99,11 @@ LOCALES = {
     "en-US": {
         "name": 'Slot Defense: Merge & Spin',
         "subtitle": 'Random Defense · Merge · Luck',
-        "whatsNew": """Version 1.0.1
-- Weekly Events: new special rules every Monday with milestone gem rewards
-- New Mythic units: Storm Spirit and Dragoon
-- New monsters: Dark Knight, Wisp and Scarab
-- Codex: collect units and monsters
-- 8 skins: change your heroes' look with gems
-- 27 Game Center achievements
-- Share cards for your results, check-in and event notifications (can be turned off in Settings)
-- Balance improvements""",
+        "whatsNew": """Version 1.0.2
+- iCloud sync: continue your progress on any device with the same Apple Account
+- Weekly Event leaderboard: compete for the best wave each week on Game Center
+- Japanese and Traditional Chinese support
+- Stability improvements""",
         "promotionalText": 'Spin to summon heroes and merge your way to Mythic! Blessings, Fever Time and Golden Goblins make every run different. 150 stages, Endless and Daily modes — offline.',
         "keywords": 'random defense,merge,tower defense,td,luck,strategy,offline,idle,spin,fantasy,hero,mage,archer',
         "description": """Spin. Summon. Merge!
@@ -148,6 +141,7 @@ Spin the 3-reel magic slot and the symbols you land summon Swordsmen, Archers, M
 - Daily Challenge: the same date-based challenge for everyone, with a score leaderboard
 - Daily Missions & Check-in: clear missions and check in every day to earn gems
 - Codex & Achievements: collect units and monsters, earn 27 Game Center achievements
+- iCloud sync: keep your progress across devices
 - Skins: change your heroes' look with gems
 
 ■ GROW STRONGER
@@ -166,6 +160,11 @@ Note: Progress is stored only on your device, so deleting the app also deletes y
 Support: https://github.com/sangmin082/slot_defence/issues""",
     },
 }
+
+# 일본어·번체 중국어 스토어 문구 (scripts/store_l10n.json)
+for _locale, _text in json.loads((pathlib.Path(__file__).resolve().parent / "store_l10n.json").read_text()).items():
+    LOCALES[_locale] = {key: _text[key] for key in
+                        ("name", "subtitle", "whatsNew", "promotionalText", "keywords", "description")}
 
 REVIEW_NOTES = """No account or login is needed. The app works fully offline.
 
@@ -594,8 +593,9 @@ def media_set(localization_id, kind, type_key, type_value, child):
     return current["id"]
 
 
-def upload_screenshots(localization_id):
-    shots = sorted(STORE_SCREENSHOT_DIR.glob("*.png"))[:10]
+def upload_screenshots(localization_id, locale="ko"):
+    folder = STORE_SCREENSHOT_DIR if locale == "ko" else ROOT / "docs" / "screenshots" / f"store_{locale}"
+    shots = sorted(folder.glob("*.png"))[:10]
     if not shots:
         raise ApiError(f"{SCREENSHOT_DIR}에 스크린샷이 없습니다")
     set_id = media_set(localization_id, "appScreenshotSets", "screenshotDisplayType", "APP_IPHONE_67",
@@ -616,6 +616,26 @@ def report_media(localization_id):
                 for error in delivery.get("errors") or []:
                     print(f"::warning::{child} 처리 오류: {error}")
             print(f"{child}: {states}")
+
+
+IAP_NAMES = {
+    "en-US": {"name": "Remove Ads", "description": "Removes interstitial and banner ads"},
+    **{locale: text["iap"] for locale, text in
+       json.loads((pathlib.Path(__file__).resolve().parent / "store_l10n.json").read_text()).items()},
+}
+
+
+def set_iap_localizations(iap):
+    have = {loc["attributes"]["locale"] for loc in
+            call("GET", f"/v2/inAppPurchases/{iap}/inAppPurchaseLocalizations", {"limit": 50})["data"]}
+    for locale, text in IAP_NAMES.items():
+        if locale in have:
+            continue
+        call("POST", "/v1/inAppPurchaseLocalizations", body={"data": {
+            "type": "inAppPurchaseLocalizations",
+            "attributes": {"locale": locale, "name": text["name"][:30], "description": text["description"][:45]},
+            "relationships": {"inAppPurchaseV2": ref("inAppPurchases", iap)}}})
+        print(f"인앱결제 {locale} 이름을 추가했습니다")
 
 
 def submit_iap(iap):
@@ -701,6 +721,7 @@ def main():
     iaps = step("인앱결제 찾기", lambda: find_iaps(app_id, args.bundle_id)) or []
     for spec, iap in iaps:
         step(f"인앱결제 심사 메모·스크린샷({spec['name']})", lambda spec=spec, iap=iap: set_iap_review(spec, iap))
+        step(f"인앱결제 이름(언어별, {spec['name']})", lambda iap=iap: set_iap_localizations(iap))
 
     localizations = {}
     if version:
@@ -713,6 +734,11 @@ def main():
         step("Game Center(이 버전)", lambda: enable_game_center(version_id))
         if localizations.get("ko") and not args.no_screenshots:
             step("스크린샷(6.9형)", lambda: upload_screenshots(localizations["ko"]))
+            # 언어별 스크린샷이 있으면 올린다 (없는 언어는 한국어 스크린샷이 쓰인다)
+            for locale, loc_id in localizations.items():
+                folder = ROOT / "docs" / "screenshots" / f"store_{locale}"
+                if locale != "ko" and loc_id and folder.exists():
+                    step(f"스크린샷({locale})", lambda loc_id=loc_id, locale=locale: upload_screenshots(loc_id, locale))
         if localizations.get("ko"):
             step("스크린샷 처리 상태", lambda: report_media(localizations["ko"]))
         if args.submit:

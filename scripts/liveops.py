@@ -25,6 +25,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "SlotDefenseCore/Sources/SlotDefenseCore/Resources/Data"
 BADGES = ROOT / "docs/achievements"
 EVENT_ART = ROOT / "docs/app_event"
+STORE_L10N = json.loads((ROOT / "scripts/store_l10n.json").read_text())
+DATA_L10N = json.loads((ROOT / "SlotDefense/Resources/data_l10n.json").read_text())
 
 done, failed = [], []
 
@@ -100,7 +102,11 @@ def ensure_achievement(detail_id, bundle_id, spec, existing):
     have = call("GET", f"/v1/gameCenterAchievements/{achievement['id']}/localizations", {"limit": 10})["data"]
     have_locales = {item["attributes"]["locale"]: item for item in have}
     badge = BADGES / f"{spec['id']}.png"
-    for locale, name, desc in (("ko", spec["nameKo"], spec["descKo"]), ("en-US", spec["nameEn"], spec["descEn"])):
+    texts = [("ko", spec["nameKo"], spec["descKo"]), ("en-US", spec["nameEn"], spec["descEn"])]
+    for locale in ("ja", "zh-Hant"):
+        table = DATA_L10N.get(locale, {})
+        texts.append((locale, table.get(spec["nameEn"], spec["nameEn"]), table.get(spec["descEn"], spec["descEn"])))
+    for locale, name, desc in texts:
         localization = have_locales.get(locale)
         if localization is None:
             localization = call("POST", "/v1/gameCenterAchievementLocalizations", body={"data": {
@@ -150,8 +156,67 @@ EVENT = {
     "texts": {
         "ko": ("주간 이벤트", "매주 바뀌는 특별 규칙으로 도전하세요", "궁수 주간, 질주 주간, 축복 주간… 매주 월요일 새 규칙! 웨이브를 돌파하고 마일스톤 보석을 받아 가세요."),
         "en-US": ("Weekly Events", "New special rules every week", "Archer Week, Speed Week, Blessing Week… new rules every Monday. Push through waves for milestone gem rewards."),
+        **{locale: (text["app_event"]["name"], text["app_event"]["short"], text["app_event"]["long"])
+           for locale, text in STORE_L10N.items()},
     },
 }
+
+
+# ---------------------------------------------------------------- 리더보드
+
+LEADERBOARDS = [
+    {"suffix": ".endless_wave", "ref": "Endless best wave", "key": "endless_wave",
+     "ko": "무한 모드 최고 웨이브", "en": "Endless: Best Wave"},
+    {"suffix": ".daily_wave", "ref": "Daily challenge wave", "key": "daily_wave",
+     "ko": "데일리 챌린지 웨이브", "en": "Daily Challenge Wave"},
+    # 주간 이벤트: 매주 월요일 0시(한국 시간 = 일요일 15시 UTC)에 새로 시작하는 반복 리더보드
+    {"suffix": ".event_wave", "ref": "Weekly event wave", "key": "event_wave", "weekly": True,
+     "ko": "주간 이벤트 최고 웨이브", "en": "Weekly Event: Best Wave"},
+]
+
+
+def weekly_start():
+    """다음 월요일 0시 KST (= 일요일 15:00 UTC)"""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    days = (6 - now.weekday()) % 7
+    start = (now + datetime.timedelta(days=days)).replace(hour=15, minute=0, second=0, microsecond=0)
+    if start <= now:
+        start += datetime.timedelta(days=7)
+    return start.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def ensure_leaderboards(app_id, bundle_id):
+    detail = game_center_detail(app_id)
+    existing = {b["attributes"].get("vendorIdentifier"): b for b in
+                call("GET", f"/v1/gameCenterDetails/{detail['id']}/gameCenterLeaderboards", {"limit": 50})["data"]}
+    for spec in LEADERBOARDS:
+        vendor = bundle_id + spec["suffix"]
+        board = existing.get(vendor)
+        if board is None:
+            attributes = {"referenceName": spec["ref"], "vendorIdentifier": vendor,
+                          "defaultFormatter": "INTEGER", "submissionType": "BEST_SCORE", "scoreSortType": "DESC"}
+            if spec.get("weekly"):
+                attributes.update({"recurrenceStartDate": weekly_start(), "recurrenceDuration": "P7D",
+                                   "recurrenceRule": "FREQ=WEEKLY;INTERVAL=1"})
+            board = call("POST", "/v1/gameCenterLeaderboards", body={"data": {
+                "type": "gameCenterLeaderboards", "attributes": attributes,
+                "relationships": {"gameCenterDetail": ref("gameCenterDetails", detail["id"])}}})["data"]
+            print(f"리더보드 {vendor} 를 만들었습니다")
+        have = {loc["attributes"]["locale"] for loc in
+                call("GET", f"/v1/gameCenterLeaderboards/{board['id']}/localizations", {"limit": 10})["data"]}
+        names = {"ko": spec["ko"], "en-US": spec["en"],
+                 **{locale: text["leaderboards"][spec["key"]] for locale, text in STORE_L10N.items()}}
+        for locale, name in names.items():
+            if locale in have:
+                continue
+            call("POST", "/v1/gameCenterLeaderboardLocalizations", body={"data": {
+                "type": "gameCenterLeaderboardLocalizations",
+                "attributes": {"locale": locale, "name": name[:30]},
+                "relationships": {"gameCenterLeaderboard": ref("gameCenterLeaderboards", board["id"])}}})
+        step_note.append(vendor)
+
+
+step_note = []
 
 
 def next_monday(today):
@@ -166,10 +231,15 @@ def territories():
 def ensure_event(app_id, weeks):
     events = call("GET", f"/v1/apps/{app_id}/appEvents", {"limit": 50})["data"]
     for event in events:
-        if event["attributes"].get("referenceName") == EVENT["reference"] and \
-                event["attributes"].get("eventState") in ("DRAFT", "READY_FOR_REVIEW", "REJECTED"):
+        if event["attributes"].get("referenceName") != EVENT["reference"]:
+            continue
+        state = event["attributes"].get("eventState")
+        if state in ("DRAFT", "READY_FOR_REVIEW", "REJECTED"):
             print("앱 내 이벤트 초안이 이미 있습니다 — 그림·문구만 확인합니다")
             return event
+        if state not in ("PAST", "ARCHIVED"):
+            print(f"앱 내 이벤트가 이미 제출·게시됐습니다 ({state}) — 새로 만들지 않습니다")
+            return None
     # 이벤트는 심사(보통 하루~이틀)를 거쳐야 하므로 다다음 월요일에 시작, 일주일 전부터 노출
     start = next_monday(datetime.date.today()) + datetime.timedelta(days=7)
     end = start + datetime.timedelta(days=min(31, weeks * 7) - 1)
@@ -230,6 +300,7 @@ def main():
         raise SystemExit("::error::App Store Connect에 앱이 없습니다")
     app_id = app["id"]
     if not args.no_achievements:
+        step("리더보드(언어별 이름, 주간 이벤트 반복)", lambda: ensure_leaderboards(app_id, args.bundle_id))
         ensure_achievements(app_id, args.bundle_id)
     if not args.no_event:
         event = step("앱 내 이벤트 초안", lambda: ensure_event(app_id, args.weeks))
