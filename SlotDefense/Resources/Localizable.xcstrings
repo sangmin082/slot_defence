@@ -8,6 +8,40 @@
             "state": "translated",
             "value": " +%lld more"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " ほか%lld個"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " 等 %lld 個"
+          }
+        }
+      }
+    },
+    "%@ · %@": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ · %2$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
         }
       }
     },
@@ -17,6 +51,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ attack +%lld%%"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 攻撃力 +%lld%%"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 攻擊力 +%lld%%"
           }
         }
       }
@@ -28,6 +74,18 @@
             "state": "translated",
             "value": "View %@ stats"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ のステータス"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看 %@ 能力值"
+          }
         }
       }
     },
@@ -37,6 +95,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "From %@ · %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@以上 · %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 品階起 · %@"
           }
         }
       }
@@ -48,6 +118,34 @@
             "state": "translated",
             "value": "%@/s"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@回/秒"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 次/秒"
+          }
+        }
+      }
+    },
+    "%lld": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
         }
       }
     },
@@ -57,6 +155,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld COMBO"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld コンボ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 連擊"
+          }
+        }
+      }
+    },
+    "%lld-%lld": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld-%2$lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld-%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld-%lld"
+          }
+        }
+      }
+    },
+    "%lld/%lld": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld/%2$lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld"
           }
         }
       }
@@ -68,6 +222,18 @@
             "state": "translated",
             "value": "%lldh left"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残り%lld時間"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩 %lld 小時"
+          }
         }
       }
     },
@@ -77,6 +243,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "wave %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウェーブ%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 波"
           }
         }
       }
@@ -88,6 +266,18 @@
             "state": "translated",
             "value": "Clear wave %lld"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウェーブ%lld突破"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "突破第 %lld 波"
+          }
         }
       }
     },
@@ -97,6 +287,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Day %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld日目"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 天"
           }
         }
       }
@@ -108,6 +310,18 @@
             "state": "translated",
             "value": "%lldd left"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残り%lld日"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩 %lld 天"
+          }
         }
       }
     },
@@ -118,15 +332,49 @@
             "state": "translated",
             "value": "%lld left"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld回"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 次"
+          }
         }
       }
     },
-    "15번 안에 3개 일치가 안 나오면 다음 스핀은 3개 일치 확정! 게이지를 확인하세요.": {
+    "+%lld": {
       "localizations": {
-        "en": {
+        "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "No triple in 15 spins? The next spin is a guaranteed triple! Watch the gauge."
+            "value": "+%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld"
+          }
+        }
+      }
+    },
+    "+%lld%%": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld%%"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld%%"
           }
         }
       }
@@ -138,6 +386,18 @@
             "state": "translated",
             "value": "Triple! 3 matching symbols summon a higher-grade unit"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3つそろい！同じシンボル3つで1つ上のグレードのユニットが出るよ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "三個相同！3 個相同符號會召喚高一階的單位"
+          }
         }
       }
     },
@@ -147,6 +407,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Triple! Rare unit summoned"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3つそろい！レアユニット召喚"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "三個相同！召喚稀有單位"
+          }
+        }
+      }
+    },
+    "15번 안에 3개 일치가 안 나오면 다음 스핀은 3개 일치 확정! 게이지를 확인하세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No triple in 15 spins? The next spin is a guaranteed triple! Watch the gauge."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15回以内に3つそろいが出なければ、次のスピンは3つそろい確定！ゲージをチェックしよう。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15 次內沒轉出三個相同，下次必定三個相同！記得看量表。"
           }
         }
       }
@@ -158,6 +452,18 @@
             "state": "translated",
             "value": "777 Jackpot! Mythic summon!"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "777大当たり！ミシック召喚！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "777 大獎！神話召喚！"
+          }
         }
       }
     },
@@ -168,12 +474,36 @@
             "state": "translated",
             "value": "Find Slot Defense on the App Store!"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Storeで「スロットディフェンス」を検索！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "到 App Store 搜尋轉輪塔防！"
+          }
         }
       }
     },
     "FEVER!": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FEVER!"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FEVER!"
+          }
+        },
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
             "value": "FEVER!"
@@ -188,6 +518,18 @@
             "state": "translated",
             "value": "Game Center Ranking"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game Centerランキング"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game Center 排行"
+          }
         }
       }
     },
@@ -197,6 +539,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Game Center Achievements"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game Center実績を見る"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看 Game Center 成就"
+          }
+        }
+      }
+    },
+    "HOLD": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HOLD"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HOLD"
+          }
+        }
+      }
+    },
+    "HOLD SPIN": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HOLD SPIN"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HOLD SPIN"
           }
         }
       }
@@ -208,6 +594,18 @@
             "state": "translated",
             "value": "HOLD unlocks from Chapter 2"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HOLDはチャプター2から使えるよ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HOLD 從第 2 章開始可用"
+          }
         }
       }
     },
@@ -217,6 +615,164 @@
           "stringUnit": {
             "state": "translated",
             "value": "HOLD unlocked! Lock one reel and respin the rest (1.5x cost)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HOLD解放！リールを1つ固定して、残りだけ回し直せるよ（コスト1.5倍）。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HOLD 解鎖！可固定一個轉軸，只重轉其他的（費用 1.5 倍）。"
+          }
+        }
+      }
+    },
+    "iCloud 동기화 꺼짐 (기기 설정에서 iCloud 로그인)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud sync off (sign in to iCloud in Settings)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud同期オフ（端末の設定でiCloudにサインイン）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 同步已關閉（請在裝置設定登入 iCloud）"
+          }
+        }
+      }
+    },
+    "iCloud 동기화 켜짐": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud sync on"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud同期オン"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 同步已開啟"
+          }
+        }
+      }
+    },
+    "iCloud 에서 진행 상황을 가져왔어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progress loaded from iCloud"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloudから進行状況を読み込みました"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已從 iCloud 取回進度"
+          }
+        }
+      }
+    },
+    "Lv.%lld": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lv.%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lv.%lld"
+          }
+        }
+      }
+    },
+    "MAX": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MAX"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MAX"
+          }
+        }
+      }
+    },
+    "OFF": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OFF"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OFF"
+          }
+        }
+      }
+    },
+    "ON": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ON"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ON"
+          }
+        }
+      }
+    },
+    "SPIN": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SPIN"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轉動"
           }
         }
       }
@@ -228,15 +784,49 @@
             "state": "translated",
             "value": "Tap SPIN to summon units!"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SPINをタップしてユニットを召喚しよう！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按下轉動來召喚單位！"
+          }
         }
       }
     },
-    "▶ 플레이": {
+    "x1": {
       "localizations": {
-        "en": {
+        "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "▶ Play"
+            "value": "x1"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "x1"
+          }
+        }
+      }
+    },
+    "x2": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "x2"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "x2"
           }
         }
       }
@@ -248,6 +838,18 @@
             "state": "translated",
             "value": "Upgrade"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "強化"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "強化"
+          }
         }
       }
     },
@@ -257,6 +859,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Upgrade Lv.%lld · Attack +%lld%% · Speed +%lld%%"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "強化Lv.%lld適用中 · 攻撃力 +%lld%% · 攻速 +%lld%%"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "強化 Lv.%lld 生效中 · 攻擊力 +%lld%% · 攻速 +%lld%%"
           }
         }
       }
@@ -268,6 +882,18 @@
             "state": "translated",
             "value": "Go Upgrade"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "強化する"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前往強化"
+          }
         }
       }
     },
@@ -277,6 +903,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Same unit %lld/3 · Drag onto one to merge"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同じユニット %lld/3 · ドラッグで重ねて合成"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相同單位 %lld/3 · 拖曳疊上即可合成"
           }
         }
       }
@@ -288,6 +926,18 @@
             "state": "translated",
             "value": "Need 3 of the same unit"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同じユニットが3体必要です"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要 3 個相同單位"
+          }
         }
       }
     },
@@ -297,6 +947,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Collect 3 of the same unit and grade. Keep SPINning!"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同じユニット・同じグレードを3体集めよう。どんどんSPIN！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "集齊 3 個同單位、同品階吧，繼續轉動！"
           }
         }
       }
@@ -308,6 +970,18 @@
             "state": "translated",
             "value": "Field 3+ of the same unit for a squad bonus! Fill the flame gauge by defeating enemies to trigger Fever time!"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同じユニットを3体以上そろえると編成ボーナス！敵を倒して炎ゲージをためるとフィーバータイム！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同種單位 3 隻以上有組合加成！擊敗敵人集滿火焰量表就進入狂熱時間！"
+          }
         }
       }
     },
@@ -317,6 +991,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Privacy Options (Ad Consent)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プライバシー設定（広告の同意）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隱私選項（廣告同意）"
           }
         }
       }
@@ -328,6 +1014,18 @@
             "state": "translated",
             "value": "Privacy Policy"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プライバシーポリシー"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隱私權政策"
+          }
         }
       }
     },
@@ -337,6 +1035,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "See Results"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "結果を見る"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看結果"
           }
         }
       }
@@ -348,6 +1058,18 @@
             "state": "translated",
             "value": "Resume"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "つづける"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繼續"
+          }
         }
       }
     },
@@ -357,6 +1079,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gold %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゴールド %lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "金幣 %lld"
           }
         }
       }
@@ -368,6 +1102,18 @@
             "state": "translated",
             "value": "Gold jackpot! +%lld"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゴールド大当たり！+%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "金幣大獎！+%lld"
+          }
         }
       }
     },
@@ -377,6 +1123,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not enough Gold"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゴールドが足りません"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "金幣不足"
           }
         }
       }
@@ -388,6 +1146,18 @@
             "state": "translated",
             "value": "Atk speed"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "攻撃速度"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "攻擊速度"
+          }
         }
       }
     },
@@ -397,6 +1167,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Attack"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "攻撃力"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "攻擊力"
           }
         }
       }
@@ -408,6 +1190,18 @@
             "state": "translated",
             "value": "ATK +%lld%% · ATK SPD +%lld%%"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "攻撃力 +%lld%% · 攻速 +%lld%%"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "攻擊力 +%lld%% · 攻速 +%lld%%"
+          }
         }
       }
     },
@@ -417,6 +1211,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Watch ad for +1"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告を見てもう1回"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看廣告再 +1 次"
           }
         }
       }
@@ -428,6 +1234,18 @@
             "state": "translated",
             "value": "Watch Ad for 2x Gems"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告を見て宝石2倍"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看廣告寶石 2 倍"
+          }
         }
       }
     },
@@ -437,6 +1255,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Watch Ad to Revive"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告を見て復活"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看廣告復活"
           }
         }
       }
@@ -448,6 +1278,18 @@
             "state": "translated",
             "value": "Watch Ad"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告を見る"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看廣告"
+          }
         }
       }
     },
@@ -457,6 +1299,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove Ads"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告削除"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除廣告"
           }
         }
       }
@@ -468,6 +1322,18 @@
             "state": "translated",
             "value": "Preparing ad…"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告を準備中…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "廣告準備中…"
+          }
         }
       }
     },
@@ -477,6 +1343,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ads removed. Thank you!"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告を削除しました。ありがとうございます！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "廣告已移除，感謝支持！"
           }
         }
       }
@@ -488,6 +1366,18 @@
             "state": "translated",
             "value": "Watch an ad for %lld Gems · %lld left today"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告を見て宝石%lld個ゲット · 今日はあと%lld回"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看廣告領 %lld 顆寶石 · 今天剩 %lld 次"
+          }
         }
       }
     },
@@ -497,6 +1387,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Watch an ad to revive: clear 30 enemies and get 100 Gold (once per stage)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告を見て復活すると、敵30体を消して100ゴールドもらえるよ（1ステージ1回）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看廣告復活可清除 30 個敵人並獲得 100 金幣（每關 1 次）"
           }
         }
       }
@@ -508,6 +1410,18 @@
             "state": "translated",
             "value": "Loading ad. Please try again in a moment."
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告を読み込み中です。しばらくしてからもう一度お試しください。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "廣告載入中，請稍後再試。"
+          }
         }
       }
     },
@@ -517,6 +1431,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Area + slow"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "範囲＋スロウ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "範圍 + 緩速"
           }
         }
       }
@@ -528,6 +1454,18 @@
             "state": "translated",
             "value": "Area attack · radius %lld"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "範囲攻撃 · 半径%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "範圍攻擊 · 半徑 %lld"
+          }
         }
       }
     },
@@ -537,6 +1475,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Splash magic · 2x vs shields"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "範囲魔法 · シールドに2倍"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "範圍魔法 · 對護盾 2 倍"
           }
         }
       }
@@ -548,6 +1498,18 @@
             "state": "translated",
             "value": "Area mage"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "範囲メイジ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "範圍法師"
+          }
         }
       }
     },
@@ -557,6 +1519,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Splash blast + slow"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "範囲爆発＋移動速度ダウン"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "範圍爆炸 + 移動緩速"
           }
         }
       }
@@ -568,6 +1542,18 @@
             "state": "translated",
             "value": "Buy"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購買"
+          }
         }
       }
     },
@@ -577,6 +1563,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buy %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購買 %@"
           }
         }
       }
@@ -588,6 +1586,18 @@
             "state": "translated",
             "value": "Restore Purchases"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入を復元"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢復購買"
+          }
         }
       }
     },
@@ -597,6 +1607,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waiting for purchase approval."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入の承認を待っています。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在等待購買核准。"
           }
         }
       }
@@ -608,6 +1630,18 @@
             "state": "translated",
             "value": "Purchased"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入済み"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已購買"
+          }
         }
       }
     },
@@ -617,6 +1651,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Purchases restored."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入を復元しました。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已恢復購買。"
           }
         }
       }
@@ -628,6 +1674,18 @@
             "state": "translated",
             "value": "Couldn't verify the purchase."
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入を確認できませんでした。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法確認購買。"
+          }
         }
       }
     },
@@ -637,6 +1695,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Purchase failed. Please try again."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入に失敗しました。もう一度お試しください。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購買失敗，請再試一次。"
           }
         }
       }
@@ -648,6 +1718,18 @@
             "state": "translated",
             "value": "Melee damage"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "近接アタッカー"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "近戰輸出"
+          }
         }
       }
     },
@@ -657,6 +1739,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Share My Record"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記録を自慢する"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "炫耀戰績"
           }
         }
       }
@@ -668,6 +1762,18 @@
             "state": "translated",
             "value": "Default"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デフォルト"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "預設"
+          }
         }
       }
     },
@@ -677,6 +1783,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Basics: Spin to summon, merge 3 of a kind"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本：スピンで召喚して3体を合成しよう"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本：轉動召喚，3 個合成"
           }
         }
       }
@@ -688,6 +1806,18 @@
             "state": "translated",
             "value": "Stun Shell"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "気絶弾"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暈眩彈"
+          }
         }
       }
     },
@@ -697,6 +1827,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stun Shell: stuns hit enemies for %@s (not bosses)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "気絶弾：当たった敵を%@秒気絶（ボス除く）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暈眩彈：被擊中的敵人暈眩 %@ 秒（首領除外）"
           }
         }
       }
@@ -708,6 +1850,18 @@
             "state": "translated",
             "value": "Back tomorrow"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "また明日"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "明天再來"
+          }
         }
       }
     },
@@ -717,6 +1871,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Try Again"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再挑戦"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再次挑戰"
           }
         }
       }
@@ -728,6 +1894,18 @@
             "state": "translated",
             "value": "Play Again"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "もう一度"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再玩一次"
+          }
         }
       }
     },
@@ -737,6 +1915,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Next Stage %lld-%lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次のステージ %lld-%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一關 %lld-%lld"
           }
         }
       }
@@ -748,6 +1938,18 @@
             "state": "translated",
             "value": "Single melee · High DPS · Can't hit flying"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "単体近接 · 高DPS · 飛行の敵は攻撃不可"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "單體近戰 · 高 DPS · 無法攻擊飛行敵人"
+          }
         }
       }
     },
@@ -757,6 +1959,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Single ranged · Long range · Fast attacks"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "単体遠距離 · 長射程 · 攻速が速い"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "單體遠程 · 射程長 · 攻速快"
           }
         }
       }
@@ -768,6 +1982,18 @@
             "state": "translated",
             "value": "Close"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "閉じる"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關閉"
+          }
         }
       }
     },
@@ -777,6 +2003,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Earned %lld / %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "達成 %lld / %lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "達成 %lld / %lld"
           }
         }
       }
@@ -788,6 +2026,18 @@
             "state": "translated",
             "value": "Big Blast"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大爆発"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大爆炸"
+          }
         }
       }
     },
@@ -797,6 +2047,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Big Blast: splash radius +%lld%%"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大爆発：範囲半径 +%lld%%"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大爆炸：範圍半徑 +%lld%%"
           }
         }
       }
@@ -808,6 +2070,18 @@
             "state": "translated",
             "value": "Daily"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デイリー"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每日"
+          }
         }
       }
     },
@@ -817,6 +2091,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Daily Challenge"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デイリーチャレンジ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每日挑戰"
           }
         }
       }
@@ -828,6 +2114,18 @@
             "state": "translated",
             "value": "Daily Challenge Over"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デイリーチャレンジ終了"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每日挑戰結束"
+          }
         }
       }
     },
@@ -837,6 +2135,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Codex"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "図鑑"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "圖鑑"
           }
         }
       }
@@ -848,6 +2158,18 @@
             "state": "translated",
             "value": "Play"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "挑戦する"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "挑戰"
+          }
         }
       }
     },
@@ -857,6 +2179,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spin · Merge · Defend!"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回して · 合成して · 守り抜け！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轉動 · 合成 · 守住！"
           }
         }
       }
@@ -868,6 +2202,18 @@
             "state": "translated",
             "value": "Back"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "戻る"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "返回"
+          }
         }
       }
     },
@@ -877,6 +2223,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "To Lobby"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ロビーへ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回大廳"
           }
         }
       }
@@ -888,6 +2246,18 @@
             "state": "translated",
             "value": "Hold reel %lld"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リール%lld固定"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "固定轉軸 %lld"
+          }
         }
       }
     },
@@ -897,6 +2267,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Slows targets by %lld%% (%@s)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当たった敵の移動速度 -%lld%%（%@秒）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "被擊中的敵人移動速度 -%lld%%（%@ 秒）"
           }
         }
       }
@@ -908,6 +2290,18 @@
             "state": "translated",
             "value": "Visit daily for gems. Big reward on day 7!"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毎日ログインで宝石ゲット。7日目は豪華報酬！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每天登入就送寶石，第 7 天有大獎勵！"
+          }
         }
       }
     },
@@ -917,6 +2311,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "3 new missions every day at midnight"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毎日0時に新しいミッションが3つ登場"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每天午夜推出 3 個新任務"
           }
         }
       }
@@ -928,6 +2334,18 @@
             "state": "translated",
             "value": "All units attack speed +%lld%%"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全ユニット攻撃速度 +%lld%%"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有單位攻擊速度 +%lld%%"
+          }
         }
       }
     },
@@ -937,6 +2355,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "All units attack +%lld%%"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全ユニット攻撃力 +%lld%%"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有單位攻擊力 +%lld%%"
           }
         }
       }
@@ -948,6 +2378,18 @@
             "state": "translated",
             "value": "All units range +%lld%%"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全ユニット射程 +%lld%%"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有單位射程 +%lld%%"
+          }
         }
       }
     },
@@ -957,6 +2399,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Monsters"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "モンスター"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "怪物"
           }
         }
       }
@@ -968,6 +2422,18 @@
             "state": "translated",
             "value": "Free"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免費"
+          }
         }
       }
     },
@@ -977,6 +2443,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Free Gems"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料宝石"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免費寶石"
           }
         }
       }
@@ -988,6 +2466,18 @@
             "state": "translated",
             "value": "Free Spin"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料スピン"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免費轉動"
+          }
         }
       }
     },
@@ -997,6 +2487,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "No free spins left"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料スピンを使い切りました"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免費轉動已用完"
           }
         }
       }
@@ -1008,6 +2510,18 @@
             "state": "translated",
             "value": "Endless"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エンドレス"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無盡模式"
+          }
         }
       }
     },
@@ -1017,6 +2531,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Endless Over"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エンドレス終了"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無盡模式結束"
           }
         }
       }
@@ -1028,6 +2554,18 @@
             "state": "translated",
             "value": "Endless unlocked!"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エンドレス解放！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無盡模式解鎖！"
+          }
         }
       }
     },
@@ -1037,6 +2575,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Support & Help"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お問い合わせ・ヘルプ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "聯絡・說明"
           }
         }
       }
@@ -1048,6 +2598,18 @@
             "state": "translated",
             "value": "Missions"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ミッション"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任務"
+          }
         }
       }
     },
@@ -1057,6 +2619,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not summoned"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未召喚"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未召喚"
           }
         }
       }
@@ -1068,6 +2642,18 @@
             "state": "translated",
             "value": "Drag a glowing unit onto a matching one to merge!"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光っているユニットを同じユニットに重ねて合成！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把發光的單位拖到相同單位上就能合成！"
+          }
         }
       }
     },
@@ -1077,6 +2663,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claim +%lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "受け取る +%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "領取 +%lld"
           }
         }
       }
@@ -1088,6 +2686,18 @@
             "state": "translated",
             "value": "Blessings"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "獲得した祝福"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已獲祝福"
+          }
         }
       }
     },
@@ -1097,6 +2707,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Found %lld / %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "発見 %lld / %lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "發現 %lld / %lld"
           }
         }
       }
@@ -1108,6 +2730,18 @@
             "state": "translated",
             "value": "Shielded enemies! Mage and Bomber splash deals 2x to shields."
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シールドの敵が登場！メイジ・ボマーの範囲攻撃はシールドに2倍ダメージ。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "護盾敵人出現！法師與炸彈兵的範圍攻擊對護盾造成 2 倍傷害。"
+          }
         }
       }
     },
@@ -1117,6 +2751,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your defense has fallen!"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "防衛ラインが突破された！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "防線被突破了！"
           }
         }
       }
@@ -1128,6 +2774,18 @@
             "state": "translated",
             "value": "Shield"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "盾"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "護盾"
+          }
         }
       }
     },
@@ -1137,6 +2795,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Music"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BGM"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "背景音樂"
           }
         }
       }
@@ -1148,6 +2818,18 @@
             "state": "translated",
             "value": "Speed"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "倍速"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "倍速"
+          }
         }
       }
     },
@@ -1158,15 +2840,39 @@
             "state": "translated",
             "value": "Version %@ (%@)"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン %@ (%@)"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本 %@ (%@)"
+          }
         }
       }
     },
-    "별·보석·강화가 모두 사라지고 되돌릴 수 없어요. 광고 제거 구매는 유지돼요.": {
+    "별·보석·강화가 모두 사라지고 되돌릴 수 없어요. iCloud 로 연결된 다른 기기의 기록도 함께 지워져요. 광고 제거 구매는 유지돼요.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "All stars, Gems and upgrades will be lost and can't be recovered. Your Remove Ads purchase is kept."
+            "value": "All stars, gems and upgrades will be erased and can't be restored. Progress on your other iCloud devices is erased too. Your Remove Ads purchase is kept."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "星・宝石・強化がすべて消え、元に戻せません。iCloudでつながった他の端末の記録も一緒に消えます。広告削除の購入はそのまま残ります。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "星星、寶石、強化將全部清除且無法復原。透過 iCloud 連結的其他裝置紀錄也會一併刪除。「移除廣告」購買會保留。"
           }
         }
       }
@@ -1178,6 +2884,18 @@
             "state": "translated",
             "value": "Treasure"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お宝"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寶藏"
+          }
         }
       }
     },
@@ -1187,6 +2905,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld rewards"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "報酬%lld個"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "獎勵 %lld 個"
           }
         }
       }
@@ -1198,6 +2928,18 @@
             "state": "translated",
             "value": "Gems +%lld"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宝石 +%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寶石 +%lld"
+          }
         }
       }
     },
@@ -1207,6 +2949,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gems aren't sold. Earn them only by playing and from ad rewards."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宝石は販売していません。プレイと広告報酬でのみ手に入ります。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寶石不販售，只能透過遊玩與廣告獎勵取得。"
           }
         }
       }
@@ -1218,6 +2972,18 @@
             "state": "translated",
             "value": "Not enough gems"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宝石が足りません"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寶石不足"
+          }
         }
       }
     },
@@ -1227,6 +2993,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Boss"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ボス"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "首領"
           }
         }
       }
@@ -1238,6 +3016,18 @@
             "state": "translated",
             "value": "Boss incoming!"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ボス出現！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "首領來襲！"
+          }
         }
       }
     },
@@ -1247,6 +3037,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "No purchases to restore."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復元できる購入履歴がありません。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有可恢復的購買紀錄。"
           }
         }
       }
@@ -1258,6 +3060,18 @@
             "state": "translated",
             "value": "Revived! 30 enemies cleared + 100 Gold"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復活！敵30体を撃破＋100ゴールド"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復活！清除 30 個敵人 + 100 金幣"
+          }
         }
       }
     },
@@ -1267,6 +3081,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Splits"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分裂"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分裂"
           }
         }
       }
@@ -1278,6 +3104,18 @@
             "state": "translated",
             "value": "Splitting enemies! They break into smaller ones when defeated."
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分裂する敵が登場！倒すと小さな敵に分かれるよ。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分裂敵人出現！擊敗後會分成好幾隻小敵人。"
+          }
         }
       }
     },
@@ -1287,6 +3125,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Flying"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "飛行"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "飛行"
           }
         }
       }
@@ -1298,6 +3148,18 @@
             "state": "translated",
             "value": "Flying enemies! Swordsmen can't hit air targets."
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "飛行する敵が登場！剣士は空の敵を攻撃できないよ。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "飛行敵人出現！劍士無法攻擊空中的敵人。"
+          }
         }
       }
     },
@@ -1307,6 +3169,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fast"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高速"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速"
           }
         }
       }
@@ -1318,6 +3192,18 @@
             "state": "translated",
             "value": "Range"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "射程"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "射程"
+          }
         }
       }
     },
@@ -1327,6 +3213,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shop"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ショップ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "商店"
           }
         }
       }
@@ -1338,6 +3236,18 @@
             "state": "translated",
             "value": "New: HOLD — lock one reel and respin"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新要素：HOLD — リールを1つ固定して回し直し"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新要素：HOLD — 固定一個轉軸再重轉"
+          }
         }
       }
     },
@@ -1347,6 +3257,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "New: Shielded enemies — splash is effective"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新要素：シールドの敵 — 範囲攻撃が有効"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新要素：護盾敵人 — 範圍攻擊很有效"
           }
         }
       }
@@ -1358,6 +3280,18 @@
             "state": "translated",
             "value": "New: Splitting enemies — split when defeated"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新要素：分裂する敵 — 倒すと分かれる"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新要素：分裂敵人 — 擊敗後會分裂"
+          }
         }
       }
     },
@@ -1367,6 +3301,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "New: Flying enemies — Swordsmen can't hit them"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新要素：飛行する敵 — 剣士は攻撃不可"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新要素：飛行敵人 — 劍士無法攻擊"
           }
         }
       }
@@ -1378,6 +3324,18 @@
             "state": "translated",
             "value": "New: Symbol curse — some symbols get sealed"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新要素：シンボルの呪い — 一部のシンボルが封印"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新要素：符號詛咒 — 部分符號會被封印"
+          }
         }
       }
     },
@@ -1387,6 +3345,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "New: Regen boss — defeat it fast"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新要素：再生ボス — 素早く倒そう"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新要素：再生首領 — 快速擊敗它"
           }
         }
       }
@@ -1398,6 +3368,18 @@
             "state": "translated",
             "value": "New: Storm waves — enemies speed up"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新要素：嵐のウェーブ — 敵が速くなる"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新要素：暴風波次 — 敵人會加速"
+          }
         }
       }
     },
@@ -1407,6 +3389,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "New: Lucky 7 — 777 summons a Mythic"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新要素：ラッキー7 — 777でミシック召喚"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新要素：幸運 7 — 777 召喚神話"
           }
         }
       }
@@ -1418,6 +3412,18 @@
             "state": "translated",
             "value": "A new weekly event has started!"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しいウィークリーイベント開始！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新的每週活動開始了！"
+          }
         }
       }
     },
@@ -1427,6 +3433,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pick"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選擇"
           }
         }
       }
@@ -1438,6 +3456,18 @@
             "state": "translated",
             "value": "Settings"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定"
+          }
         }
       }
     },
@@ -1447,6 +3477,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "The castle is in danger! Spin the slots and hold back the monsters."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お城がピンチ！スロットを回してモンスターを食い止めよう。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "城堡有危險！轉動轉輪擋下怪物吧。"
           }
         }
       }
@@ -1458,6 +3500,18 @@
             "state": "translated",
             "value": "Ranking"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ランキング"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排行"
+          }
         }
       }
     },
@@ -1467,6 +3521,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skins"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スキン"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "造型"
           }
         }
       }
@@ -1478,6 +3544,18 @@
             "state": "translated",
             "value": "Skin unlocked! %@"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スキン獲得！%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "獲得造型！%@"
+          }
         }
       }
     },
@@ -1487,6 +3565,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skill: every %lld s, freezes all enemies for %@ s (bosses are slowed)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スキル：%lld秒ごとに全ての敵を%@秒凍結（ボスはスロウ）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "技能：每 %lld 秒冰凍所有敵人 %@ 秒（首領改為緩速）"
           }
         }
       }
@@ -1498,6 +3588,18 @@
             "state": "translated",
             "value": "Skill: every %llds, lightning hits the %lld toughest enemies for %lld%% attack"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スキル：%lld秒ごとにHPが最も多い敵%lld体に攻撃力%lld%%の雷"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "技能：每 %lld 秒對血量最高的 %lld 個敵人降下 %lld%% 攻擊力的閃電"
+          }
         }
       }
     },
@@ -1507,6 +3609,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skill: every %lld s, burns every enemy for %lld%% attack"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スキル：%lld秒ごとにフィールドの全ての敵に攻撃力%lld%%の炎"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "技能：每 %lld 秒對場上所有敵人造成 %lld%% 攻擊力的火焰傷害"
           }
         }
       }
@@ -1518,6 +3632,18 @@
             "state": "translated",
             "value": "Skill: instantly defeats enemies below %lld%% HP (not bosses)"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スキル：HP%lld%%未満の敵を即撃破（ボス除く）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "技能：立即擊殺血量低於 %lld%% 的敵人（首領除外）"
+          }
         }
       }
     },
@@ -1527,6 +3653,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skill: all allies attack %lld%% faster while on the field"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スキル：フィールドにいる間、全ての味方の攻撃速度 +%lld%%"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "技能：在場期間所有友軍攻擊速度 +%lld%%"
           }
         }
       }
@@ -1538,6 +3676,18 @@
             "state": "translated",
             "value": "Stages"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステージ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關卡"
+          }
         }
       }
     },
@@ -1547,6 +3697,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stage %lld-%lld · %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステージ %lld-%lld · %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關卡 %lld-%lld · %@"
           }
         }
       }
@@ -1558,6 +3720,18 @@
             "state": "translated",
             "value": "Stage %lld-%lld, %lld stars"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステージ %lld-%lld、星%lld個"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關卡 %lld-%lld，%lld 顆星"
+          }
         }
       }
     },
@@ -1567,6 +3741,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Select Stage"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステージ選択"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選擇關卡"
           }
         }
       }
@@ -1578,6 +3764,18 @@
             "state": "translated",
             "value": "Can't connect to the Store. Please try again later."
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ストアに接続できません。しばらくしてからもう一度お試しください。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法連線至商店，請稍後再試。"
+          }
         }
       }
     },
@@ -1587,6 +3785,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spin"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スピン"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轉動"
           }
         }
       }
@@ -1598,6 +3808,18 @@
             "state": "translated",
             "value": "Spin cost -%lld"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スピンコスト -%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轉動費用 -%lld"
+          }
         }
       }
     },
@@ -1607,6 +3829,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Slots"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スロット"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轉輪"
           }
         }
       }
@@ -1618,6 +3852,18 @@
             "state": "translated",
             "value": "Slot Defense"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スロットディフェンス"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轉輪塔防"
+          }
         }
       }
     },
@@ -1627,6 +3873,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cleared %lld-%lld in Slot Defense with %lld stars ⭐ %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スロットディフェンス %lld-%lld クリア！星%lld個 ⭐ %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轉輪塔防 %lld-%lld 通關！獲得 %lld 顆星 ⭐ %@"
           }
         }
       }
@@ -1638,6 +3896,18 @@
             "state": "translated",
             "value": "I survived %lld waves in Slot Defense! Can you beat it? %@"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スロットディフェンスでウェーブ%lldまで耐えた！超えられる？ %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我在轉輪塔防撐到第 %lld 波！你能超越嗎？%@"
+          }
         }
       }
     },
@@ -1647,6 +3917,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Victory!"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "勝利！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "勝利！"
           }
         }
       }
@@ -1658,6 +3940,18 @@
             "state": "translated",
             "value": "Time"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "時間"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "時間"
+          }
         }
       }
     },
@@ -1667,6 +3961,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Starting Gold +%lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "初期ゴールド +%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "初始金幣 +%lld"
           }
         }
       }
@@ -1678,6 +3984,18 @@
             "state": "translated",
             "value": "Mythic"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ミシック"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "神話"
+          }
         }
       }
     },
@@ -1687,6 +4005,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mythic · All allies ATK SPD +30%"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ミシック · 全ての味方の攻速 +30%"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "神話 · 所有友軍攻速 +30%"
           }
         }
       }
@@ -1698,6 +4028,18 @@
             "state": "translated",
             "value": "Mythic · Ignores shields, strong vs bosses"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ミシック · 盾を無視、ボスに強い"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "神話 · 無視護盾，對首領強力"
+          }
         }
       }
     },
@@ -1707,6 +4049,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mythic · Periodic lightning on tough enemies"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ミシック · 定期的に強い敵複数に雷"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "神話 · 定期對多個強敵降下閃電"
           }
         }
       }
@@ -1718,6 +4072,18 @@
             "state": "translated",
             "value": "Mythic · Periodically freezes all enemies"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ミシック · 定期的に全ての敵を凍結"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "神話 · 定期冰凍所有敵人"
+          }
         }
       }
     },
@@ -1727,6 +4093,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mythic · Periodically burns the whole field"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ミシック · 定期的にフィールド全体に炎"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "神話 · 定期火焰覆蓋全場"
           }
         }
       }
@@ -1738,6 +4116,18 @@
             "state": "translated",
             "value": "Mythic · Executes enemies below 20% HP"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ミシック · HP20%未満の敵を即処刑"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "神話 · 立即處決血量 20% 以下的敵人"
+          }
         }
       }
     },
@@ -1747,6 +4137,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mythic unit"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ミシックユニット"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "神話單位"
           }
         }
       }
@@ -1758,6 +4160,18 @@
             "state": "translated",
             "value": "Mythic unit born!"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ミシックユニット誕生！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "神話單位誕生！"
+          }
         }
       }
     },
@@ -1767,6 +4181,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mythic unit unlocked: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ミシックユニット解放：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解鎖神話單位：%@"
           }
         }
       }
@@ -1778,6 +4204,18 @@
             "state": "translated",
             "value": "Mythic units can't be merged further"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ミシックユニットはこれ以上合成できません"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "神話單位無法再合成"
+          }
         }
       }
     },
@@ -1787,6 +4225,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mythic units can't be merged"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ミシックユニットは合成できません"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "神話單位無法合成"
           }
         }
       }
@@ -1798,6 +4248,18 @@
             "state": "translated",
             "value": "Symbol curse! Some waves seal a specific symbol."
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シンボルの呪い！一部のウェーブでは特定のシンボルが封印されるよ。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "符號詛咒！部分波次會封印特定符號。"
+          }
         }
       }
     },
@@ -1807,6 +4269,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notifications (check-in, events)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知（ログイン・イベント）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知（簽到・活動）"
           }
         }
       }
@@ -1818,6 +4292,18 @@
             "state": "translated",
             "value": "Achievements"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実績"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "成就"
+          }
         }
       }
     },
@@ -1827,6 +4313,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld/%lld earned"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実績 %lld/%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "成就 %lld/%lld"
           }
         }
       }
@@ -1838,6 +4336,18 @@
             "state": "translated",
             "value": "Achievement unlocked! %@"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実績達成！%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "成就達成！%@"
+          }
         }
       }
     },
@@ -1847,6 +4357,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "End here"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ここで終わる"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "到此結束"
           }
         }
       }
@@ -1858,6 +4380,18 @@
             "state": "translated",
             "value": "Volley"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連射"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連射"
+          }
         }
       }
     },
@@ -1867,6 +4401,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Volley: %lld extra arrow(s) at other enemies"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連射：他の敵に矢を%lld本追加"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連射：對其他敵人追加 %lld 支箭"
           }
         }
       }
@@ -1878,6 +4424,18 @@
             "state": "translated",
             "value": "Hero"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エピック"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "史詩"
+          }
         }
       }
     },
@@ -1887,6 +4445,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hero trait unlocked! %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エピック特性解放！%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "史詩特性解鎖！%@"
           }
         }
       }
@@ -1898,6 +4468,18 @@
             "state": "translated",
             "value": "Your heroes are waiting"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "英雄たちが待っているよ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "英雄們正在等你"
+          }
         }
       }
     },
@@ -1907,6 +4489,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld left today"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日はあと%lld回"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天剩 %lld 次"
           }
         }
       }
@@ -1918,6 +4512,18 @@
             "state": "translated",
             "value": "Log in today for %lld gems! A new daily challenge is open too."
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日ログインで宝石%lld個！新しいデイリーチャレンジも開催中。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天登入送 %lld 顆寶石！新的每日挑戰也開放了。"
+          }
         }
       }
     },
@@ -1927,6 +4533,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Done"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完了"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
           }
         }
       }
@@ -1938,6 +4556,18 @@
             "state": "translated",
             "value": "Ranged damage"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遠距離アタッカー"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遠程輸出"
+          }
         }
       }
     },
@@ -1947,6 +4577,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wave %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウェーブ %lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 波"
           }
         }
       }
@@ -1958,6 +4600,18 @@
             "state": "translated",
             "value": "Cleared %lld waves"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウェーブ%lld突破"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "突破第 %lld 波"
+          }
         }
       }
     },
@@ -1967,6 +4621,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wave %lld reward · lasts for this battle"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウェーブ%lld突破報酬 · このバトル中ずっと有効"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "突破第 %lld 波獎勵 · 本局有效"
           }
         }
       }
@@ -1978,6 +4644,18 @@
             "state": "translated",
             "value": "Wave %lld/%lld"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウェーブ %lld/%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "波次 %lld/%lld"
+          }
         }
       }
     },
@@ -1987,6 +4665,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Units"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ユニット"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "單位"
           }
         }
       }
@@ -1998,6 +4688,18 @@
             "state": "translated",
             "value": "Unit info"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ユニット情報"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "單位資訊"
+          }
         }
       }
     },
@@ -2007,6 +4709,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Units · Slots"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ユニット・スロット"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "單位・轉輪"
           }
         }
       }
@@ -2018,6 +4732,18 @@
             "state": "translated",
             "value": "Long-press a unit to light up its merge partners. Sell units you don't need for Gold!"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ユニットを長押しすると合成できる相手が光るよ。いらないユニットは売ってゴールドに！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "長按單位，可合成的夥伴會發光。用不到的單位可賣成金幣！"
+          }
         }
       }
     },
@@ -2027,6 +4753,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Drag a unit onto a matching one to merge 3"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ユニットを同じユニットに重ねると3体が合成されるよ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把單位拖到相同單位上，3 個就會合成"
           }
         }
       }
@@ -2038,6 +4776,18 @@
             "state": "translated",
             "value": "Tap a unit to see its stats"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ユニットをタップでステータスを確認"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "點擊單位可查看能力值"
+          }
         }
       }
     },
@@ -2047,6 +4797,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap a unit to see its stats and skins"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ユニットをタップでステータスとスキンを確認"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "點擊單位可查看能力值與造型"
           }
         }
       }
@@ -2058,6 +4820,40 @@
             "state": "translated",
             "value": "Music"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音楽"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音樂"
+          }
+        }
+      }
+    },
+    "이번 주 순위": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Week's Ranking"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今週のランキング"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本週排行"
+          }
         }
       }
     },
@@ -2067,6 +4863,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Best this week: wave %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今週の最高記録：ウェーブ%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本週最佳紀錄：第 %lld 波"
           }
         }
       }
@@ -2078,6 +4886,18 @@
             "state": "translated",
             "value": "Take on this week's special rules and earn milestone gems."
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今週の特別ルールに挑戦して、マイルストーン報酬の宝石をゲットしよう。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "挑戰本週特殊規則，領取里程碑寶石。"
+          }
         }
       }
     },
@@ -2087,6 +4907,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "These blessings last for this battle"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このバトル中ずっと有効な祝福です"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本局有效的祝福"
           }
         }
       }
@@ -2098,6 +4930,18 @@
             "state": "translated",
             "value": "Event reward reached! %@"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "イベント報酬達成！%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "活動獎勵達成！%@"
+          }
         }
       }
     },
@@ -2107,6 +4951,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Common"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ノーマル"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "普通"
           }
         }
       }
@@ -2118,6 +4974,18 @@
             "state": "translated",
             "value": "Pause"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一時停止"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暫停"
+          }
         }
       }
     },
@@ -2127,6 +4995,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Daily Missions"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デイリーミッション"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每日任務"
           }
         }
       }
@@ -2138,6 +5018,18 @@
             "state": "translated",
             "value": "Equip"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "装備"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "裝備"
+          }
         }
       }
     },
@@ -2147,6 +5039,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Equipped"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "装備中"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "裝備中"
           }
         }
       }
@@ -2158,6 +5062,18 @@
             "state": "translated",
             "value": "Regen"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生"
+          }
         }
       }
     },
@@ -2167,6 +5083,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Regenerating boss! It keeps healing, so focus your firepower."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生ボス出現！HPが回復し続けるので火力を集中しよう。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生首領出現！它會持續回血，集中火力吧。"
           }
         }
       }
@@ -2178,6 +5106,18 @@
             "state": "translated",
             "value": "Curse! A symbol is sealed"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "呪い！シンボル封印"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "詛咒！符號封印"
+          }
         }
       }
     },
@@ -2187,6 +5127,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "+%lld gold per kill"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "撃破ゴールド +%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "擊殺金幣 +%lld"
           }
         }
       }
@@ -2198,6 +5150,18 @@
             "state": "translated",
             "value": "Removes interstitial and banner ads, and gives you one ad-free free spin per stage. Optional ads like Revive and 2x rewards stay available."
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インタースティシャル広告とバナーが消え、無料スピンを各ステージ1回広告なしで受け取れます。復活・報酬2倍などの任意の広告はそのまま使えます。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除插頁與橫幅廣告，每關的免費轉動也不必看廣告。復活、獎勵 2 倍等可選廣告仍可使用。"
+          }
         }
       }
     },
@@ -2207,6 +5171,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Legend"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レジェンド"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "傳說"
           }
         }
       }
@@ -2218,6 +5194,18 @@
             "state": "translated",
             "value": "Info"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "情報"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "資訊"
+          }
         }
       }
     },
@@ -2227,6 +5215,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Squad bonus"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "編成ボーナス"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "組合加成"
           }
         }
       }
@@ -2238,6 +5238,18 @@
             "state": "translated",
             "value": "Weekly Event"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウィークリーイベント"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每週活動"
+          }
         }
       }
     },
@@ -2247,6 +5259,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weekly Event Over"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウィークリーイベント終了"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每週活動結束"
           }
         }
       }
@@ -2258,6 +5282,18 @@
             "state": "translated",
             "value": "%lld gold right now"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すぐに%lldゴールド"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即獲得 %lld 金幣"
+          }
         }
       }
     },
@@ -2267,6 +5303,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Erase"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "消去"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除"
           }
         }
       }
@@ -2278,6 +5326,18 @@
             "state": "translated",
             "value": "Haptics"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "振動"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "震動"
+          }
         }
       }
     },
@@ -2287,6 +5347,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reset Progress"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進行状況をリセット"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重設進度"
           }
         }
       }
@@ -2298,6 +5370,18 @@
             "state": "translated",
             "value": "Erase all progress?"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進行状況をすべて消去しますか？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要清除所有進度嗎？"
+          }
         }
       }
     },
@@ -2307,6 +5391,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chapter %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チャプター%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 章"
           }
         }
       }
@@ -2318,6 +5414,18 @@
             "state": "translated",
             "value": "Beat chapter %lld boss"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チャプター%lldのボスを撃破"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "擊敗第 %lld 章首領"
+          }
         }
       }
     },
@@ -2327,6 +5435,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Defeat the Chapter %lld boss to unlock"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チャプター%lldのボス撃破で解放"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "擊敗第 %lld 章首領後解鎖"
           }
         }
       }
@@ -2338,6 +5458,18 @@
             "state": "translated",
             "value": "Clear Chapter %lld to unlock"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チャプター%lldクリアで解放"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通關第 %lld 章後解鎖"
+          }
         }
       }
     },
@@ -2347,6 +5479,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Defeat the Chapter 1 boss to unlock Mythic merges"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チャプター1のボスを倒すとミシック合成が解放"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "擊敗第 1 章首領即開放神話合成"
           }
         }
       }
@@ -2358,6 +5502,18 @@
             "state": "translated",
             "value": "Clear Chapter 1 to unlock"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チャプター1クリアで解放"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通關第 1 章後解鎖"
+          }
         }
       }
     },
@@ -2367,6 +5523,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kills"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "撃破"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "擊殺"
           }
         }
       }
@@ -2378,15 +5546,17 @@
             "state": "translated",
             "value": "Defeated %lld"
           }
-        }
-      }
-    },
-    "천장 %lld": {
-      "localizations": {
-        "en": {
+        },
+        "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pity %lld"
+            "value": "撃破 %lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "擊殺 %lld"
           }
         }
       }
@@ -2398,6 +5568,40 @@
             "state": "translated",
             "value": "Pity -%lld spins"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "天井 -%lld回"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保底 -%lld 次"
+          }
+        }
+      }
+    },
+    "천장 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pity %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "天井 %lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保底 %lld"
+          }
         }
       }
     },
@@ -2407,6 +5611,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pity triggered! Guaranteed triple"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "天井発動！3つそろい確定"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保底發動！必定三個相同"
           }
         }
       }
@@ -2418,6 +5634,18 @@
             "state": "translated",
             "value": "%lld spins to pity"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "天井まであと%lld回"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "距保底 %lld 次"
+          }
         }
       }
     },
@@ -2427,6 +5655,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "DPS"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "秒間ダメージ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每秒傷害"
           }
         }
       }
@@ -2438,6 +5678,18 @@
             "state": "translated",
             "value": "Best %@"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最佳 %@"
+          }
         }
       }
     },
@@ -2447,6 +5699,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Best: Wave %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高ウェーブ %lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高第 %lld 波"
           }
         }
       }
@@ -2458,6 +5722,18 @@
             "state": "translated",
             "value": "Best wave %lld · next reward at wave %lld +%lld"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高ウェーブ%lld · 次の報酬 ウェーブ%lld +%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高第 %lld 波 · 下個獎勵第 %lld 波 +%lld"
+          }
         }
       }
     },
@@ -2467,6 +5743,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Best wave %lld · all rewards claimed!"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高ウェーブ%lld · 今週の報酬コンプリート！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高第 %lld 波 · 本週獎勵已全部領取！"
           }
         }
       }
@@ -2478,6 +5766,18 @@
             "state": "translated",
             "value": "New best!"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高記録！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新紀錄！"
+          }
         }
       }
     },
@@ -2487,6 +5787,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Best combo %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高コンボ %lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高連擊 %lld"
           }
         }
       }
@@ -2498,6 +5810,18 @@
             "state": "translated",
             "value": "Peak field enemies"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最大フィールド敵数"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場上敵人峰值"
+          }
         }
       }
     },
@@ -2507,6 +5831,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Final chapter: every threat at once!"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最終チャプター：あらゆる脅威が一斉に押し寄せる！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最終章：所有威脅一次湧來！"
           }
         }
       }
@@ -2518,6 +5854,18 @@
             "state": "translated",
             "value": "Final chapter: every threat at once!"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最終チャプター：あらゆる脅威が一斉に！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最終章：所有威脅一次來襲！"
+          }
         }
       }
     },
@@ -2527,6 +5875,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Blessings %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "祝福 %lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "祝福 %lld"
           }
         }
       }
@@ -2538,6 +5898,18 @@
             "state": "translated",
             "value": "Blessing: %@"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "祝福：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "祝福：%@"
+          }
         }
       }
     },
@@ -2547,6 +5919,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose a blessing"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "祝福を1つ選ぼう"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選擇一個祝福"
           }
         }
       }
@@ -2558,6 +5942,18 @@
             "state": "translated",
             "value": "Daily Check-in"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログインボーナス"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "簽到獎勵"
+          }
         }
       }
     },
@@ -2567,6 +5963,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Check-in reward: +%lld gems"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログインボーナス 宝石 +%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "簽到獎勵 寶石 +%lld"
           }
         }
       }
@@ -2578,6 +5986,18 @@
             "state": "translated",
             "value": "Check-in rewards and daily mission gems are piling up."
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログインボーナスとデイリーミッションの宝石がたまっているよ。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "簽到獎勵與每日任務寶石等你領取。"
+          }
         }
       }
     },
@@ -2587,6 +6007,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your check-in reward is waiting"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログインボーナスが待っているよ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "簽到獎勵等你領"
           }
         }
       }
@@ -2598,6 +6030,18 @@
             "state": "translated",
             "value": "Cancel"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャンセル"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
+          }
         }
       }
     },
@@ -2607,6 +6051,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Grid full — merge or sell units"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マスがいっぱい — 合成か売却しよう"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "格子滿了 — 請合成或販賣"
           }
         }
       }
@@ -2618,6 +6074,18 @@
             "state": "translated",
             "value": "Grid full! Merge or sell units"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マスがいっぱい！合成か売却しよう"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "格子滿了！請合成或販賣"
+          }
         }
       }
     },
@@ -2627,6 +6095,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Coin symbol Gold +%lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コインシンボル ゴールド +%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "金幣符號 金幣 +%lld"
           }
         }
       }
@@ -2638,6 +6118,18 @@
             "state": "translated",
             "value": "Special: ignores shields, +%lld%% damage to bosses"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "特殊：盾を無視し、ボスへのダメージ +%lld%%"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "特殊：無視護盾，對首領傷害 +%lld%%"
+          }
         }
       }
     },
@@ -2647,6 +6139,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sell +%lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "売却 +%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "販賣 +%lld"
           }
         }
       }
@@ -2658,6 +6162,18 @@
             "state": "translated",
             "value": "Sold +%lld Gold"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "売却 +%lldゴールド"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已販賣 +%lld 金幣"
+          }
         }
       }
     },
@@ -2667,6 +6183,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Defeat"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "敗北"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "失敗"
           }
         }
       }
@@ -2678,6 +6206,18 @@
             "state": "translated",
             "value": "Give up & quit"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あきらめて退出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放棄並離開"
+          }
         }
       }
     },
@@ -2687,6 +6227,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Storm waves! Enemies in some waves are 1.5x faster."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "嵐のウェーブ！一部のウェーブで敵が1.5倍速くなるよ。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暴風波次！部分波次的敵人快 1.5 倍。"
           }
         }
       }
@@ -2698,6 +6250,18 @@
             "state": "translated",
             "value": "Storm wave! Enemies speed up"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "嵐のウェーブ！敵が速くなる"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暴風波次！敵人加速"
+          }
         }
       }
     },
@@ -2707,6 +6271,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Play"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プレイ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始"
           }
         }
       }
@@ -2718,6 +6294,18 @@
             "state": "translated",
             "value": "Fever gauge %lld%%"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フィーバーゲージ %lld%%"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "狂熱量表 %lld%%"
+          }
         }
       }
     },
@@ -2727,6 +6315,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fever time"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フィーバータイム"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "狂熱時間"
           }
         }
       }
@@ -2738,6 +6338,18 @@
             "state": "translated",
             "value": "Fever time! Attack speed up"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フィーバータイム！攻撃速度UP"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "狂熱時間！攻擊速度 UP"
+          }
         }
       }
     },
@@ -2747,6 +6359,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enemies on field %lld / %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フィールドの敵 %lld / %lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場上敵人 %lld / %lld"
           }
         }
       }
@@ -2758,6 +6382,18 @@
             "state": "translated",
             "value": "Hits flying enemies"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空の敵も攻撃"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可攻擊空中敵人"
+          }
         }
       }
     },
@@ -2767,6 +6403,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Can't hit flying enemies"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空の敵は攻撃できない"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法攻擊空中敵人"
           }
         }
       }
@@ -2778,6 +6426,18 @@
             "state": "translated",
             "value": "Hits one enemy at a time"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一度に1体を攻撃"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一次攻擊一個敵人"
+          }
         }
       }
     },
@@ -2787,6 +6447,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Merges"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "合成"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "合成"
           }
         }
       }
@@ -2798,6 +6470,18 @@
             "state": "translated",
             "value": "Lucky 7 appears! Three 7s summon a Mythic unit!"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ラッキー7登場！7が3つそろうとミシックユニット召喚！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "幸運 7 出現！三個 7 就能召喚神話單位！"
+          }
         }
       }
     },
@@ -2807,6 +6491,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Locked in!"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確定！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確定！"
           }
         }
       }
@@ -2818,6 +6514,18 @@
             "state": "translated",
             "value": "Golden Goblins %lld"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "黄金ゴブリン %lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "黃金哥布林 %lld"
+          }
         }
       }
     },
@@ -2827,6 +6535,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Golden Goblin caught! +%lld gold"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "黄金ゴブリン撃破！+%lldゴールド"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "擊敗黃金哥布林！+%lld 金幣"
           }
         }
       }
@@ -2838,6 +6558,18 @@
             "state": "translated",
             "value": "Golden Goblin! Don't let it escape"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "黄金ゴブリン出現！逃がさないで"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "黃金哥布林出現！別讓它跑了"
+          }
         }
       }
     },
@@ -2847,6 +6579,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "The Golden Goblin got away"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "黄金ゴブリンに逃げられた"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "黃金哥布林逃走了"
           }
         }
       }
@@ -2858,6 +6602,18 @@
             "state": "translated",
             "value": "Whirlwind"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回転斬り"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "旋風斬"
+          }
         }
       }
     },
@@ -2867,6 +6623,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Whirlwind: also hits nearby enemies (radius %lld)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回転斬り：周りの敵もまとめて斬る（半径%lld）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "旋風斬：同時斬擊周圍敵人（半徑 %lld）"
           }
         }
       }
@@ -2878,6 +6646,18 @@
             "state": "translated",
             "value": "Sound"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "効果音"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音效"
+          }
         }
       }
     },
@@ -2887,6 +6667,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rare"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レア"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "稀有"
           }
         }
       }
