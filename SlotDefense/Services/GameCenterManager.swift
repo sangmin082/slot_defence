@@ -9,6 +9,8 @@ final class GameCenterManager: ObservableObject {
     enum Board: String {
         case endless = "com.slotdefense.game.endless_wave"
         case daily = "com.slotdefense.game.daily_wave"
+        /// 주간 이벤트 최고 웨이브 (매주 월요일 0시, 한국 시간에 새로 시작하는 반복 리더보드)
+        case event = "com.slotdefense.game.event_wave"
     }
 
     @Published private(set) var isAuthenticated = false
@@ -54,12 +56,14 @@ final class GameCenterManager: ObservableObject {
         UIApplication.shared.topViewController?.present(controller, animated: true)
     }
 
-    func showLeaderboards() {
+    func showLeaderboards(_ board: Board? = nil) {
         guard GKLocalPlayer.local.isAuthenticated else {
             authenticate()
             return
         }
-        let controller = GKGameCenterViewController(state: .leaderboards)
+        let controller = board.map {
+            GKGameCenterViewController(leaderboardID: $0.rawValue, playerScope: .global, timeScope: .allTime)
+        } ?? GKGameCenterViewController(state: .leaderboards)
         controller.gameCenterDelegate = GameCenterDismisser.shared
         UIApplication.shared.topViewController?.present(controller, animated: true)
     }

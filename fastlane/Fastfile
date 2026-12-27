@@ -52,6 +52,16 @@ platform :ios do
       regenerate = true
     end
 
+    # iCloud(키-값 저장소, 진행 상황 동기화) 기능도 켠다
+    unless capabilities.include?(Spaceship::ConnectAPI::BundleIdCapability::Type::ICLOUD)
+      UI.message("App ID 에 iCloud 기능을 켭니다")
+      bundle_id.create_capability(
+        Spaceship::ConnectAPI::BundleIdCapability::Type::ICLOUD,
+        settings: [{ key: "ICLOUD_VERSION", options: [{ key: "XCODE_6", enabled: true }] }]
+      )
+      regenerate = true
+    end
+
     run_match = lambda do |force|
       match(
         type: "appstore",
@@ -70,8 +80,8 @@ platform :ios do
     profile_path = ENV["sigh_#{APP_ID}_appstore_profile-path"]
     if !regenerate && profile_path && File.exist?(profile_path)
       decoded = `security cms -D -i "#{profile_path}" 2>/dev/null`
-      unless decoded.include?("com.apple.developer.game-center")
-        UI.message("프로파일에 Game Center 권한이 없어 다시 만듭니다")
+      unless decoded.include?("com.apple.developer.game-center") && decoded.include?("com.apple.developer.ubiquity-kvstore-identifier")
+        UI.message("프로파일에 Game Center·iCloud 권한이 없어 다시 만듭니다")
         run_match.call(true)
       end
     end

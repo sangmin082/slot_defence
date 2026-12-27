@@ -26,6 +26,7 @@
 		5B09316BC361DF30A1F72FD4 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD3C51A2DE98F31B3EB59B79 /* Theme.swift */; };
 		5B25DF3B058336E3FCC49B6D /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89E65DC8CCC519056BA79AB4 /* ResultView.swift */; };
 		5D9800055A5D4E63E015C25C /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F573A67435327822A175A04 /* Haptics.swift */; };
+		5F80F4262ADFE0E007BBB5F6 /* CloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FDE00B79BB5261C5588CE4D /* CloudSync.swift */; };
 		5F95E89C13B6CC1DF3C2F100 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = CC7B3FAC48066FDB337CB255 /* PrivacyInfo.xcprivacy */; };
 		69F02404F84603F55A2D2CFE /* Nodes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C67FF5A25312B15444C48A6 /* Nodes.swift */; };
 		6D8DBF132DB7FE643F19EBF2 /* lose.wav in Resources */ = {isa = PBXBuildFile; fileRef = EEF04B499AD5E2D0C126F50D /* lose.wav */; };
@@ -81,6 +82,7 @@
 		39608477803CD9336DE6BECA /* IAPManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IAPManager.swift; sourceTree = "<group>"; };
 		3C5017AF9B3548CC528EA0AF /* BattleScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattleScene.swift; sourceTree = "<group>"; };
 		3EFC6F6A86A48694A523EDE2 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		3FDE00B79BB5261C5588CE4D /* CloudSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSync.swift; sourceTree = "<group>"; };
 		4028B52F6C3942E68C1B6035 /* ScreenshotMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotMode.swift; sourceTree = "<group>"; };
 		403AD5EB7C37F01A22C08B33 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
 		47D72B5BC0F17696C4F022E2 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
@@ -237,6 +239,7 @@
 			children = (
 				0A02A403DC36DE435035454E /* AdManager.swift */,
 				E7B5602E1ACF4A230DBF2D9A /* AudioManager.swift */,
+				3FDE00B79BB5261C5588CE4D /* CloudSync.swift */,
 				4B057926BBBA5BC1F6882BC5 /* GameCenterManager.swift */,
 				5F573A67435327822A175A04 /* Haptics.swift */,
 				39608477803CD9336DE6BECA /* IAPManager.swift */,
@@ -404,6 +407,7 @@
 				D61235C1AE5DA41EFE280E86 /* BattleScene.swift in Sources */,
 				FF5BE0C6E886A3983F6A921C /* BattleSession.swift in Sources */,
 				F5EE0CD4E651394C90F06397 /* BattleView.swift in Sources */,
+				5F80F4262ADFE0E007BBB5F6 /* CloudSync.swift in Sources */,
 				770877D145578B853BF8A61F /* FeatureViews.swift in Sources */,
 				9648FF78F1C1310852C4FE6A /* GameCenterManager.swift in Sources */,
 				5D9800055A5D4E63E015C25C /* Haptics.swift in Sources */,

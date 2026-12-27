@@ -15,10 +15,7 @@ struct SlotDefenseApp: App {
                 .onOpenURL { app.open($0) }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background {
-                app.persist()
-                app.scheduleNotifications()
-            }
+            if phase == .background { app.appWillBackground() }
             if phase == .active { app.mutate { $0.refreshMissions(day: app.today) } }
         }
     }

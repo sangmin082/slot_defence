@@ -524,6 +524,10 @@ struct SettingsView: View {
                     Link(destination: URL(string: "https://github.com/sangmin082/slot_defence/blob/main/docs/support.md")!) {
                         SettingRowLabel(title: String(localized: "문의·도움말"), icon: "ic_hint")
                     }
+                    SettingRowLabel(title: CloudSync.shared.isAvailable ? String(localized: "iCloud 동기화 켜짐")
+                                        : String(localized: "iCloud 동기화 꺼짐 (기기 설정에서 iCloud 로그인)"), icon: "ic_restore",
+                                    trailing: AnyView(EmptyView()))
+                        .opacity(CloudSync.shared.isAvailable ? 1 : 0.6)
                     SettingButton(title: String(localized: "진행 상황 초기화"), icon: "ic_warning") { confirmReset = true }
                     Text("버전 \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""))")
                         .font(.game(13)).foregroundStyle(Theme.parchment.opacity(0.45)).padding(.top, 8)
@@ -532,19 +536,10 @@ struct SettingsView: View {
             }
         }
         .alert("진행 상황을 모두 지울까요?", isPresented: $confirmReset) {
-            Button("지우기", role: .destructive) {
-                let adsRemoved = app.progression.save.adsRemoved
-                app.mutate { progression in
-                    progression.save = SaveData()
-                    progression.save.adsRemoved = adsRemoved
-                    progression.refreshMissions(day: app.today)
-                }
-                app.selectedChapter = 1
-                app.go(.lobby)
-            }
+            Button("지우기", role: .destructive) { app.resetProgress() }
             Button("취소", role: .cancel) {}
         } message: {
-            Text("별·보석·강화가 모두 사라지고 되돌릴 수 없어요. 광고 제거 구매는 유지돼요.")
+            Text("별·보석·강화가 모두 사라지고 되돌릴 수 없어요. iCloud 로 연결된 다른 기기의 기록도 함께 지워져요. 광고 제거 구매는 유지돼요.")
         }
         .onChange(of: iap.message) { _, message in
             if let message {

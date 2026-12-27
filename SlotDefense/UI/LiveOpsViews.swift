@@ -97,8 +97,16 @@ struct EventSheet: View {
                     HStack(spacing: 8) { ArtImage("ic_play", size: 24); Text("도전하기") }
                 }
                 .buttonStyle(GameButtonStyle())
-                Button("닫기", action: onClose)
-                    .buttonStyle(GameButtonStyle(color: Theme.slateLight, textColor: Theme.parchment, fontSize: 16))
+                HStack(spacing: 8) {
+                    Button {
+                        GameCenterManager.shared.showLeaderboards(.event)
+                    } label: {
+                        HStack(spacing: 6) { ArtImage("ic_ranking", size: 20); Text("이번 주 순위") }
+                    }
+                    .buttonStyle(GameButtonStyle(color: Theme.teal, textColor: .white, fontSize: 16))
+                    Button("닫기", action: onClose)
+                        .buttonStyle(GameButtonStyle(color: Theme.slateLight, textColor: Theme.parchment, fontSize: 16))
+                }
             }
             .padding(22)
             .frame(maxWidth: 340)

@@ -50,6 +50,20 @@ jobs:
       - name: 빌드 오류 요약
         if: failure()
         run: grep -E "error:" build/xcodebuild.log | sort -u | head -80 || true
+      - name: 문자열 카탈로그 동기화 (코드에서 쓰는 문자열 전체 추출)
+        if: always()
+        run: |
+          mkdir -p build/loc
+          xcodebuild -exportLocalizations -project SlotDefense.xcodeproj -localizationPath build/loc \
+            -exportLanguage en -derivedDataPath build/dd-loc > build/loc/export.log 2>&1 || tail -40 build/loc/export.log
+          cp SlotDefense/Resources/Localizable.xcstrings build/loc/ || true
+          git diff --stat -- SlotDefense/Resources/Localizable.xcstrings || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: strings
+          path: build/loc
+          if-no-files-found: ignore
       - name: 스크린샷 (6.9형)
         run: python3 scripts/screenshots.py build/dd
       - name: ATT 팝업 확인 녹화 (새로 설치 → 첫 실행)

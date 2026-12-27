@@ -89,7 +89,42 @@ final class AppState: ObservableObject {
     func persist() {
         ArtName.skins = progression.save.equippedSkins
         guard screenshot == nil else { return }
+        progression.save.modifiedAt = Date().timeIntervalSince1970
         SaveManager.save(progression.save)
+        CloudSync.shared.push(progression.save)
+    }
+
+    /// iCloud 의 저장과 합친다 (다른 기기에서 한 진행을 가져온다)
+    func mergeCloud(_ remote: SaveData) {
+        guard screenshot == nil else { return }
+        if case .battle = route {
+            // 전투 중에는 건드리지 않고, 결과를 저장할 때 합쳐진다
+            return
+        }
+        let merged = progression.save.merged(with: remote)
+        guard merged != progression.save else { return }
+        let gainedStars = merged.stars.values.reduce(0, +) > progression.save.stars.values.reduce(0, +)
+        progression.save = merged
+        ArtName.skins = merged.equippedSkins
+        SaveManager.save(merged)
+        applySettings()
+        selectedChapter = min(data.chapterCount, max(1, progression.nextStage.chapter))
+        if gainedStars { showToast(String(localized: "iCloud 에서 진행 상황을 가져왔어요")) }
+    }
+
+    /// 진행 상황 초기화 (iCloud 의 기록도 함께 초기화된다)
+    func resetProgress() {
+        let adsRemoved = progression.save.adsRemoved
+        let generation = progression.save.resetGeneration + 1
+        mutate { progression in
+            progression.save = SaveData()
+            progression.save.adsRemoved = adsRemoved
+            progression.save.resetGeneration = generation
+            progression.refreshMissions(day: today)
+        }
+        CloudSync.shared.flush()
+        selectedChapter = 1
+        go(.lobby)
     }
 
     func mutate(_ change: (inout Progression) -> Void) {
@@ -112,6 +147,12 @@ final class AppState: ObservableObject {
     // MARK: - 시작할 때
 
     func launch() {
+        if screenshot == nil {
+            let cloud = CloudSync.shared
+            cloud.onRemoteChange = { [weak self] remote in self?.mergeCloud(remote) }
+            cloud.start()
+            if let remote = cloud.remote() { mergeCloud(remote) }
+        }
         mutate { $0.refreshMissions(day: today) }
         let iap = IAPManager.shared
         iap.onEntitlementChange = { [weak self] removed in
@@ -232,6 +273,7 @@ final class AppState: ObservableObject {
         switch battle.stage.mode {
         case .endless: GameCenterManager.shared.submit(progression.save.endlessBestWave, to: .endless)
         case .daily: GameCenterManager.shared.submit(battle.stats.wavesCleared, to: .daily)
+        case .event: GameCenterManager.shared.submit(battle.stats.wavesCleared, to: .event)
         default: break
         }
         if victory { AudioManager.shared.play(.win) } else { AudioManager.shared.play(.lose) }
@@ -302,6 +344,12 @@ final class AppState: ObservableObject {
     }
 
     /// 앱을 떠날 때 알림을 다시 예약한다
+    func appWillBackground() {
+        persist()
+        CloudSync.shared.flush()
+        scheduleNotifications()
+    }
+
     func scheduleNotifications() {
         guard screenshot == nil else { return }
         NotificationManager.shared.reschedule(progression: progression, enabled: progression.save.settings.notifications)

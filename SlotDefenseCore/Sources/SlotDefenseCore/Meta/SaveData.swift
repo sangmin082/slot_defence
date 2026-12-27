@@ -163,6 +163,10 @@ public struct SaveData: Codable, Equatable, Sendable {
     public var review = ReviewState()
     public var weekly = WeeklyEventState()
     public var eventBestWave = 0
+    /// 마지막으로 바꾼 시각 (1970 기준 초). iCloud 병합 때 어느 쪽이 최신인지 본다
+    public var modifiedAt: Double = 0
+    /// 진행 상황을 초기화할 때마다 1씩 오른다. 병합할 때 더 큰 쪽만 살린다 (초기화가 되살아나지 않게)
+    public var resetGeneration = 0
 
     public init() {}
 
@@ -192,6 +196,8 @@ public struct SaveData: Codable, Equatable, Sendable {
         review = try c.decodeIfPresent(ReviewState.self, forKey: .review) ?? ReviewState()
         weekly = try c.decodeIfPresent(WeeklyEventState.self, forKey: .weekly) ?? WeeklyEventState()
         eventBestWave = try c.decodeIfPresent(Int.self, forKey: .eventBestWave) ?? 0
+        modifiedAt = try c.decodeIfPresent(Double.self, forKey: .modifiedAt) ?? 0
+        resetGeneration = try c.decodeIfPresent(Int.self, forKey: .resetGeneration) ?? 0
         // 이후 버전에서 구조가 바뀌면 여기서 version 을 보고 옮긴다
         version = SaveData.currentVersion
     }
