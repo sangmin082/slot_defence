@@ -36,7 +36,15 @@ LOCALES = {
         "name": STORE_NAME,
         "subtitle": '랜덤 디펜스 · 합성 · 운빨 전략',
         # 업데이트할 때마다 바꾼다 (첫 버전에는 쓰이지 않음)
-        "whatsNew": "버그 수정과 밸런스 개선",
+        "whatsNew": """1.0.1 업데이트
+- 주간 이벤트: 매주 월요일 바뀌는 특별 규칙에 도전하고 마일스톤 보석 받기
+- 새 신화 유닛: 폭풍 정령, 용기사
+- 새 몬스터: 흑기사, 도깨비불, 스카라브
+- 도감: 유닛·몬스터를 모아 보세요
+- 스킨 8종: 보석으로 유닛 모습 바꾸기
+- Game Center 업적 27종
+- 결과 공유 카드, 출석·이벤트 알림(설정에서 끌 수 있음)
+- 밸런스 개선""",
         "promotionalText": '슬롯을 돌려 영웅을 소환하고 합성해 신화 등급까지! 축복 3택1, 피버 타임, 황금 고블린으로 매 판이 달라지는 랜덤 디펜스. 150스테이지·엔드리스·일일 도전을 오프라인에서!',
         "keywords": '랜덤디펜스,합성,디펜스,운빨,타워디펜스,슬롯,방치,전략,오프라인,합성디펜스,신화,엔드리스',
         "description": """돌려라, 소환하라, 합성하라!
@@ -66,12 +74,15 @@ LOCALES = {
 - 조합 보너스: 같은 유닛을 많이 모을수록 더 강해져요
 - 영웅 특성: 영웅 등급부터 검사 회전 베기, 궁수 연사, 마법사 대폭발, 폭탄병 기절탄
 - 콤보: 연속 처치로 콤보를 쌓고 보너스 골드 획득
+- 주간 이벤트: 매주 바뀌는 특별 규칙과 마일스톤 보상
 
 ■ 즐길 거리 가득
 - 캠페인: 10개 챕터 × 15스테이지, 총 150스테이지
 - 엔드리스 모드: 몇 웨이브까지 버틸 수 있을까? Game Center 리더보드에 도전!
 - 일일 도전: 매일 모두에게 같은 조건으로 주어지는 오늘의 도전, 점수 랭킹 경쟁
 - 일일 미션·출석 보상: 매일 미션을 깨고 출석해서 보석 받기
+- 도감·업적: 유닛과 몬스터를 모으고 Game Center 업적 27종 달성
+- 스킨: 보석으로 유닛의 모습을 바꿔 보세요
 
 ■ 꾸준히 강해지는 재미
 - 보석으로 유닛과 슬롯을 영구 강화
@@ -91,7 +102,15 @@ LOCALES = {
     "en-US": {
         "name": 'Slot Defense: Merge & Spin',
         "subtitle": 'Random Defense · Merge · Luck',
-        "whatsNew": "Bug fixes and balance improvements.",
+        "whatsNew": """Version 1.0.1
+- Weekly Events: new special rules every Monday with milestone gem rewards
+- New Mythic units: Storm Spirit and Dragoon
+- New monsters: Dark Knight, Wisp and Scarab
+- Codex: collect units and monsters
+- 8 skins: change your heroes' look with gems
+- 27 Game Center achievements
+- Share cards for your results, check-in and event notifications (can be turned off in Settings)
+- Balance improvements""",
         "promotionalText": 'Spin to summon heroes and merge your way to Mythic! Blessings, Fever Time and Golden Goblins make every run different. 150 stages, Endless and Daily modes — offline.',
         "keywords": 'random defense,merge,tower defense,td,luck,strategy,offline,idle,spin,fantasy,hero,mage,archer',
         "description": """Spin. Summon. Merge!
@@ -121,12 +140,15 @@ Spin the 3-reel magic slot and the symbols you land summon Swordsmen, Archers, M
 - Squad Bonus: field more of the same unit to make them stronger
 - Hero Traits: from Hero grade, Swordsman Whirlwind, Archer Volley, Mage Big Blast, Bomber Stun Shell
 - Combos: chain kills for combo bonus gold
+- Weekly Events: special rules that change every week, with milestone rewards
 
 ■ PLENTY TO PLAY
 - Campaign: 10 chapters × 15 stages — 150 stages in total
 - Endless mode: how many waves can you survive? Compete on Game Center
 - Daily Challenge: the same date-based challenge for everyone, with a score leaderboard
 - Daily Missions & Check-in: clear missions and check in every day to earn gems
+- Codex & Achievements: collect units and monsters, earn 27 Game Center achievements
+- Skins: change your heroes' look with gems
 
 ■ GROW STRONGER
 - Spend gems on permanent unit and slot upgrades
@@ -157,7 +179,9 @@ Ads: rewarded ads are always optional (revive, double reward, free spin, extra d
 
 Tracking: the App Tracking Transparency permission request is shown right after the first launch (after the Google consent form in the EEA/UK, if required), before the Google Mobile Ads SDK is started and before any ad is requested. No tracking data is collected before the user answers.
 
-Other in-battle features: every few waves the battle pauses and offers a choice of 3 "blessings" (temporary in-run bonuses; tap one to continue). A once-per-day check-in popup on the home screen grants free gems (earned only, never sold)."""
+Other in-battle features: every few waves the battle pauses and offers a choice of 3 "blessings" (temporary in-run bonuses; tap one to continue). A once-per-day check-in popup on the home screen grants free gems (earned only, never sold).
+
+New in 1.0.1: "주간 이벤트" (Weekly Event) card on the home screen (unlocks after clearing chapter 1) with weekly special rules and gem milestones; "도감" (Codex) tile on the home screen with units, monsters and achievements; unit skins bought with earned gems only (Upgrade screen → tap a unit), never sold for money and never random; Game Center achievements; a "기록 자랑하기" (Share) button on the result screen that shares an image through the system share sheet. Local notifications (check-in reminder, weekly event) are only scheduled after the user allows them; permission is requested after the 3rd victory and can be turned off in Settings."""
 
 SCREENSHOT_DIR = ROOT / "docs" / "screenshots" / "iphone"
 STORE_SCREENSHOT_DIR = ROOT / "docs" / "screenshots" / "store"
@@ -493,6 +517,22 @@ def attach_build(app_id, version_id, target):
     print(f"빌드 {build['attributes'].get('version')}을 붙였습니다")
 
 
+def enable_game_center(version_id):
+    """이 버전에서 Game Center 를 켠다 (업적·리더보드가 이 버전과 함께 심사된다)"""
+    try:
+        current = call("GET", f"/v1/appStoreVersions/{version_id}/gameCenterAppVersion").get("data")
+    except ApiError:
+        current = None
+    if current:
+        print("이 버전에는 이미 Game Center 가 켜져 있습니다")
+        return
+    call("POST", "/v1/gameCenterAppVersions", body={"data": {
+        "type": "gameCenterAppVersions",
+        "relationships": {"appStoreVersion": ref("appStoreVersions", version_id)},
+    }})
+    print("이 버전의 Game Center 를 켰습니다")
+
+
 def contact_from_other_apps(version_id):
     """같은 계정의 다른 앱에 저장된 심사 연락처를 가져온다(로그에는 찍지 않는다)"""
     keys = ("contactFirstName", "contactLastName", "contactPhone", "contactEmail")
@@ -652,6 +692,7 @@ def main():
         localizations = set_version_texts(version_id, first)
         step("빌드 연결", lambda: attach_build(app_id, version_id, target))
         step("심사 메모·연락처", lambda: set_review_detail(version_id))
+        step("Game Center(이 버전)", lambda: enable_game_center(version_id))
         if localizations.get("ko") and not args.no_screenshots:
             step("스크린샷(6.9형)", lambda: upload_screenshots(localizations["ko"]))
         if localizations.get("ko"):
