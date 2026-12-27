@@ -196,7 +196,7 @@ def ensure_leaderboards(app_id, bundle_id):
             attributes = {"referenceName": spec["ref"], "vendorIdentifier": vendor,
                           "defaultFormatter": "INTEGER", "submissionType": "BEST_SCORE", "scoreSortType": "DESC"}
             if spec.get("weekly"):
-                attributes.update({"recurrenceStartDate": weekly_start(), "recurrenceDuration": "P7D",
+                attributes.update({"recurrenceStartDate": weekly_start(), "recurrenceDuration": "P7DT0H0M0S",
                                    "recurrenceRule": "FREQ=WEEKLY;INTERVAL=1"})
             board = call("POST", "/v1/gameCenterLeaderboards", body={"data": {
                 "type": "gameCenterLeaderboards", "attributes": attributes,
