@@ -11,9 +11,23 @@ def get(path, params=None):
     return asc.call("GET", path, params)
 
 
+def remove_rejected_events(app_id):
+    """해결 안 된 심사 제출에서 반려된 앱 내 이벤트 항목을 빼서, 승인된 앱 버전이 출시되게 한다."""
+    subs = get(f"/v1/apps/{app_id}/reviewSubmissions", {"filter[state]": "UNRESOLVED_ISSUES", "limit": 5})["data"]
+    for s in subs:
+        for it in get(f"/v1/reviewSubmissions/{s['id']}/items", {"include": "appEvent"})["data"]:
+            has_event = bool(((it.get("relationships") or {}).get("appEvent") or {}).get("data"))
+            if it["attributes"].get("state") == "REJECTED" and has_event:
+                asc.call("PATCH", f"/v1/reviewSubmissionItems/{it['id']}",
+                         body={"data": {"type": "reviewSubmissionItems", "id": it["id"], "attributes": {"removed": True}}})
+                print(f"반려된 이벤트 항목을 제출 {s['id']} 에서 뺐습니다")
+
+
 def main():
     app = get("/v1/apps", {"filter[bundleId]": BUNDLE})["data"][0]
     app_id = app["id"]
+    if "--remove-rejected-events" in sys.argv:
+        remove_rejected_events(app_id)
     print("## 앱 버전")
     for v in get(f"/v1/apps/{app_id}/appStoreVersions", {"limit": 5})["data"]:
         a = v["attributes"]

@@ -2,6 +2,11 @@ name: App Store Connect 상태 보기
 
 on:
   workflow_dispatch:
+    inputs:
+      remove_rejected_events:
+        description: 해결 안 된 심사 제출에서 반려된 앱 내 이벤트 빼기 (승인된 버전 출시가 막혔을 때)
+        type: boolean
+        default: false
 
 jobs:
   status:
@@ -23,4 +28,6 @@ jobs:
           fi
           export ASC_KEY_PATH="$key_path"
           pip install --quiet pyjwt cryptography
-          python3 scripts/asc_status.py
+          args=()
+          [ "${{ inputs.remove_rejected_events }}" = "true" ] && args+=(--remove-rejected-events)
+          python3 scripts/asc_status.py "${args[@]}"
