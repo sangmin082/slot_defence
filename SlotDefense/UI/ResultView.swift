@@ -31,7 +31,8 @@ struct ResultView: View {
                     }
                     .onAppear { animateStars() }
                 } else {
-                    Text("웨이브 \(outcome.stats.wavesCleared) 돌파")
+                    Text(outcome.mode == .bossRush ? String(localized: "보스 \(outcome.stats.wavesCleared)마리 처치")
+                         : String(localized: "웨이브 \(outcome.stats.wavesCleared) 돌파"))
                         .font(.display(24)).foregroundStyle(Theme.parchment)
                     if outcome.reward.newBest {
                         HStack(spacing: 6) {
@@ -118,6 +119,7 @@ struct ResultView: View {
         case .endless: return String(localized: "무한 모드 종료")
         case .daily: return String(localized: "데일리 챌린지 종료")
         case .event: return String(localized: "주간 이벤트 종료")
+        case .bossRush: return String(localized: "보스 러시 종료")
         }
     }
 
@@ -164,6 +166,7 @@ struct ResultView: View {
         case .endless: return String(localized: "무한 모드")
         case .daily: return String(localized: "데일리 챌린지")
         case .event(let week): return app.data.events.event(week: week)?.localizedName ?? String(localized: "주간 이벤트")
+        case .bossRush: return String(localized: "보스 러시")
         }
     }
 

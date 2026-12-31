@@ -167,6 +167,10 @@ public struct SaveData: Codable, Equatable, Sendable {
     public var modifiedAt: Double = 0
     /// 진행 상황을 초기화할 때마다 1씩 오른다. 병합할 때 더 큰 쪽만 살린다 (초기화가 되살아나지 않게)
     public var resetGeneration = 0
+    /// 유닛 각성 단계 (최대 레벨 이후)
+    public var awakenings: [String: Int] = [:]
+    /// 보스 러시 최고 기록 (쓰러뜨린 보스 수)
+    public var bossRushBest = 0
 
     public init() {}
 
@@ -198,6 +202,8 @@ public struct SaveData: Codable, Equatable, Sendable {
         eventBestWave = try c.decodeIfPresent(Int.self, forKey: .eventBestWave) ?? 0
         modifiedAt = try c.decodeIfPresent(Double.self, forKey: .modifiedAt) ?? 0
         resetGeneration = try c.decodeIfPresent(Int.self, forKey: .resetGeneration) ?? 0
+        awakenings = try c.decodeIfPresent([String: Int].self, forKey: .awakenings) ?? [:]
+        bossRushBest = try c.decodeIfPresent(Int.self, forKey: .bossRushBest) ?? 0
         // 이후 버전에서 구조가 바뀌면 여기서 version 을 보고 옮긴다
         version = SaveData.currentVersion
     }

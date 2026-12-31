@@ -134,10 +134,10 @@
     },
     {
       "id": "jackpot_1",
-      "nameKo": "첫 잭팟",
-      "nameEn": "First Jackpot",
-      "descKo": "잭팟 터뜨리기",
-      "descEn": "Hit a jackpot",
+      "nameKo": "첫 럭키 777",
+      "nameEn": "First Lucky 777",
+      "descKo": "777 맞추기",
+      "descEn": "Land a 777",
       "metric": "jackpots",
       "target": 1,
       "points": 10,
@@ -147,8 +147,8 @@
       "id": "jackpot_50",
       "nameKo": "행운의 주인",
       "nameEn": "Lord of Luck",
-      "descKo": "잭팟 50번",
-      "descEn": "Hit 50 jackpots",
+      "descKo": "777 50번 맞추기",
+      "descEn": "Land 777 fifty times",
       "metric": "jackpots",
       "target": 50,
       "points": 30,
@@ -296,6 +296,39 @@
       "target": 20,
       "points": 30,
       "icon": "ic_blessing"
+    },
+    {
+      "id": "bossrush_5",
+      "nameKo": "보스 사냥꾼",
+      "nameEn": "Boss Hunter",
+      "descKo": "보스 러시에서 보스 5마리 처치",
+      "descEn": "Defeat 5 bosses in Boss Rush",
+      "metric": "bossRushBest",
+      "target": 5,
+      "points": 20,
+      "icon": "ic_skull"
+    },
+    {
+      "id": "bossrush_15",
+      "nameKo": "보스 러시 정복자",
+      "nameEn": "Boss Rush Conqueror",
+      "descKo": "보스 러시에서 보스 15마리 처치",
+      "descEn": "Defeat 15 bosses in Boss Rush",
+      "metric": "bossRushBest",
+      "target": 15,
+      "points": 40,
+      "icon": "ic_skull"
+    },
+    {
+      "id": "awaken_1",
+      "nameKo": "첫 각성",
+      "nameEn": "First Awakening",
+      "descKo": "유닛 하나를 각성",
+      "descEn": "Awaken a unit",
+      "metric": "awakenings",
+      "target": 1,
+      "points": 20,
+      "icon": "ic_upgrade"
     }
   ]
 }

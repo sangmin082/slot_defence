@@ -11,6 +11,10 @@ final class GameCenterManager: ObservableObject {
         case daily = "com.slotdefense.game.daily_wave"
         /// 주간 이벤트 최고 웨이브 (매주 월요일 0시, 한국 시간에 새로 시작하는 반복 리더보드)
         case event = "com.slotdefense.game.event_wave"
+        /// 오늘의 시드(데일리) — 매일 0시(한국 시간)에 새로 시작하는 반복 리더보드
+        case dailySeed = "com.slotdefense.game.daily_seed"
+        /// 보스 러시 최고 기록 (쓰러뜨린 보스 수)
+        case bossRush = "com.slotdefense.game.boss_rush"
     }
 
     @Published private(set) var isAuthenticated = false

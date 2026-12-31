@@ -15,6 +15,9 @@ on:
         description: 설날 한정 앱 내 이벤트(2027-02-01~14) 초안 만들기
         type: boolean
         default: false
+      seasonal:
+        description: "시즌 앱 내 이벤트 초안 (쉼표로): spring,summer,halloween,winter"
+        default: ""
       weeks:
         description: 앱 내 이벤트 기간(주, 최대 4)
         default: "4"
@@ -43,4 +46,5 @@ jobs:
           [ "${{ inputs.achievements }}" = "false" ] && args+=(--no-achievements)
           [ "${{ inputs.event }}" = "false" ] && args+=(--no-event)
           [ "${{ inputs.lunar }}" = "true" ] && args+=(--lunar)
+          [ -n "${{ inputs.seasonal }}" ] && args+=(--seasonal "${{ inputs.seasonal }}")
           python3 scripts/liveops.py "${args[@]}"

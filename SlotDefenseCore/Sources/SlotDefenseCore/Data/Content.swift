@@ -7,6 +7,7 @@ public enum AchievementMetric: String, Codable, Sendable, CaseIterable {
     case spins, kills, jackpots, merges, victories
     case goldGoblins, fevers, bestCombo, checkInDays
     case enemiesDiscovered, skinsOwned, eventBestWave
+    case bossRushBest, awakenings
 }
 
 public struct AchievementDef: Codable, Sendable, Equatable, Identifiable {
@@ -121,6 +122,8 @@ public struct SkinDef: Codable, Sendable, Equatable, Identifiable {
     public var eventOnly: Bool? = nil
 
     public var isEventOnly: Bool { eventOnly == true }
+    /// 스킨 팩(현금 인앱결제, 꾸미기 전용) 상품 ID. 있으면 보석으로 살 수 없다
+    public var pack: String? = nil
 }
 
 // MARK: - 리뷰 요청·알림 규칙 (features.json)

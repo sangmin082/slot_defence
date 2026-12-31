@@ -79,6 +79,15 @@ public struct StageGenerator: Sendable {
                                isChapterBoss: false, waves: [], endless: params, seed: seed)
     }
 
+    /// 보스 러시: 무한 모드처럼 끝없이, 매 웨이브 보스
+    public func bossRush(seed: UInt64) -> StageDefinition? {
+        guard let rush = data.stages.bossRush else { return nil }
+        var params = rush.params
+        params.bosses = rush.bosses
+        return StageDefinition(mode: .bossRush, chapter: params.baseChapter, isBossStage: true,
+                               isChapterBoss: false, waves: [], endless: params, seed: seed)
+    }
+
     /// 무한·데일리의 n 번째 웨이브 (1부터)
     public func endlessWave(_ number: Int, params: EndlessParams, seed: UInt64) -> WaveDefinition {
         var rng = SeededRandom.derived(seed: seed, stream: 7, index: UInt64(number))
@@ -93,7 +102,13 @@ public struct StageGenerator: Sendable {
         }
         let boss = params.bossEvery > 0 && number % params.bossEvery == 0
         if boss {
-            let bossId = (number / params.bossEvery) % 3 == 0 ? chapter.chapterBossId : chapter.bossId
+            let order = number / params.bossEvery
+            let bossId: String
+            if let bosses = params.bosses, !bosses.isEmpty {
+                bossId = bosses[(order - 1) % bosses.count]
+            } else {
+                bossId = order % 3 == 0 ? chapter.chapterBossId : chapter.bossId
+            }
             spawns.append(SpawnEntry(enemyId: bossId, hpMultiplier: hp * chapter.bossHpMultiplier, elite: true))
         }
         let speed = min(params.maxSpeedMultiplier, chapter.speedMultiplier * (1 + params.speedGrowthPerWave * Double(number - 1)))

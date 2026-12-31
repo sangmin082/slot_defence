@@ -27,7 +27,8 @@ enum Textures {
                      cached: Bool = true) -> SKTexture {
         let key = "t|\(text)|\(size)|\(color.description)|\(weight.rawValue)"
         if let texture = cache[key] { return texture }
-        let font = UIFont(name: "BlackHanSans-Regular", size: size) ?? UIFont.systemFont(ofSize: size, weight: weight)
+        let custom = Lang.usesSystemFont ? nil : UIFont(name: "BlackHanSans-Regular", size: size)
+        let font = custom ?? UIFont.systemFont(ofSize: size, weight: weight)
         let attributes: [NSAttributedString.Key: Any] = [
             .font: font, .foregroundColor: color, .strokeColor: UIColor(Theme.ink), .strokeWidth: -5.0,
         ]

@@ -3,7 +3,7 @@ import Foundation
 // 업적 · 리뷰 요청 · 알림 일정 · 주간 이벤트 · 스킨 · 도감
 
 public enum SkinError: Error, Equatable, Sendable {
-    case unknown, owned, notEnoughGems, notOwned, eventOnly
+    case unknown, owned, notEnoughGems, notOwned, eventOnly, inPack
 }
 
 /// 기기에서 예약할 알림 하나
@@ -41,6 +41,8 @@ extension Progression {
         case .enemiesDiscovered: return discoveredEnemies.count
         case .skinsOwned: return save.ownedSkins.count
         case .eventBestWave: return save.eventBestWave
+        case .bossRushBest: return save.bossRushBest
+        case .awakenings: return save.awakenings.values.reduce(0, +)
         }
     }
 
@@ -177,11 +179,29 @@ extension Progression {
         guard let skin = data.skin(id) else { throw SkinError.unknown }
         guard !ownsSkin(id) else { throw SkinError.owned }
         guard !skin.isEventOnly else { throw SkinError.eventOnly }
+        guard skin.pack == nil else { throw SkinError.inPack }
         guard save.gems >= skin.price else { throw SkinError.notEnoughGems }
         save.gems -= skin.price
         save.ownedSkins.append(id)
         save.equippedSkins[skin.unitId] = id
         addMission(.gemsSpent, skin.price)
+    }
+
+    /// 스킨 팩 상품의 스킨들
+    public func skins(inPack productId: String) -> [SkinDef] { data.skins.filter { $0.pack == productId } }
+
+    /// 스킨 팩 구매·복원(owned) 또는 환불(!owned)을 반영한다. 바뀌었으면 true
+    @discardableResult
+    public mutating func setPack(_ productId: String, owned: Bool) -> Bool {
+        let ids = skins(inPack: productId).map(\.id)
+        let before = save.ownedSkins
+        if owned {
+            for id in ids where !save.ownedSkins.contains(id) { save.ownedSkins.append(id) }
+        } else {
+            save.ownedSkins.removeAll { ids.contains($0) }
+            save.equippedSkins = save.equippedSkins.filter { !ids.contains($0.value) }
+        }
+        return save.ownedSkins != before
     }
 
     /// nil 이면 기본 모습으로

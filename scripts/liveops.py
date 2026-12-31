@@ -103,11 +103,21 @@ def ensure_achievement(detail_id, bundle_id, spec, existing):
     have_locales = {item["attributes"]["locale"]: item for item in have}
     badge = BADGES / f"{spec['id']}.png"
     texts = [("ko", spec["nameKo"], spec["descKo"]), ("en-US", spec["nameEn"], spec["descEn"])]
-    for locale in ("ja", "zh-Hant"):
-        table = DATA_L10N.get(locale, {})
+    for locale, key in (("ja", "ja"), ("zh-Hant", "zh-Hant"), ("de-DE", "de"), ("fr-FR", "fr"), ("es-ES", "es"), ("pt-BR", "pt-BR")):
+        table = DATA_L10N.get(key, {})
         texts.append((locale, table.get(spec["nameEn"], spec["nameEn"]), table.get(spec["descEn"], spec["descEn"])))
     for locale, name, desc in texts:
         localization = have_locales.get(locale)
+        if localization is not None and localization["attributes"].get("name") != name[:30]:
+            # 이름·설명을 바꿨으면 고친다 (예: 'Jackpot' 같은 도박 용어를 뺐을 때)
+            try:
+                call("PATCH", f"/v1/gameCenterAchievementLocalizations/{localization['id']}", body={"data": {
+                    "type": "gameCenterAchievementLocalizations", "id": localization["id"],
+                    "attributes": {"name": name[:30], "beforeEarnedDescription": desc[:200],
+                                   "afterEarnedDescription": desc[:200]}}})
+                print(f"업적 {vendor} {locale} 이름을 고쳤습니다")
+            except ApiError as e:
+                print(f"::warning::업적 {vendor} {locale} 이름 수정 실패: {str(e)[:200]}")
         if localization is None:
             localization = call("POST", "/v1/gameCenterAchievementLocalizations", body={"data": {
                 "type": "gameCenterAchievementLocalizations",
@@ -185,6 +195,43 @@ LUNAR_EVENT = {
 }
 
 
+def season(reference, art, start_utc, end_utc, publish_utc, texts):
+    """2주 한정 시즌 이벤트 (시각은 한국 시간 0시 = 전날 15시 UTC)"""
+    return {"reference": reference, "badge": "SPECIAL_EVENT", "deep_link": "slotdefense://event", "priority": "HIGH",
+            "art": art, "schedule": {"publishStart": publish_utc, "eventStart": start_utc, "eventEnd": end_utc},
+            "texts": texts}
+
+
+# 게임 안에서는 events.json 의 weeks 로 열린다. 키 → App Store 앱 내 이벤트
+SEASONAL_EVENTS = {
+    "lunar": LUNAR_EVENT,
+    "spring": season("Blossom Festival 2027", "spring", "2027-04-04T15:00:00Z", "2027-04-18T14:59:00Z", "2027-03-21T15:00:00Z", {
+        "ko": ("벚꽃 축제", "봄 2주 한정! 한정 스킨 '벚꽃 검사'", "검사 심볼이 자주 나오고 축복을 4개 중에 골라요. 20웨이브를 넘으면 한정 스킨 '벚꽃 검사'를 드려요."),
+        "en-US": ("Blossom Festival", "Two weeks of spring: a limited skin!", "Swordsman symbols appear often and you pick from 4 blessings. Clear wave 20 for the limited Blossom Swordsman skin."),
+        "ja": ("桜まつり", "春の2週間限定！限定スキン「桜の剣士」", "剣士のシンボルがよく出て、祝福を4つから選べます。ウェーブ20突破で限定スキン「桜の剣士」をプレゼント。"),
+        "zh-Hant": ("櫻花祭", "春季兩週限定！限定造型「櫻花劍士」", "劍士符號頻繁出現，祝福可從4個中挑選。突破第20波即可獲得限定造型「櫻花劍士」。"),
+    }),
+    "summer": season("Summer Splash 2027", "summer", "2027-07-25T15:00:00Z", "2027-08-08T14:59:00Z", "2027-07-11T15:00:00Z", {
+        "ko": ("한여름 축제", "여름 2주 한정! 한정 스킨 '바캉스 폭탄병'", "적이 빨라지는 대신 골드를 40% 더! 20웨이브를 넘으면 한정 스킨 '바캉스 폭탄병'을 드려요."),
+        "en-US": ("Summer Splash", "Two weeks of summer: a limited skin!", "Faster enemies but 40% more gold! Clear wave 20 for the limited Beach Bomber skin."),
+        "ja": ("真夏フェス", "夏の2週間限定！限定スキン「バカンス爆弾兵」", "敵が速くなる代わりにゴールド40%アップ！ウェーブ20突破で限定スキン「バカンス爆弾兵」をプレゼント。"),
+        "zh-Hant": ("盛夏祭", "夏季兩週限定！限定造型「度假炸彈兵」", "敵人變快，但金幣多得40%！突破第20波即可獲得限定造型「度假炸彈兵」。"),
+    }),
+    "halloween": season("Halloween Night 2027", "halloween", "2027-10-24T15:00:00Z", "2027-11-07T14:59:00Z", "2027-10-10T15:00:00Z", {
+        "ko": ("할로윈 밤", "할로윈 2주 한정! 한정 스킨 '호박 마법사'", "유령과 박쥐가 몰려와요! 20웨이브를 넘으면 한정 스킨 '호박 마법사'를 드려요."),
+        "en-US": ("Halloween Night", "Two weeks of Halloween: a limited skin!", "Ghosts and bats swarm in! Clear wave 20 for the limited Pumpkin Mage skin."),
+        "ja": ("ハロウィンナイト", "ハロウィン2週間限定！限定スキン「かぼちゃ魔法使い」", "幽霊とコウモリが押し寄せる！ウェーブ20突破で限定スキン「かぼちゃ魔法使い」をプレゼント。"),
+        "zh-Hant": ("萬聖夜", "萬聖節兩週限定！限定造型「南瓜法師」", "幽靈與蝙蝠蜂擁而至！突破第20波即可獲得限定造型「南瓜法師」。"),
+    }),
+    "winter": season("Winter Festival 2027", "winter", "2027-12-19T15:00:00Z", "2028-01-02T14:59:00Z", "2027-12-05T15:00:00Z", {
+        "ko": ("겨울 축제", "연말 2주 한정! 한정 스킨 '산타 검사'", "시작 골드 넉넉, 골드 30% 추가, 황금 고블린 출현! 20웨이브를 넘으면 한정 스킨 '산타 검사'를 드려요."),
+        "en-US": ("Winter Festival", "Two holiday weeks: a limited skin!", "Extra starting gold, 30% more gold and golden goblins! Clear wave 20 for the limited Santa Swordsman skin."),
+        "ja": ("ウィンターフェス", "年末2週間限定！限定スキン「サンタ剣士」", "開始ゴールドたっぷり、ゴールド30%アップ、黄金ゴブリン出現！ウェーブ20突破で限定スキン「サンタ剣士」。"),
+        "zh-Hant": ("冬日祭", "年末兩週限定！限定造型「聖誕劍士」", "起始金幣充足、金幣多得30%、黃金哥布林出沒！突破第20波即可獲得限定造型「聖誕劍士」。"),
+    }),
+}
+
+
 # ---------------------------------------------------------------- 리더보드
 
 LEADERBOARDS = [
@@ -195,6 +242,11 @@ LEADERBOARDS = [
     # 주간 이벤트: 매주 월요일 0시(한국 시간 = 일요일 15시 UTC)에 새로 시작하는 반복 리더보드
     {"suffix": ".event_wave", "ref": "Weekly event wave", "key": "event_wave", "weekly": True,
      "ko": "주간 이벤트 최고 웨이브", "en": "Weekly Event: Best Wave"},
+    # 오늘의 시드: 매일 0시(한국 시간)에 새로 시작하는 반복 리더보드 (1.1.0)
+    {"suffix": ".daily_seed", "ref": "Daily seed wave", "key": "daily_seed", "daily": True,
+     "ko": "오늘의 시드 웨이브", "en": "Daily Seed: Wave"},
+    {"suffix": ".boss_rush", "ref": "Boss rush bosses", "key": "boss_rush",
+     "ko": "보스 러시 처치 수", "en": "Boss Rush: Bosses Defeated"},
 ]
 
 
@@ -205,6 +257,15 @@ def weekly_start():
     start = (now + datetime.timedelta(days=days)).replace(hour=15, minute=0, second=0, microsecond=0)
     if start <= now:
         start += datetime.timedelta(days=7)
+    return start.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def daily_start():
+    """다음 0시 KST (= 15:00 UTC)"""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    start = now.replace(hour=15, minute=0, second=0, microsecond=0)
+    if start <= now:
+        start += datetime.timedelta(days=1)
     return start.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
@@ -221,6 +282,9 @@ def ensure_leaderboards(app_id, bundle_id):
             if spec.get("weekly"):
                 attributes.update({"recurrenceStartDate": weekly_start(), "recurrenceDuration": "PT168H",
                                    "recurrenceRule": "FREQ=DAILY;INTERVAL=7"})
+            if spec.get("daily"):
+                attributes.update({"recurrenceStartDate": daily_start(), "recurrenceDuration": "PT24H",
+                                   "recurrenceRule": "FREQ=DAILY;INTERVAL=1"})
             board = call("POST", "/v1/gameCenterLeaderboards", body={"data": {
                 "type": "gameCenterLeaderboards", "attributes": attributes,
                 "relationships": {"gameCenterDetail": ref("gameCenterDetails", detail["id"])}}})["data"]
@@ -320,6 +384,7 @@ def main():
     parser.add_argument("--no-achievements", action="store_true")
     parser.add_argument("--no-event", action="store_true")
     parser.add_argument("--lunar", action="store_true", help="설날 한정 앱 내 이벤트 초안")
+    parser.add_argument("--seasonal", default="", help="시즌 이벤트 키(쉼표로 여러 개): spring,summer,halloween,winter")
     parser.add_argument("--weeks", type=int, default=4, help="앱 내 이벤트 기간 (최대 31일)")
     args = parser.parse_args()
 
@@ -334,10 +399,12 @@ def main():
         event = step("앱 내 이벤트 초안", lambda: ensure_event(app_id, args.weeks))
         if event:
             step("앱 내 이벤트 문구·그림", lambda: ensure_event_texts(event))
-    if args.lunar:
-        lunar = step("설날 앱 내 이벤트 초안", lambda: ensure_event(app_id, 2, LUNAR_EVENT))
-        if lunar:
-            step("설날 앱 내 이벤트 문구·그림", lambda: ensure_event_texts(lunar, LUNAR_EVENT))
+    keys = [key.strip() for key in args.seasonal.split(",") if key.strip()] + (["lunar"] if args.lunar else [])
+    for key in keys:
+        spec = SEASONAL_EVENTS[key]
+        made = step(f"시즌 앱 내 이벤트 초안: {key}", lambda: ensure_event(app_id, 2, spec))
+        if made:
+            step(f"시즌 앱 내 이벤트 문구·그림: {key}", lambda: ensure_event_texts(made, spec))
 
     lines = ["## 라이브 운영 준비", "", "### 끝난 것"] + [f"- {label}" for label in done if not label.startswith("업적 ")]
     made = [label for label in done if label.startswith("업적 ")]

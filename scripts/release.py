@@ -36,12 +36,13 @@ LOCALES = {
         "name": STORE_NAME,
         "subtitle": '랜덤 디펜스 · 합성 · 운빨 전략',
         # 업데이트할 때마다 바꾼다 (첫 버전에는 쓰이지 않음)
-        "whatsNew": """1.0.2 업데이트
-- 설날 한정 이벤트 '새해 복 축제'(2월 1일~14일): 20웨이브 돌파 시 한정 스킨 '설빔 궁수'
-- iCloud 동기화: 같은 Apple 계정의 다른 기기에서도 진행 상황이 이어져요
-- 주간 이벤트 순위: 이번 주 최고 웨이브로 Game Center 순위 경쟁
-- 일본어·중국어(번체) 지원
-- 안정성 개선""",
+        "whatsNew": """1.1.0 업데이트
+- 보스 러시: 매 웨이브 보스가 나오는 새 모드! 쓰러뜨린 보스 수로 순위 경쟁
+- 각성: 최대 레벨 유닛을 3단계까지 더 강하게
+- 오늘의 시드: 모두 같은 슬롯 결과로 겨루는 데일리 챌린지와 오늘의 순위
+- 사계절 한정 이벤트와 한정 스킨 (벚꽃·여름·할로윈·겨울)
+- 영웅 스킨 팩: 한정 스킨 3종 (꾸미기 전용)
+- 독일어·프랑스어·스페인어·포르투갈어(브라질) 지원""",
         "promotionalText": '슬롯을 돌려 영웅을 소환하고 합성해 신화 등급까지! 축복 3택1, 피버 타임, 황금 고블린으로 매 판이 달라지는 랜덤 디펜스. 150스테이지·엔드리스·일일 도전을 오프라인에서!',
         "keywords": '랜덤디펜스,합성,디펜스,운빨,타워디펜스,슬롯,방치,전략,오프라인,합성디펜스,신화,엔드리스',
         "description": """돌려라, 소환하라, 합성하라!
@@ -76,36 +77,38 @@ LOCALES = {
 ■ 즐길 거리 가득
 - 캠페인: 10개 챕터 × 15스테이지, 총 150스테이지
 - 엔드리스 모드: 몇 웨이브까지 버틸 수 있을까? Game Center 리더보드에 도전!
-- 일일 도전: 매일 모두에게 같은 조건으로 주어지는 오늘의 도전, 점수 랭킹 경쟁
+- 보스 러시: 매 웨이브 보스가 나오는 도전 모드, 쓰러뜨린 보스 수로 순위 경쟁
+- 오늘의 시드: 매일 모두가 똑같은 슬롯 결과로 겨루는 도전, 오늘의 순위 경쟁
 - 일일 미션·출석 보상: 매일 미션을 깨고 출석해서 보석 받기
-- 도감·업적: 유닛과 몬스터를 모으고 Game Center 업적 27종 달성
+- 도감·업적: 유닛과 몬스터를 모으고 Game Center 업적 30종 달성
 - iCloud 동기화: 기기를 바꿔도 진행 상황 그대로
-- 스킨: 보석으로 유닛의 모습을 바꿔 보세요
+- 스킨: 보석으로 유닛의 모습을 바꾸고, 시즌 이벤트에서 한정 스킨을 받아 보세요
 
 ■ 꾸준히 강해지는 재미
-- 보석으로 유닛과 슬롯을 영구 강화
+- 보석으로 유닛과 슬롯을 영구 강화, 최대 레벨 유닛은 각성으로 한 번 더
 - 보석은 플레이로만 얻을 수 있어요 — 현금으로 팔지 않습니다
 
 ■ 부담 없이
 - 서버·회원가입 없이 오프라인에서도 플레이 가능
-- 진행 데이터는 기기에만 저장돼요
+- 진행 데이터는 기기와 내 iCloud 에만 저장돼요
 - 보상형 광고는 원할 때만 선택해서 시청
 - "광고 제거" 1회 구매로 전면·배너 광고 없이 쾌적하게
 
 ※ 슬롯디펜스의 슬롯은 유닛을 소환하는 판타지 게임 장치이며, 실제 돈이나 경품을 걸거나 얻을 수 없습니다. 슬롯 스핀은 현금으로 판매하지 않습니다.
-※ 진행 상황은 기기에만 저장되므로 앱을 삭제하면 진행 데이터도 삭제됩니다.
+※ 진행 상황은 기기와 iCloud 에 저장됩니다. iCloud 를 끄고 앱을 삭제하면 진행 데이터도 삭제됩니다.
 
 문의: https://github.com/sangmin082/slot_defence/issues""",
     },
     "en-US": {
         "name": 'Slot Defense: Merge & Spin',
         "subtitle": 'Random Defense · Merge · Luck',
-        "whatsNew": """Version 1.0.2
-- Lunar New Year Festival (Feb 1–14): clear wave 20 for the limited Hanbok Archer skin
-- iCloud sync: continue your progress on any device with the same Apple Account
-- Weekly Event leaderboard: compete for the best wave each week on Game Center
-- Japanese and Traditional Chinese support
-- Stability improvements""",
+        "whatsNew": """Version 1.1.0
+- Boss Rush: a new mode with a boss every wave. Compete by bosses defeated
+- Awakening: power up max-level units through 3 more stages
+- Daily Seed: everyone plays the same spins, with a daily leaderboard
+- Seasonal limited events and skins (spring, summer, Halloween, winter)
+- Hero Skin Pack: 3 exclusive skins (cosmetic only)
+- German, French, Spanish and Portuguese (Brazil) support""",
         "promotionalText": 'Spin to summon heroes and merge your way to Mythic! Blessings, Fever Time and Golden Goblins make every run different. 150 stages, Endless and Daily modes — offline.',
         "keywords": 'random defense,merge,tower defense,td,luck,strategy,offline,idle,spin,fantasy,hero,mage,archer',
         "description": """Spin. Summon. Merge!
@@ -140,24 +143,25 @@ Spin the 3-reel magic slot and the symbols you land summon Swordsmen, Archers, M
 ■ PLENTY TO PLAY
 - Campaign: 10 chapters × 15 stages — 150 stages in total
 - Endless mode: how many waves can you survive? Compete on Game Center
-- Daily Challenge: the same date-based challenge for everyone, with a score leaderboard
+- Boss Rush: a boss every wave — compete by bosses defeated
+- Daily Seed: everyone gets the exact same spins each day, with a daily leaderboard
 - Daily Missions & Check-in: clear missions and check in every day to earn gems
-- Codex & Achievements: collect units and monsters, earn 27 Game Center achievements
+- Codex & Achievements: collect units and monsters, earn 30 Game Center achievements
 - iCloud sync: keep your progress across devices
-- Skins: change your heroes' look with gems
+- Skins: change your heroes' look with gems, and earn limited skins in seasonal events
 
 ■ GROW STRONGER
-- Spend gems on permanent unit and slot upgrades
+- Spend gems on permanent unit and slot upgrades, then Awaken max-level units
 - Gems are earned through play only — never sold for money
 
 ■ PLAY YOUR WAY
 - No account, no server — play offline
-- Your progress stays on your device
+- Your progress stays on your device and your own iCloud
 - Rewarded ads are always optional
 - One-time "Remove Ads" purchase removes interstitial and banner ads
 
 Note: The slot in Slot Defense is a fantasy summoning device. There is no real-money wagering and nothing of real-world value can be won. Slot spins are never sold for money.
-Note: Progress is stored only on your device, so deleting the app also deletes your progress.
+Note: Progress is stored on your device and in iCloud. If iCloud is off, deleting the app also deletes your progress.
 
 Support: https://github.com/sangmin082/slot_defence/issues""",
     },
@@ -475,8 +479,11 @@ def find_iaps(app_id, bundle_id):
     for spec in asc.IAPS:
         product = found.get(bundle_id + spec["suffix"])
         if product is None:
-            raise ApiError(f"{spec['name']} 인앱결제가 없습니다 (iOS TestFlight 워크플로가 만든다)")
+            print(f"::warning::{spec['name']} 인앱결제가 아직 없습니다 (iOS TestFlight 워크플로가 만든다)")
+            continue
         ids.append((spec, product["id"]))
+    if not ids:
+        raise ApiError("인앱결제가 하나도 없습니다")
     return ids
 
 
@@ -620,17 +627,22 @@ def report_media(localization_id):
             print(f"{child}: {states}")
 
 
-IAP_NAMES = {
-    "en-US": {"name": "Remove Ads", "description": "Removes interstitial and banner ads"},
-    **{locale: text["iap"] for locale, text in
-       json.loads((pathlib.Path(__file__).resolve().parent / "store_l10n.json").read_text()).items()},
+_STORE_L10N = json.loads((pathlib.Path(__file__).resolve().parent / "store_l10n.json").read_text())
+IAP_EN = {
+    "iap": {"name": "Remove Ads", "description": "Removes interstitial and banner ads"},
+    "iap_skinpack": {"name": "Hero Skin Pack", "description": "3 exclusive skins (cosmetic only)"},
 }
 
 
-def set_iap_localizations(iap):
+def iap_names(spec):
+    key = spec.get("l10n_key", "iap")
+    return {"en-US": IAP_EN[key], **{locale: text[key] for locale, text in _STORE_L10N.items() if key in text}}
+
+
+def set_iap_localizations(spec, iap):
     have = {loc["attributes"]["locale"] for loc in
             call("GET", f"/v2/inAppPurchases/{iap}/inAppPurchaseLocalizations", {"limit": 50})["data"]}
-    for locale, text in IAP_NAMES.items():
+    for locale, text in iap_names(spec).items():
         if locale in have:
             continue
         call("POST", "/v1/inAppPurchaseLocalizations", body={"data": {
@@ -726,7 +738,7 @@ def main():
     iaps = step("인앱결제 찾기", lambda: find_iaps(app_id, args.bundle_id)) or []
     for spec, iap in iaps:
         step(f"인앱결제 심사 메모·스크린샷({spec['name']})", lambda spec=spec, iap=iap: set_iap_review(spec, iap))
-        step(f"인앱결제 이름(언어별, {spec['name']})", lambda iap=iap: set_iap_localizations(iap))
+        step(f"인앱결제 이름(언어별, {spec['name']})", lambda spec=spec, iap=iap: set_iap_localizations(spec, iap))
 
     localizations = {}
     if version:

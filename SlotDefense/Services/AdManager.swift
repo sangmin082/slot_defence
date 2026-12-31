@@ -186,6 +186,7 @@ final class AdManager: NSObject, ObservableObject {
         AudioManager.shared.pauseMusic()
         ad.present(from: root) { [weak self] in
             self?.rewardEarned = true
+            Analytics.signal("ad.rewarded")
         }
     }
 

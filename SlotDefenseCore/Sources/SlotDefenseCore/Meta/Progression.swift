@@ -76,6 +76,10 @@ public struct Progression: Sendable {
 
     public var isEndlessUnlocked: Bool { isChapterCleared(data.stages.endlessUnlockChapter) }
     public var isDailyUnlocked: Bool { isChapterCleared(1) }
+    public var isBossRushUnlocked: Bool {
+        guard let rush = data.stages.bossRush else { return false }
+        return isChapterCleared(rush.unlockChapter)
+    }
 
     // MARK: - 강화
 
@@ -89,11 +93,34 @@ public struct Progression: Sendable {
     }
 
     public func unitDamageMultiplier(_ unitId: String) -> Double {
-        1 + data.upgrades.unit.damagePerLevel * Double(unitLevel(unitId) - 1)
+        let awaken = (data.upgrades.unit.awakening?.damagePerStage ?? 0) * Double(awakenStage(unitId))
+        return 1 + data.upgrades.unit.damagePerLevel * Double(unitLevel(unitId) - 1) + awaken
     }
 
     public func unitSpeedMultiplier(_ unitId: String) -> Double {
-        1 + data.upgrades.unit.speedPerLevel * Double(unitLevel(unitId) - 1)
+        let awaken = (data.upgrades.unit.awakening?.speedPerStage ?? 0) * Double(awakenStage(unitId))
+        return 1 + data.upgrades.unit.speedPerLevel * Double(unitLevel(unitId) - 1) + awaken
+    }
+
+    // MARK: 각성 (최대 레벨 이후)
+
+    public func awakenStage(_ unitId: String) -> Int { save.awakenings[unitId] ?? 0 }
+
+    public var maxAwakenStage: Int { data.upgrades.unit.awakening?.costs.count ?? 0 }
+
+    /// 다음 각성 비용. 최대 레벨 전이거나 다 각성했으면 nil
+    public func awakenCost(_ unitId: String) -> Int? {
+        guard let params = data.upgrades.unit.awakening, unitLevel(unitId) >= data.upgrades.unit.maxLevel else { return nil }
+        let stage = awakenStage(unitId)
+        return stage < params.costs.count ? params.costs[stage] : nil
+    }
+
+    public mutating func awaken(_ unitId: String) throws {
+        guard let cost = awakenCost(unitId) else { throw UpgradeError.maxLevel }
+        guard save.gems >= cost else { throw UpgradeError.notEnoughGems }
+        save.gems -= cost
+        save.awakenings[unitId] = awakenStage(unitId) + 1
+        addMission(.gemsSpent, cost)
     }
 
     public mutating func upgradeUnit(_ unitId: String) throws {
@@ -192,6 +219,20 @@ public struct Progression: Sendable {
         reward.gems = Int(Double(wave) * data.upgrades.gems.endlessPerWave)
         if wave > save.endlessBestWave {
             save.endlessBestWave = wave
+            reward.newBest = true
+        }
+        save.gems += reward.gems
+        return reward
+    }
+
+    /// 보스 러시: 웨이브마다 보스가 하나씩이므로 깬 웨이브 수 = 쓰러뜨린 보스 수
+    public mutating func recordBossRush(stats: BattleStats) -> RewardSummary {
+        var reward = RewardSummary()
+        recordTotals(stats, victory: false)
+        let bosses = stats.wavesCleared
+        reward.gems = Int(Double(bosses) * (data.stages.bossRush?.gemsPerBoss ?? 0))
+        if bosses > save.bossRushBest {
+            save.bossRushBest = bosses
             reward.newBest = true
         }
         save.gems += reward.gems

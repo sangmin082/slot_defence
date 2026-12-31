@@ -113,4 +113,16 @@ struct SaveMergeTests {
         save.modifiedAt = 1234.5
         #expect(try SaveData.decode(save.encoded()).modifiedAt == 1234.5)
     }
+
+    @Test func 각성과_보스_러시_기록도_합친다() {
+        var a = save(battles: 5, at: 100, gems: 10)
+        a.awakenings = ["sword": 2]
+        a.bossRushBest = 4
+        var b = save(battles: 9, at: 100, gems: 10)
+        b.awakenings = ["sword": 1, "mage": 1]
+        b.bossRushBest = 7
+        let merged = a.merged(with: b)
+        #expect(merged.awakenings == ["sword": 2, "mage": 1])
+        #expect(merged.bossRushBest == 7)
+    }
 }
