@@ -108,6 +108,16 @@ def ensure_achievement(detail_id, bundle_id, spec, existing):
         texts.append((locale, table.get(spec["nameEn"], spec["nameEn"]), table.get(spec["descEn"], spec["descEn"])))
     for locale, name, desc in texts:
         localization = have_locales.get(locale)
+        if localization is not None and localization["attributes"].get("name") != name[:30]:
+            # 이름·설명을 바꿨으면 고친다 (예: 'Jackpot' 같은 도박 용어를 뺐을 때)
+            try:
+                call("PATCH", f"/v1/gameCenterAchievementLocalizations/{localization['id']}", body={"data": {
+                    "type": "gameCenterAchievementLocalizations", "id": localization["id"],
+                    "attributes": {"name": name[:30], "beforeEarnedDescription": desc[:200],
+                                   "afterEarnedDescription": desc[:200]}}})
+                print(f"업적 {vendor} {locale} 이름을 고쳤습니다")
+            except ApiError as e:
+                print(f"::warning::업적 {vendor} {locale} 이름 수정 실패: {str(e)[:200]}")
         if localization is None:
             localization = call("POST", "/v1/gameCenterAchievementLocalizations", body={"data": {
                 "type": "gameCenterAchievementLocalizations",

@@ -72,6 +72,7 @@
 		0D7CD2B0A2498BBBF7F0A729 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		10A18AE6AFD8854D1CA821F1 /* bgm_lobby.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = bgm_lobby.wav; sourceTree = "<group>"; };
 		11DFB932C04243EE090C3AAA /* spin.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = spin.wav; sourceTree = "<group>"; };
+		12711581BB8F9CA06F4B50DC /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		139AFA4C070FAFE350E4700A /* enemy_die.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = enemy_die.wav; sourceTree = "<group>"; };
 		14FD6DFD3A90C9FBFF41441D /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		1CCBFC0D8BE63361E9605643 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -100,7 +101,10 @@
 		5F573A67435327822A175A04 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
 		5FE758E14C636025A4F09748 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		60E0608F87D3A56E4A762149 /* Textures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Textures.swift; sourceTree = "<group>"; };
+		6721C77BDD370633FA7844B1 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		687BC9492F5EEB86F05EC908 /* Analytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analytics.swift; sourceTree = "<group>"; };
+		6B298A5C1EEE1B88182E63D2 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		6C2B0A197FD488B850DFF8CE /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		6D397F01BBB3536189203193 /* FeatureViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureViews.swift; sourceTree = "<group>"; };
 		7240668B27D9E13320A9EBAE /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		764B6560D4192B62441E1B61 /* merge.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = merge.wav; sourceTree = "<group>"; };
@@ -353,9 +357,13 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
+				de,
 				en,
+				es,
+				fr,
 				ja,
 				ko,
+				"pt-BR",
 				"zh-Hant",
 			);
 			mainGroup = 01D14D39C71A8B806CCEFB25;
@@ -450,9 +458,13 @@
 		AD08A895C8BB99D842C53D5C /* InfoPlist.strings */ = {
 			isa = PBXVariantGroup;
 			children = (
+				6B298A5C1EEE1B88182E63D2 /* de */,
 				5FE758E14C636025A4F09748 /* en */,
+				12711581BB8F9CA06F4B50DC /* es */,
+				6721C77BDD370633FA7844B1 /* fr */,
 				14FD6DFD3A90C9FBFF41441D /* ja */,
 				9F28AE7BC85059F8300423BB /* ko */,
+				6C2B0A197FD488B850DFF8CE /* pt-BR */,
 				E53FCDAC3A7D8A4D7C9AF5AA /* zh-Hant */,
 			);
 			name = InfoPlist.strings;

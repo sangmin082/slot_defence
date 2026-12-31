@@ -243,14 +243,14 @@ final class BattleSession: ObservableObject {
             AudioManager.shared.play(.jackpot)
             Haptics.heavyImpact()
             scene?.jackpot()
-            showBanner(String(localized: "777 잭팟! 신화 소환!"), icon: "sym_seven")
+            showBanner(String(localized: "럭키 777! 신화 소환!"), icon: "sym_seven")
         } else if outcome.isTriple {
             AudioManager.shared.play(.merge)
             Haptics.success()
             if outcome.fromPity {
                 showBanner(String(localized: "천장 발동! 3개 일치 확정"))
             } else if outcome.gold > 0 && outcome.summons.isEmpty {
-                showBanner(String(localized: "골드 잭팟! +\(outcome.gold)"), icon: "sym_coin")
+                showBanner(String(localized: "황금비! +\(outcome.gold)"), icon: "sym_coin")
             } else {
                 showBanner(String(localized: "3개 일치! 희귀 유닛 소환"))
             }
@@ -354,7 +354,7 @@ final class BattleSession: ObservableObject {
         if !battle.mergeRules.mergeableCells(in: battle.grid).isEmpty { tutorial = .drag }
     }
 
-    /// 스크린샷 모드: 777 잭팟 연출
+    /// 스크린샷 모드: 777 연출
     func debugShowJackpot() {
         let outcome = SlotOutcome(reels: ["seven", "seven", "seven"], resolved: ["seven", "seven", "seven"],
                                   summons: [.randomMythic], gold: 0, match: .triple, jackpot: true, fromPity: false)
@@ -363,7 +363,7 @@ final class BattleSession: ObservableObject {
         holdBanner = true
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
             self?.scene?.jackpot(hold: true)
-            self?.showBanner(String(localized: "777 잭팟! 신화 소환!"), icon: "sym_seven")
+            self?.showBanner(String(localized: "럭키 777! 신화 소환!"), icon: "sym_seven")
         }
     }
 
