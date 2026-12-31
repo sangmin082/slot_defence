@@ -108,7 +108,8 @@ def ensure_achievement(detail_id, bundle_id, spec, existing):
         texts.append((locale, table.get(spec["nameEn"], spec["nameEn"]), table.get(spec["descEn"], spec["descEn"])))
     for locale, name, desc in texts:
         localization = have_locales.get(locale)
-        if localization is not None and localization["attributes"].get("name") != name[:30]:
+        if localization is not None and (localization["attributes"].get("name") != name[:30]
+                                         or localization["attributes"].get("beforeEarnedDescription") != desc[:200]):
             # 이름·설명을 바꿨으면 고친다 (예: 'Jackpot' 같은 도박 용어를 뺐을 때)
             try:
                 call("PATCH", f"/v1/gameCenterAchievementLocalizations/{localization['id']}", body={"data": {
