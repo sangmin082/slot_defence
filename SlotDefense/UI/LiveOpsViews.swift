@@ -123,6 +123,60 @@ struct EventSheet: View {
     }
 }
 
+// MARK: - 오늘의 시드 (데일리 챌린지)
+
+/// 데일리 설명: 모든 플레이어가 같은 슬롯 결과로 겨룬다
+struct DailySheet: View {
+    @EnvironmentObject private var app: AppState
+    let playable: Bool
+    let subtitle: String
+    let onPlay: () -> Void
+    let onClose: () -> Void
+
+    var body: some View {
+        ZStack {
+            Theme.nightDeep.opacity(0.8).ignoresSafeArea().onTapGesture(perform: onClose)
+            VStack(spacing: 12) {
+                ArtImage("ic_daily", size: 64)
+                Text("오늘의 시드").font(.display(28)).foregroundStyle(Theme.brass).inkOutline(1.6)
+                Text("오늘은 모든 플레이어가 똑같은 슬롯 결과로 싸워요. 운이 아니라 실력으로 겨뤄 보세요!")
+                    .font(.game(15)).foregroundStyle(Theme.parchment).multilineTextAlignment(.center)
+                VStack(spacing: 4) {
+                    Text("오늘 최고 기록: \(app.progression.save.daily.day == app.today ? app.progression.save.daily.bestWave : 0)웨이브")
+                        .font(.display(17))
+                    Text(subtitle).font(.game(13)).opacity(0.7)
+                }
+                .foregroundStyle(Theme.ink)
+                .frame(maxWidth: .infinity).padding(12)
+                .parchment()
+                Button(action: onPlay) {
+                    HStack(spacing: 8) { ArtImage("ic_play", size: 24); Text("도전하기") }
+                }
+                .buttonStyle(GameButtonStyle())
+                .disabled(!playable)
+                .opacity(playable ? 1 : 0.5)
+                HStack(spacing: 8) {
+                    Button {
+                        GameCenterManager.shared.showLeaderboards(.dailySeed)
+                    } label: {
+                        HStack(spacing: 6) {
+                            ArtImage("ic_ranking", size: 20)
+                            Text("오늘 순위").lineLimit(1).minimumScaleFactor(0.6)
+                        }
+                    }
+                    .buttonStyle(GameButtonStyle(color: Theme.teal, textColor: .white, fontSize: 16))
+                    Button("닫기", action: onClose)
+                        .buttonStyle(GameButtonStyle(color: Theme.slateLight, textColor: Theme.parchment, fontSize: 16))
+                }
+            }
+            .padding(22)
+            .frame(maxWidth: 340)
+            .panel()
+            .padding(20)
+        }
+    }
+}
+
 // MARK: - 도감 · 업적
 
 struct CodexView: View {

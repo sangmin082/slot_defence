@@ -195,6 +195,7 @@ struct TopHUD: View {
         case .daily: return String(localized: "데일리 챌린지")
         case .event(let week):
             return AppState.shared.data.events.event(week: week)?.localizedName ?? String(localized: "주간 이벤트")
+        case .bossRush: return String(localized: "보스 러시")
         }
     }
 }

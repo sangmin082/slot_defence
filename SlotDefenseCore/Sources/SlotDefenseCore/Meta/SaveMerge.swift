@@ -22,6 +22,8 @@ extension SaveData {
         base.attPrompted = base.attPrompted || rest.attPrompted
         base.endlessBestWave = max(base.endlessBestWave, rest.endlessBestWave)
         base.eventBestWave = max(base.eventBestWave, rest.eventBestWave)
+        base.awakenings = base.awakenings.merging(rest.awakenings, uniquingKeysWith: max)
+        base.bossRushBest = max(base.bossRushBest, rest.bossRushBest)
         base.adsRemoved = base.adsRemoved || rest.adsRemoved
         base.totals = base.totals.merged(with: rest.totals)
         base.codex.enemyKills = base.codex.enemyKills.merging(rest.codex.enemyKills, uniquingKeysWith: max)

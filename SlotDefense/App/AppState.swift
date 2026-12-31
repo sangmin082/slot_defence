@@ -163,6 +163,7 @@ final class AppState: ObservableObject {
         AdManager.shared.disabled = screenshot != nil
         AdManager.shared.start()
         if screenshot == nil { GameCenterManager.shared.authenticate() }
+        Analytics.start(enabled: screenshot == nil)
         AudioManager.shared.playMusic(.lobby)
         if let screenshot { screenshot.apply(to: self) }
     }
@@ -198,6 +199,13 @@ final class AppState: ObservableObject {
         guard progression.isEndlessUnlocked else { return }
         go(.battle(BattleConfig(stage: generator.endless(seed: UInt64.random(in: 1...UInt64.max)),
                                 seed: UInt64.random(in: 1...UInt64.max))))
+    }
+
+    /// 보스 러시: 매 웨이브 보스. 쓰러뜨린 보스 수로 겨룬다
+    func startBossRush() {
+        guard progression.isBossRushUnlocked,
+              let stage = generator.bossRush(seed: UInt64.random(in: 1...UInt64.max)) else { return }
+        go(.battle(BattleConfig(stage: stage, seed: UInt64.random(in: 1...UInt64.max))))
     }
 
     /// 데일리 챌린지: 하루 1회 (+광고 1회). 날짜 시드라 모두 같은 슬롯 결과
@@ -265,6 +273,8 @@ final class AppState: ObservableObject {
                 reward = progression.recordDaily(day: today, stats: battle.stats)
             case .event(let week):
                 reward = progression.recordEvent(week: week, stats: battle.stats)
+            case .bossRush:
+                reward = progression.recordBossRush(stats: battle.stats)
             }
             if battle.freeSpinsUsed > battle.rules.freeSpinsPerStage {
                 progression.save.adFreeSpins.add(on: today)
@@ -272,7 +282,10 @@ final class AppState: ObservableObject {
         }
         switch battle.stage.mode {
         case .endless: GameCenterManager.shared.submit(progression.save.endlessBestWave, to: .endless)
-        case .daily: GameCenterManager.shared.submit(battle.stats.wavesCleared, to: .daily)
+        case .daily:
+            GameCenterManager.shared.submit(battle.stats.wavesCleared, to: .daily)
+            GameCenterManager.shared.submit(battle.stats.wavesCleared, to: .dailySeed)
+        case .bossRush: GameCenterManager.shared.submit(progression.save.bossRushBest, to: .bossRush)
         case .event: GameCenterManager.shared.submit(battle.stats.wavesCleared, to: .event)
         default: break
         }
@@ -281,6 +294,8 @@ final class AppState: ObservableObject {
             reviewPending = true
         }
         checkAchievements()
+        Analytics.battleFinished(mode: battle.stage.mode, victory: victory, stars: stars,
+                                 waves: battle.stats.wavesCleared, seconds: battle.time)
         return BattleOutcome(mode: battle.stage.mode, victory: victory, stars: stars, reward: reward,
                              stats: battle.stats, time: battle.time)
     }
@@ -367,6 +382,19 @@ final class AppState: ObservableObject {
             checkAchievements()
         } catch SkinError.notEnoughGems {
             showToast(String(localized: "보석이 부족해요"))
+        } catch {}
+    }
+
+    /// 최대 레벨 유닛 각성
+    func awaken(_ unit: UnitDef) {
+        do {
+            try progression.awaken(unit.id)
+            persist()
+            Haptics.success()
+            AudioManager.shared.play(.jackpot)
+            showToast(String(localized: "\(unit.localizedName) 각성! ★\(progression.awakenStage(unit.id))"))
+            Analytics.signal("unit.awakened", ["unit": unit.id, "stage": "\(progression.awakenStage(unit.id))"])
+            checkAchievements()
         } catch {}
     }
 

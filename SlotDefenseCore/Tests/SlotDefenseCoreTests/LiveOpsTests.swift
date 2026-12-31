@@ -311,4 +311,52 @@ struct LiveOpsTests {
         var other = progression { $0.gems = 9999 }
         #expect(throws: SkinError.eventOnly) { try other.buySkin("archer_hanbok") }
     }
+
+    // MARK: 보스 러시 · 각성 (1.1.0)
+
+    @Test func bossRushHasABossEveryWaveInOrder() throws {
+        let generator = StageGenerator(data: gameData)
+        #expect(!progression(clearChapters(4)).isBossRushUnlocked)
+        #expect(progression(clearChapters(5)).isBossRushUnlocked)
+        let stage = try #require(generator.bossRush(seed: 42))
+        let params = try #require(stage.endless)
+        let bosses = try #require(gameData.stages.bossRush).bosses
+        for number in 1...(bosses.count + 2) {
+            let wave = generator.endlessWave(number, params: params, seed: stage.seed)
+            #expect(wave.hasBoss)
+            #expect(wave.spawns.last?.enemyId == bosses[(number - 1) % bosses.count])
+        }
+        var p = progression(clearChapters(5))
+        var stats = BattleStats()
+        stats.wavesCleared = 6
+        let reward = p.recordBossRush(stats: stats)
+        #expect(reward.newBest && p.save.bossRushBest == 6)
+        #expect(reward.gems == Int(6 * gameData.stages.bossRush!.gemsPerBoss))
+        stats.wavesCleared = 3
+        #expect(!p.recordBossRush(stats: stats).newBest)
+        #expect(p.save.bossRushBest == 6)
+    }
+
+    @Test func awakeningAfterMaxLevelBoostsStats() throws {
+        let max = gameData.upgrades.unit.maxLevel
+        let costs = try #require(gameData.upgrades.unit.awakening).costs
+        var p = progression { $0.gems = 99999; $0.unitLevels["sword"] = max - 1 }
+        #expect(p.awakenCost("sword") == nil)
+        #expect(throws: UpgradeError.maxLevel) { try p.awaken("sword") }
+        p.save.unitLevels["sword"] = max
+        let before = p.unitDamageMultiplier("sword")
+        let speedBefore = p.unitSpeedMultiplier("sword")
+        #expect(p.awakenCost("sword") == costs[0])
+        try p.awaken("sword")
+        #expect(p.awakenStage("sword") == 1)
+        #expect(p.unitDamageMultiplier("sword") > before)
+        #expect(p.unitSpeedMultiplier("sword") > speedBefore)
+        #expect(p.save.gems == 99999 - costs[0])
+        for _ in 1..<costs.count { try p.awaken("sword") }
+        #expect(p.awakenCost("sword") == nil)
+        #expect(p.achievementValue(.awakenings) == costs.count)
+        p.save.gems = 0
+        p.save.unitLevels["mage"] = max
+        #expect(throws: UpgradeError.notEnoughGems) { try p.awaken("mage") }
+    }
 }

@@ -41,6 +41,8 @@ extension Progression {
         case .enemiesDiscovered: return discoveredEnemies.count
         case .skinsOwned: return save.ownedSkins.count
         case .eventBestWave: return save.eventBestWave
+        case .bossRushBest: return save.bossRushBest
+        case .awakenings: return save.awakenings.values.reduce(0, +)
         }
     }
 

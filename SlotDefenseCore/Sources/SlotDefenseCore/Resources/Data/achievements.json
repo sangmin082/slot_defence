@@ -296,6 +296,39 @@
       "target": 20,
       "points": 30,
       "icon": "ic_blessing"
+    },
+    {
+      "id": "bossrush_5",
+      "nameKo": "보스 사냥꾼",
+      "nameEn": "Boss Hunter",
+      "descKo": "보스 러시에서 보스 5마리 처치",
+      "descEn": "Defeat 5 bosses in Boss Rush",
+      "metric": "bossRushBest",
+      "target": 5,
+      "points": 20,
+      "icon": "ic_skull"
+    },
+    {
+      "id": "bossrush_15",
+      "nameKo": "보스 러시 정복자",
+      "nameEn": "Boss Rush Conqueror",
+      "descKo": "보스 러시에서 보스 15마리 처치",
+      "descEn": "Defeat 15 bosses in Boss Rush",
+      "metric": "bossRushBest",
+      "target": 15,
+      "points": 40,
+      "icon": "ic_skull"
+    },
+    {
+      "id": "awaken_1",
+      "nameKo": "첫 각성",
+      "nameEn": "First Awakening",
+      "descKo": "유닛 하나를 각성",
+      "descEn": "Awaken a unit",
+      "metric": "awakenings",
+      "target": 1,
+      "points": 20,
+      "icon": "ic_upgrade"
     }
   ]
 }

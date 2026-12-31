@@ -223,7 +223,8 @@ First release of Slot Defense! Spin, summon and merge heroes to defend your cast
 - 연락처 정보, 위치(정밀), 건강, 금융 정보, 연락처, 사용자 콘텐츠, 검색 기록, 구매 내역: **수집 안 함**
   - 구매는 Apple App Store가 처리하며 개발자는 결제 정보를 받지 않음
   - Game Center 닉네임/점수는 Apple이 처리 (개발자 수집 아님)
-- 게임 진행 데이터는 기기에만 저장되며 외부로 전송되지 않으므로 "수집"에 해당하지 않음
+- 게임 진행 데이터는 기기와 사용자 본인의 iCloud(Apple 처리)에만 저장되므로 "수집"에 해당하지 않음
+- (1.1.0~) TelemetryDeck 익명 통계: 판 결과(모드·스테이지·웨이브·승패), 광고 시청, 구매 상품 ID 를 익명으로 보냄 → 위 표의 **제품 상호작용(분석, 연결 안 함, 추적 안 함)** 과 **기타 진단 데이터** 로 이미 덮임. App ID 를 넣기 전에는 보내지 않음
 - Info.plist: `NSUserTrackingUsageDescription` 필요, `PrivacyInfo.xcprivacy`(개인정보 매니페스트)의 내용과 위 답변이 일치하도록 유지
 - AdMob SDK 버전 업데이트 시 Google의 최신 [App Store 데이터 공개 가이드](https://developers.google.com/admob/ios/privacy/data-disclosure)를 다시 확인
 

@@ -71,7 +71,13 @@ struct LobbyView: View {
                                  : String(localized: "챕터 \(app.data.stages.endlessUnlockChapter) 클리어 시 해금"),
                              locked: !progression.isEndlessUnlocked) { app.startEndless() }
                     MenuTile(icon: "ic_daily", title: String(localized: "데일리"),
-                             subtitle: dailySubtitle, locked: !progression.isDailyUnlocked || !dailyPlayable) { openDaily() }
+                             subtitle: dailySubtitle, locked: !progression.isDailyUnlocked) {
+                        withAnimation(.spring(response: 0.3)) { showDaily = true }
+                    }
+                    MenuTile(icon: "ic_skull", title: String(localized: "보스 러시"),
+                             subtitle: progression.isBossRushUnlocked ? String(localized: "최고 보스 \(progression.save.bossRushBest)마리")
+                                 : String(localized: "챕터 \(app.data.stages.bossRush?.unlockChapter ?? 5) 클리어 시 해금"),
+                             locked: !progression.isBossRushUnlocked) { app.startBossRush() }
                 }
                 HStack(spacing: 10) {
                     MenuTile(icon: "ic_upgrade", title: String(localized: "강화"), subtitle: String(localized: "유닛·슬롯"), locked: false) { app.go(.upgrade) }
@@ -86,6 +92,14 @@ struct LobbyView: View {
             .padding(.horizontal, 16)
             Spacer(minLength: 8)
             BannerAdView()
+        }
+        .overlay {
+            if showDaily {
+                DailySheet(playable: dailyPlayable, subtitle: dailySubtitle,
+                           onPlay: { showDaily = false; openDaily() },
+                           onClose: { withAnimation(.easeOut(duration: 0.15)) { showDaily = false } })
+                    .transition(.opacity)
+            }
         }
         .overlay {
             if showEvent, let event = app.currentEvent {
@@ -126,6 +140,7 @@ struct LobbyView: View {
 
     @State private var showCheckIn = false
     @State private var showEvent = false
+    @State private var showDaily = false
 
     private var dailyPlayable: Bool {
         app.progression.dailyAttemptsLeft(day: app.today) > 0 || app.progression.canUnlockDailyExtra(day: app.today)

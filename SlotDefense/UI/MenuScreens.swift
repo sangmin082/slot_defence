@@ -217,6 +217,11 @@ struct UnitUpgradeRow: View {
                 HStack(spacing: 6) {
                     Text(unit.localizedName).font(.display(18))
                     Text("Lv.\(level)").font(.display(14)).foregroundStyle(Theme.brass)
+                    if progression.awakenStage(unit.id) > 0 {
+                        Text(String(repeating: "★", count: progression.awakenStage(unit.id)))
+                            .font(.display(13)).foregroundStyle(Theme.grade(5))
+                            .accessibilityLabel(Text("각성 \(progression.awakenStage(unit.id))단계"))
+                    }
                 }
                 Text(roleText).font(.game(12)).foregroundStyle(Theme.parchment.opacity(0.6))
                 Text("공격력 +\(Int((progression.unitDamageMultiplier(unit.id) - 1) * 100))% · 공속 +\(Int((progression.unitSpeedMultiplier(unit.id) - 1) * 100))%")
@@ -232,10 +237,16 @@ struct UnitUpgradeRow: View {
             .buttonStyle(.plain)
             .accessibilityLabel(Text("\(unit.localizedName) 능력치 보기"))
             Spacer()
-            UpgradeButton(cost: cost, gems: progression.save.gems) {
-                app.mutate { try? $0.upgradeUnit(unit.id) }
-                AudioManager.shared.play(.merge)
-                Haptics.success()
+            if cost == nil, let awaken = progression.awakenCost(unit.id), !locked {
+                UpgradeButton(cost: awaken, gems: progression.save.gems, title: String(localized: "각성")) {
+                    app.awaken(unit)
+                }
+            } else {
+                UpgradeButton(cost: cost, gems: progression.save.gems) {
+                    app.mutate { try? $0.upgradeUnit(unit.id) }
+                    AudioManager.shared.play(.merge)
+                    Haptics.success()
+                }
             }
         }
         .padding(12)
@@ -301,13 +312,14 @@ struct SlotUpgradeRow: View {
 struct UpgradeButton: View {
     let cost: Int?
     let gems: Int
+    var title: String = String(localized: "강화")
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             if let cost {
                 VStack(spacing: 0) {
-                    Text("강화").font(.display(15))
+                    Text(title).font(.display(15))
                     HStack(spacing: 2) {
                         ArtImage("ic_gem", size: 15)
                         Text("\(cost)").font(.display(14)).monospacedDigit()

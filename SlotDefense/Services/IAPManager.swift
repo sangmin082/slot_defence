@@ -69,6 +69,7 @@ final class IAPManager: ObservableObject {
                 if case .verified(let transaction) = verification {
                     await transaction.finish()
                     setAdsRemoved(true)
+                    Analytics.signal("iap.purchased", ["product": product.id])
                     message = String(localized: "광고가 제거되었어요. 감사합니다!")
                 } else {
                     message = String(localized: "구매를 확인하지 못했어요.")

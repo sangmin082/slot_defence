@@ -203,6 +203,8 @@ public struct EndlessParams: Codable, Sendable, Equatable {
     public var maxSpeedMultiplier: Double
     /// 적 구성 덮어쓰기 (주간 이벤트). 없으면 baseChapter 의 구성
     public var composition: [String: Double]? = nil
+    /// 보스 차례 덮어쓰기 (보스 러시). 있으면 bossEvery 마다 이 순서로 나온다
+    public var bosses: [String]? = nil
 }
 
 public struct StageTable: Codable, Sendable, Equatable {
@@ -214,6 +216,7 @@ public struct StageTable: Codable, Sendable, Equatable {
     public var daily: EndlessParams
     /// 무한 모드 해금 챕터 (이 챕터 클리어 시)
     public var endlessUnlockChapter: Int
+    public var bossRush: BossRushParams? = nil
 }
 
 // MARK: - 강화
@@ -224,6 +227,26 @@ public struct UnitUpgradeParams: Codable, Sendable, Equatable {
     public var speedPerLevel: Double
     public var costBase: Double
     public var costGrowth: Double
+    /// 최대 레벨 이후 각성 (없으면 각성 없음)
+    public var awakening: AwakeningParams? = nil
+}
+
+public struct AwakeningParams: Codable, Sendable, Equatable {
+    /// 단계별 보석 비용 (개수 = 최대 단계)
+    public var costs: [Int]
+    /// 단계마다 공격력·공격 속도 증가
+    public var damagePerStage: Double
+    public var speedPerStage: Double
+}
+
+/// 보스 러시: 매 웨이브 보스가 나온다. 쓰러뜨린 보스 수로 겨룬다
+public struct BossRushParams: Codable, Sendable, Equatable {
+    /// 이 챕터를 깨면 열린다
+    public var unlockChapter: Int
+    public var gemsPerBoss: Double
+    /// 차례로 나올 보스 (enemies.json id)
+    public var bosses: [String]
+    public var params: EndlessParams
 }
 
 public enum SlotUpgradeKind: String, Codable, Sendable, CaseIterable {
@@ -392,6 +415,18 @@ extension GameData {
             guard let unitId = symbol.unitId, unit(unitId) != nil else {
                 throw GameDataError.invalid("심볼 \(symbol.id) 의 유닛이 없습니다")
             }
+        }
+        if let rush = stages.bossRush {
+            let ids = rush.bosses + Array(rush.params.composition?.keys ?? [:].keys)
+            for id in ids where enemy(id) == nil {
+                throw GameDataError.invalid("보스 러시의 적 \(id) 이 없습니다")
+            }
+            if rush.bosses.isEmpty || rush.params.bossEvery != 1 {
+                throw GameDataError.invalid("보스 러시 설정이 잘못되었습니다")
+            }
+        }
+        if let awakening = upgrades.unit.awakening, awakening.costs.contains(where: { $0 <= 0 }) {
+            throw GameDataError.invalid("각성 비용이 잘못되었습니다")
         }
         for chapter in stages.chapters {
             for id in chapter.composition.keys + [chapter.bossId, chapter.chapterBossId, chapter.eliteId] where enemy(id) == nil {

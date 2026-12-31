@@ -4,7 +4,16 @@
   "damagePerLevel": 0.05,
   "speedPerLevel": 0.01,
   "costBase": 10,
-  "costGrowth": 1.15
+  "costGrowth": 1.15,
+  "awakening": {
+   "costs": [
+    500,
+    900,
+    1500
+   ],
+   "damagePerStage": 0.15,
+   "speedPerStage": 0.04
+  }
  },
  "slot": [
   {

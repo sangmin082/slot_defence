@@ -195,6 +195,11 @@ LEADERBOARDS = [
     # 주간 이벤트: 매주 월요일 0시(한국 시간 = 일요일 15시 UTC)에 새로 시작하는 반복 리더보드
     {"suffix": ".event_wave", "ref": "Weekly event wave", "key": "event_wave", "weekly": True,
      "ko": "주간 이벤트 최고 웨이브", "en": "Weekly Event: Best Wave"},
+    # 오늘의 시드: 매일 0시(한국 시간)에 새로 시작하는 반복 리더보드 (1.1.0)
+    {"suffix": ".daily_seed", "ref": "Daily seed wave", "key": "daily_seed", "daily": True,
+     "ko": "오늘의 시드 웨이브", "en": "Daily Seed: Wave"},
+    {"suffix": ".boss_rush", "ref": "Boss rush bosses", "key": "boss_rush",
+     "ko": "보스 러시 처치 수", "en": "Boss Rush: Bosses Defeated"},
 ]
 
 
@@ -205,6 +210,15 @@ def weekly_start():
     start = (now + datetime.timedelta(days=days)).replace(hour=15, minute=0, second=0, microsecond=0)
     if start <= now:
         start += datetime.timedelta(days=7)
+    return start.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def daily_start():
+    """다음 0시 KST (= 15:00 UTC)"""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    start = now.replace(hour=15, minute=0, second=0, microsecond=0)
+    if start <= now:
+        start += datetime.timedelta(days=1)
     return start.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
@@ -221,6 +235,9 @@ def ensure_leaderboards(app_id, bundle_id):
             if spec.get("weekly"):
                 attributes.update({"recurrenceStartDate": weekly_start(), "recurrenceDuration": "PT168H",
                                    "recurrenceRule": "FREQ=DAILY;INTERVAL=7"})
+            if spec.get("daily"):
+                attributes.update({"recurrenceStartDate": daily_start(), "recurrenceDuration": "PT24H",
+                                   "recurrenceRule": "FREQ=DAILY;INTERVAL=1"})
             board = call("POST", "/v1/gameCenterLeaderboards", body={"data": {
                 "type": "gameCenterLeaderboards", "attributes": attributes,
                 "relationships": {"gameCenterDetail": ref("gameCenterDetails", detail["id"])}}})["data"]

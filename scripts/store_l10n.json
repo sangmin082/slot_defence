@@ -13,7 +13,9 @@
   "leaderboards": {
    "endless_wave": "エンドレス：最高ウェーブ",
    "daily_wave": "デイリーチャレンジ：ウェーブ",
-   "event_wave": "ウィークリーイベント：最高ウェーブ"
+   "event_wave": "ウィークリーイベント：最高ウェーブ",
+   "daily_seed": "今日のシード ウェーブ",
+   "boss_rush": "ボスラッシュ 撃破数"
   },
   "app_event": {
    "name": "ウィークリーイベント",
@@ -35,7 +37,9 @@
   "leaderboards": {
    "endless_wave": "無盡模式：最高波次",
    "daily_wave": "每日挑戰波次",
-   "event_wave": "每週活動：最高波次"
+   "event_wave": "每週活動：最高波次",
+   "daily_seed": "今日種子 波次",
+   "boss_rush": "首領連戰 擊敗數"
   },
   "app_event": {
    "name": "每週活動",

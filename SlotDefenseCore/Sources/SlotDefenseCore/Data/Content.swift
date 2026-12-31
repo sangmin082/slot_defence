@@ -7,6 +7,7 @@ public enum AchievementMetric: String, Codable, Sendable, CaseIterable {
     case spins, kills, jackpots, merges, victories
     case goldGoblins, fevers, bestCombo, checkInDays
     case enemiesDiscovered, skinsOwned, eventBestWave
+    case bossRushBest, awakenings
 }
 
 public struct AchievementDef: Codable, Sendable, Equatable, Identifiable {

@@ -29,6 +29,8 @@ public enum StageMode: Equatable, Sendable {
     case daily(seed: UInt64)
     /// 주간 이벤트 (주 번호)
     case event(week: Int)
+    /// 보스 러시
+    case bossRush
 }
 
 /// 전투 한 판의 정의. 캠페인은 웨이브가 정해져 있고, 무한·데일리는 필요할 때 만든다.
@@ -56,6 +58,7 @@ public struct StageDefinition: Equatable, Sendable {
         case .endless: return "∞"
         case .daily: return "Daily"
         case .event: return "Event"
+        case .bossRush: return "Boss Rush"
         }
     }
 }

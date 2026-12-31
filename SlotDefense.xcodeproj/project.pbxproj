@@ -19,8 +19,10 @@
 		2254E3E640F1FC971C02E56B /* OFL-Jua.txt in Resources */ = {isa = PBXBuildFile; fileRef = CDAD500440A3C852291435AB /* OFL-Jua.txt */; };
 		2C9DD91D858B2303F221D75F /* AudioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7B5602E1ACF4A230DBF2D9A /* AudioManager.swift */; };
 		382708C061E2BF6EF1EFAEED /* UnitInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98C6D0BDC0D44693B5C58C86 /* UnitInfoView.swift */; };
+		389A8E49D91373DACA7AAF68 /* TelemetryDeck in Frameworks */ = {isa = PBXBuildFile; productRef = 9D8CF1F40ADD768EB15161E2 /* TelemetryDeck */; };
 		43A19992E1A022B18EDF17A2 /* SlotDefenseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA222B2282C4E3B85CE2739 /* SlotDefenseApp.swift */; };
 		455ED57C8159DDA90532A428 /* BlackHanSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8B4241E1D299BB37182A93E0 /* BlackHanSans-Regular.ttf */; };
+		4DCD26C4170C164A3C331375 /* Analytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 687BC9492F5EEB86F05EC908 /* Analytics.swift */; };
 		53CF35DACCA4C9E764BFCC45 /* Jua-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 37A5285AF2983815CE6331E7 /* Jua-Regular.ttf */; };
 		56765647351A88446A680413 /* coin.wav in Resources */ = {isa = PBXBuildFile; fileRef = 9F043E023E4DE49E4197CE72 /* coin.wav */; };
 		5B09316BC361DF30A1F72FD4 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD3C51A2DE98F31B3EB59B79 /* Theme.swift */; };
@@ -98,6 +100,7 @@
 		5F573A67435327822A175A04 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
 		5FE758E14C636025A4F09748 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		60E0608F87D3A56E4A762149 /* Textures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Textures.swift; sourceTree = "<group>"; };
+		687BC9492F5EEB86F05EC908 /* Analytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analytics.swift; sourceTree = "<group>"; };
 		6D397F01BBB3536189203193 /* FeatureViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureViews.swift; sourceTree = "<group>"; };
 		7240668B27D9E13320A9EBAE /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		764B6560D4192B62441E1B61 /* merge.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = merge.wav; sourceTree = "<group>"; };
@@ -135,6 +138,7 @@
 				8C1D73CA836C53C0B7C9862E /* SlotDefenseCore in Frameworks */,
 				0AF08603369ABE99E3118924 /* GoogleMobileAds in Frameworks */,
 				97AE9747ECAE36CC1F22F088 /* GoogleUserMessagingPlatform in Frameworks */,
+				389A8E49D91373DACA7AAF68 /* TelemetryDeck in Frameworks */,
 				78D99E733744EF69C59C19D5 /* GameKit.framework in Frameworks */,
 				8625905AAA63149D647D65BD /* StoreKit.framework in Frameworks */,
 				1ABFC2D80E13D429AF743EE7 /* AppTrackingTransparency.framework in Frameworks */,
@@ -242,6 +246,7 @@
 			isa = PBXGroup;
 			children = (
 				0A02A403DC36DE435035454E /* AdManager.swift */,
+				687BC9492F5EEB86F05EC908 /* Analytics.swift */,
 				E7B5602E1ACF4A230DBF2D9A /* AudioManager.swift */,
 				3FDE00B79BB5261C5588CE4D /* CloudSync.swift */,
 				4B057926BBBA5BC1F6882BC5 /* GameCenterManager.swift */,
@@ -323,6 +328,7 @@
 				F00D728A9A552E5EBBA7BE31 /* SlotDefenseCore */,
 				EADADC50BF9A1401D0EA2582 /* GoogleMobileAds */,
 				5F23404702E81205F77B54D6 /* GoogleUserMessagingPlatform */,
+				9D8CF1F40ADD768EB15161E2 /* TelemetryDeck */,
 			);
 			productName = SlotDefense;
 			productReference = D720E900336B953CDB99FDD3 /* SlotDefense.app */;
@@ -357,6 +363,7 @@
 			packageReferences = (
 				070FB90B75276D67F6931CB4 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
 				4F545D5744F4A2F4A4C8DB00 /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */,
+				E2A94B0F79B7A8726EAF10DE /* XCRemoteSwiftPackageReference "SwiftSDK" */,
 				36ADCEEFBAE1B11215467025 /* XCLocalSwiftPackageReference "SlotDefenseCore" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -410,6 +417,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C3FC750FCD3BE006A4B308E2 /* AdManager.swift in Sources */,
+				4DCD26C4170C164A3C331375 /* Analytics.swift in Sources */,
 				0A865F9A5C0ACA5328272DB3 /* AppState.swift in Sources */,
 				2C9DD91D858B2303F221D75F /* AudioManager.swift in Sources */,
 				D61235C1AE5DA41EFE280E86 /* BattleScene.swift in Sources */,
@@ -508,7 +516,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0.2;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -623,7 +631,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0.2;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -681,6 +689,14 @@
 				minimumVersion = 3.0.0;
 			};
 		};
+		E2A94B0F79B7A8726EAF10DE /* XCRemoteSwiftPackageReference "SwiftSDK" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/TelemetryDeck/SwiftSDK";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -688,6 +704,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 4F545D5744F4A2F4A4C8DB00 /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */;
 			productName = GoogleUserMessagingPlatform;
+		};
+		9D8CF1F40ADD768EB15161E2 /* TelemetryDeck */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E2A94B0F79B7A8726EAF10DE /* XCRemoteSwiftPackageReference "SwiftSDK" */;
+			productName = TelemetryDeck;
 		};
 		EADADC50BF9A1401D0EA2582 /* GoogleMobileAds */ = {
 			isa = XCSwiftPackageProductDependency;

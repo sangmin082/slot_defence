@@ -417,5 +417,33 @@
     "bossEvery": 10,
     "speedGrowthPerWave": 0.01,
     "maxSpeedMultiplier": 1.8
+  },
+  "bossRush": {
+    "unlockChapter": 5,
+    "gemsPerBoss": 5,
+    "bosses": [
+      "bossOgreKing",
+      "bossWyvern",
+      "bossDemon",
+      "bossGolem",
+      "bossKraken",
+      "bossTroll",
+      "bossLich"
+    ],
+    "params": {
+      "baseChapter": 1,
+      "hpGrowthPerWave": 0.12,
+      "enemiesPerWave": 2,
+      "enemiesGrowthPerWave": 0.05,
+      "bossEvery": 1,
+      "speedGrowthPerWave": 0.01,
+      "maxSpeedMultiplier": 1.6,
+      "composition": {
+        "goblin": 4,
+        "orc": 3,
+        "wolf": 2,
+        "bat": 1
+      }
+    }
   }
 }
