@@ -669,9 +669,12 @@ def draft_submission(app_id, version_id):
             "type": "reviewSubmissionItems",
             "relationships": {"reviewSubmission": ref("reviewSubmissions", submission),
                               "appStoreVersion": ref("appStoreVersions", version_id)}}})
-    # 초안 상태의 앱 내 이벤트도 같은 제출에 넣는다 (앱이 한 번 승인된 뒤에만 된다)
+    # 초안 상태의 앱 내 이벤트도 같은 제출에 넣는다 (앱이 한 번 승인된 뒤에만 된다).
+    # 반려된 이벤트는 다시 넣지 않는다 (예: 매주 반복되는 '주간 이벤트'는 가이드라인 2.3.13 으로 반려됨)
     for event in call("GET", f"/v1/apps/{app_id}/appEvents", {"limit": 50})["data"]:
-        if event["attributes"].get("eventState") not in ("DRAFT", "READY_FOR_REVIEW", "REJECTED"):
+        if event["attributes"].get("eventState") not in ("DRAFT", "READY_FOR_REVIEW"):
+            continue
+        if event["attributes"].get("referenceName") == "Weekly Events":
             continue
         if ("appEvent", event["id"]) in linked:
             continue

@@ -8,9 +8,9 @@ on:
         type: boolean
         default: true
       event:
-        description: 앱 내 이벤트(주간 이벤트) 초안 만들기
+        description: "앱 내 이벤트(주간 이벤트) 초안 만들기 — 반복 이벤트라 2.3.13 으로 반려됨, 쓰지 말 것"
         type: boolean
-        default: true
+        default: false
       weeks:
         description: 앱 내 이벤트 기간(주, 최대 4)
         default: "4"
