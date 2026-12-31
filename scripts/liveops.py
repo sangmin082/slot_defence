@@ -162,6 +162,29 @@ EVENT = {
 }
 
 
+# 설날 한정 (2027-02-01 ~ 02-14, 한국 시간). 게임 안에서는 events.json 의 lunarNewYear2027 (5·6주차)
+LUNAR_EVENT = {
+    "reference": "Lunar New Year 2027",
+    "badge": "SPECIAL_EVENT",
+    "deep_link": "slotdefense://event",
+    "priority": "HIGH",
+    "art": "lunar_new_year",
+    # 한국 시간 0시 = 전날 15시 UTC. 노출은 시작 14일 전부터(애플 최대)
+    "schedule": {"publishStart": "2027-01-17T15:00:00Z", "eventStart": "2027-01-31T15:00:00Z",
+                 "eventEnd": "2027-02-14T14:59:00Z"},
+    "texts": {
+        "ko": ("새해 복 축제", "설날 2주 한정 이벤트! 한정 스킨을 받아 가세요",
+               "골드 30% 추가, 황금 고블린 대량 출현! 20웨이브를 넘으면 한정 스킨 '설빔 궁수'를 드려요. 2월 14일까지."),
+        "en-US": ("Lunar New Year Festival", "Two weeks only: earn a limited skin!",
+                  "30% more gold and golden goblins everywhere! Clear wave 20 for the limited Hanbok Archer skin. Until Feb 14."),
+        "ja": ("旧正月フェスティバル", "旧正月2週間限定！限定スキンをゲット",
+               "ゴールド30%アップ、黄金ゴブリン大量出現！ウェーブ20突破で限定スキン「韓服の射手」をプレゼント。2月14日まで。"),
+        "zh-Hant": ("新春慶典", "新春兩週限定！領取限定造型",
+                    "金幣多得30%，黃金哥布林大量出沒！突破第20波即可獲得限定造型「韓服弓箭手」。活動至2月14日。"),
+    },
+}
+
+
 # ---------------------------------------------------------------- 리더보드
 
 LEADERBOARDS = [
@@ -228,10 +251,10 @@ def territories():
     return [t["id"] for t in items if t["id"] not in asc.EXCLUDED_TERRITORIES]
 
 
-def ensure_event(app_id, weeks):
+def ensure_event(app_id, weeks, spec=EVENT):
     events = call("GET", f"/v1/apps/{app_id}/appEvents", {"limit": 50})["data"]
     for event in events:
-        if event["attributes"].get("referenceName") != EVENT["reference"]:
+        if event["attributes"].get("referenceName") != spec["reference"]:
             continue
         state = event["attributes"].get("eventState")
         if state in ("DRAFT", "READY_FOR_REVIEW", "REJECTED"):
@@ -240,28 +263,32 @@ def ensure_event(app_id, weeks):
         if state not in ("PAST", "ARCHIVED"):
             print(f"앱 내 이벤트가 이미 제출·게시됐습니다 ({state}) — 새로 만들지 않습니다")
             return None
-    # 이벤트는 심사(보통 하루~이틀)를 거쳐야 하므로 다다음 월요일에 시작, 일주일 전부터 노출
-    start = next_monday(datetime.date.today()) + datetime.timedelta(days=7)
-    end = start + datetime.timedelta(days=min(31, weeks * 7) - 1)
-    publish = max(start - datetime.timedelta(days=7), datetime.date.today() + datetime.timedelta(days=1))
-    stamp = lambda day, hour=0: f"{day.isoformat()}T{hour:02d}:00:00Z"
+    if "schedule" in spec:
+        schedule = dict(spec["schedule"])
+    else:
+        # 이벤트는 심사(보통 하루~이틀)를 거쳐야 하므로 다다음 월요일에 시작, 일주일 전부터 노출
+        start = next_monday(datetime.date.today()) + datetime.timedelta(days=7)
+        end = start + datetime.timedelta(days=min(31, weeks * 7) - 1)
+        publish = max(start - datetime.timedelta(days=7), datetime.date.today() + datetime.timedelta(days=1))
+        stamp = lambda day, hour=0: f"{day.isoformat()}T{hour:02d}:00:00Z"
+        schedule = {"publishStart": stamp(publish), "eventStart": stamp(start), "eventEnd": stamp(end, 23)}
     return call("POST", "/v1/appEvents", body={"data": {
         "type": "appEvents",
         "attributes": {
-            "referenceName": EVENT["reference"], "badge": EVENT["badge"], "deepLink": EVENT["deep_link"],
-            "primaryLocale": "ko", "priority": "NORMAL", "purpose": "APPROPRIATE_FOR_ALL_USERS",
+            "referenceName": spec["reference"], "badge": spec["badge"], "deepLink": spec["deep_link"],
+            "primaryLocale": "ko", "priority": spec.get("priority", "NORMAL"), "purpose": "APPROPRIATE_FOR_ALL_USERS",
             "purchaseRequirement": "NO_COST_ASSOCIATED",
-            "territorySchedules": [{"territories": territories(), "publishStart": stamp(publish),
-                                    "eventStart": stamp(start), "eventEnd": stamp(end, 23)}],
+            "territorySchedules": [{"territories": territories(), **schedule}],
         },
         "relationships": {"app": ref("apps", app_id)},
     }})["data"]
 
 
-def ensure_event_texts(event):
+def ensure_event_texts(event, spec=EVENT):
+    art = EVENT_ART / spec["art"] if "art" in spec else EVENT_ART
     have = call("GET", f"/v1/appEvents/{event['id']}/localizations", {"limit": 10})["data"]
     have_locales = {item["attributes"]["locale"]: item for item in have}
-    for locale, (name, short, long) in EVENT["texts"].items():
+    for locale, (name, short, long) in spec["texts"].items():
         localization = have_locales.get(locale)
         attributes = {"name": name[:30], "shortDescription": short[:50], "longDescription": long[:120]}
         if localization is None:
@@ -281,7 +308,7 @@ def ensure_event_texts(event):
             else:
                 kinds.add(shot["attributes"].get("appEventAssetType"))
         for kind, file in (("EVENT_CARD", "card_1920x1080.png"), ("EVENT_DETAILS_PAGE", "details_1080x1920.png")):
-            path = EVENT_ART / file
+            path = art / file
             if kind not in kinds and path.exists():
                 upload("appEventScreenshots", {"appEventAssetType": kind},
                        {"appEventLocalization": ref("appEventLocalizations", localization["id"])}, path, checksum=False)
@@ -292,6 +319,7 @@ def main():
     parser.add_argument("--bundle-id", required=True)
     parser.add_argument("--no-achievements", action="store_true")
     parser.add_argument("--no-event", action="store_true")
+    parser.add_argument("--lunar", action="store_true", help="설날 한정 앱 내 이벤트 초안")
     parser.add_argument("--weeks", type=int, default=4, help="앱 내 이벤트 기간 (최대 31일)")
     args = parser.parse_args()
 
@@ -306,6 +334,10 @@ def main():
         event = step("앱 내 이벤트 초안", lambda: ensure_event(app_id, args.weeks))
         if event:
             step("앱 내 이벤트 문구·그림", lambda: ensure_event_texts(event))
+    if args.lunar:
+        lunar = step("설날 앱 내 이벤트 초안", lambda: ensure_event(app_id, 2, LUNAR_EVENT))
+        if lunar:
+            step("설날 앱 내 이벤트 문구·그림", lambda: ensure_event_texts(lunar, LUNAR_EVENT))
 
     lines = ["## 라이브 운영 준비", "", "### 끝난 것"] + [f"- {label}" for label in done if not label.startswith("업적 ")]
     made = [label for label in done if label.startswith("업적 ")]
@@ -316,7 +348,7 @@ def main():
     lines += [
         "", "### 웹에서 할 것",
         "- 다음 앱 버전 페이지 → **Game Center** 에서 업적·리더보드를 버전에 넣고 함께 심사 제출",
-        "- 앱이 승인된 뒤 **앱 내 이벤트 → 주간 이벤트** 초안을 열어 일정 확인 후 **심사에 제출**",
+        "- 설날 앱 내 이벤트 초안은 1.0.2 와 같은 심사 제출에 들어간다 (release.py)",
     ]
     asc.summary("\n".join(lines))
 

@@ -145,7 +145,8 @@ struct LiveOpsTests {
         #expect(EventTable.weekIndex(for: date(2026, 12, 27, 12), calendar: utc) == -1)
         let events = gameData.events
         #expect(events.event(week: 0)?.id != events.event(week: 1)?.id)
-        #expect(events.event(week: events.events.count)?.id == events.event(week: 0)?.id)
+        let cycle = events.events.filter { !$0.isLimited }.count
+        #expect(events.event(week: cycle * 2)?.id == events.event(week: 0)?.id)
         #expect(events.event(week: -1) != nil)
     }
 
@@ -271,5 +272,43 @@ struct LiveOpsTests {
         battle.debugPlace(unitId: "sword", grade: 2)
         for _ in 0..<(60 * 20) { battle.step() }
         #expect(battle.stats.killsByEnemy["goblin", default: 0] >= 1)
+    }
+
+    // MARK: 기간 한정 이벤트 (설날)
+
+    @Test func limitedEventOverridesRotationOnItsWeeks() throws {
+        let events = gameData.events
+        let limited = try #require(events.events.first { $0.id == "lunarNewYear2027" })
+        #expect(events.event(week: 5)?.id == limited.id)
+        #expect(events.event(week: 6)?.id == limited.id)
+        // 다른 주의 순환은 그대로
+        let regular = events.events.filter { !$0.isLimited }
+        for week in [0, 1, 4, 7, 12] {
+            #expect(events.event(week: week)?.id == regular[week % regular.count].id)
+        }
+        // 2027-02-01(월) 이 5주차, 끝은 2027-02-15 0시
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Asia/Seoul")!
+        let feb1 = calendar.date(from: DateComponents(year: 2027, month: 2, day: 1, hour: 9))!
+        #expect(EventTable.weekIndex(for: feb1, calendar: calendar) == 5)
+        let end = events.endDate(of: limited, after: feb1, calendar: calendar)
+        #expect(end == calendar.date(from: DateComponents(year: 2027, month: 2, day: 15)))
+    }
+
+    @Test func limitedEventGivesSkinOnceAndItCannotBeBought() throws {
+        var p = progression(clearChapters(1))
+        var stats = BattleStats()
+        stats.wavesCleared = 22
+        let first = p.recordEvent(week: 5, stats: stats)
+        #expect(first.eventSkins == ["archer_hanbok"])
+        #expect(p.ownsSkin("archer_hanbok"))
+        try p.equipSkin("archer_hanbok", unitId: "archer")
+        // 둘째 주에는 보석만 다시 받고 스킨은 또 주지 않는다
+        let second = p.recordEvent(week: 6, stats: stats)
+        #expect(second.eventMilestones == [10, 20])
+        #expect(second.eventSkins.isEmpty)
+        #expect(p.save.ownedSkins.filter { $0 == "archer_hanbok" }.count == 1)
+        var other = progression { $0.gems = 9999 }
+        #expect(throws: SkinError.eventOnly) { try other.buySkin("archer_hanbok") }
     }
 }

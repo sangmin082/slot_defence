@@ -3,7 +3,7 @@ import Foundation
 // 업적 · 리뷰 요청 · 알림 일정 · 주간 이벤트 · 스킨 · 도감
 
 public enum SkinError: Error, Equatable, Sendable {
-    case unknown, owned, notEnoughGems, notOwned
+    case unknown, owned, notEnoughGems, notOwned, eventOnly
 }
 
 /// 기기에서 예약할 알림 하나
@@ -155,6 +155,10 @@ extension Progression {
                 save.weekly.claimed.append(milestone.wave)
                 reward.gems += milestone.gems
                 reward.eventMilestones.append(milestone.wave)
+                if let skin = milestone.skin, !save.ownedSkins.contains(skin) {
+                    save.ownedSkins.append(skin)
+                    reward.eventSkins.append(skin)
+                }
             }
         }
         save.gems += reward.gems
@@ -172,6 +176,7 @@ extension Progression {
     public mutating func buySkin(_ id: String) throws {
         guard let skin = data.skin(id) else { throw SkinError.unknown }
         guard !ownsSkin(id) else { throw SkinError.owned }
+        guard !skin.isEventOnly else { throw SkinError.eventOnly }
         guard save.gems >= skin.price else { throw SkinError.notEnoughGems }
         save.gems -= skin.price
         save.ownedSkins.append(id)

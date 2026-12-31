@@ -21,11 +21,11 @@ struct EventCard: View {
                         }
                     VStack(alignment: .leading, spacing: 2) {
                         HStack(spacing: 6) {
-                            Text("주간 이벤트").font(.game(12))
+                            Text(event.isLimited ? String(localized: "한정 이벤트") : String(localized: "주간 이벤트")).font(.game(12))
                                 .padding(.horizontal, 7).padding(.vertical, 2)
-                                .background(Capsule().fill(Theme.crimson))
+                                .background(Capsule().fill(event.isLimited ? Theme.brass : Theme.crimson))
                                 .foregroundStyle(.white)
-                            Text(daysLeftText).font(.game(12)).foregroundStyle(Theme.parchment.opacity(0.7))
+                            Text(daysLeftText(event)).font(.game(12)).foregroundStyle(Theme.parchment.opacity(0.7))
                         }
                         Text(event.localizedName).font(.display(19)).foregroundStyle(Theme.brass)
                         Text(unlocked ? subtitle(state, event) : String(localized: "챕터 1 클리어 시 해금"))
@@ -51,8 +51,8 @@ struct EventCard: View {
         return String(localized: "최고 \(state.bestWave)웨이브 · 이번 주 보상 완료!")
     }
 
-    private var daysLeftText: String {
-        let end = EventTable.nextWeekStart(after: Date())
+    private func daysLeftText(_ event: EventDef) -> String {
+        let end = app.data.events.endDate(of: event, after: Date())
         let hours = max(0, Int(end.timeIntervalSinceNow / 3600))
         return hours >= 24 ? String(localized: "\(hours / 24)일 남음") : String(localized: "\(max(1, hours))시간 남음")
     }
@@ -80,6 +80,10 @@ struct EventSheet: View {
                             ArtImage(done ? "ic_check" : "ic_star_empty", size: 22)
                             Text("\(milestone.wave)웨이브 돌파").font(.game(15))
                             Spacer()
+                            if let skinId = milestone.skin, let skin = app.data.skin(skinId) {
+                                ArtImage(ArtName.skin(skin.id), size: 26)
+                                Text(skin.localizedName).font(.game(12)).lineLimit(1).minimumScaleFactor(0.6)
+                            }
                             ArtImage("ic_gem", size: 20)
                             Text("+\(milestone.gems)").font(.display(16))
                         }
@@ -296,9 +300,17 @@ struct SkinPicker: View {
                            price: nil) { app.equipSkin(nil, unitId: unitId) }
                     ForEach(skins) { skin in
                         let owned = app.progression.ownsSkin(skin.id)
-                        option(name: skin.localizedName, art: ArtName.skin(skin.id), on: equipped == skin.id,
-                               price: owned ? nil : skin.price) {
-                            if owned { app.equipSkin(skin, unitId: unitId) } else { app.buySkin(skin) }
+                        if skin.isEventOnly && !owned {
+                            option(name: skin.localizedName, art: ArtName.skin(skin.id), on: false, price: nil,
+                                   note: String(localized: "한정 이벤트 보상")) {
+                                app.showToast(String(localized: "한정 이벤트에서 받을 수 있어요"))
+                            }
+                            .opacity(0.6)
+                        } else {
+                            option(name: skin.localizedName, art: ArtName.skin(skin.id), on: equipped == skin.id,
+                                   price: owned ? nil : skin.price) {
+                                if owned { app.equipSkin(skin, unitId: unitId) } else { app.buySkin(skin) }
+                            }
                         }
                     }
                 }
@@ -306,12 +318,16 @@ struct SkinPicker: View {
         }
     }
 
-    private func option(name: String, art: String, on: Bool, price: Int?, action: @escaping () -> Void) -> some View {
+    private func option(name: String, art: String, on: Bool, price: Int?, note: String? = nil,
+                        action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(spacing: 2) {
                 ArtImage(art, size: 44)
                 Text(name).font(.game(10)).lineLimit(1).minimumScaleFactor(0.6)
-                if let price {
+                if let note {
+                    Text(note).font(.game(9)).lineLimit(1).minimumScaleFactor(0.6)
+                        .foregroundStyle(Theme.brass)
+                } else if let price {
                     HStack(spacing: 2) { ArtImage("ic_gem", size: 12); Text("\(price)").font(.display(11)) }
                 } else {
                     Text(on ? String(localized: "장착 중") : String(localized: "장착")).font(.game(10))

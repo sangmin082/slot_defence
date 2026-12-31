@@ -11,6 +11,10 @@ on:
         description: "앱 내 이벤트(주간 이벤트) 초안 만들기 — 반복 이벤트라 2.3.13 으로 반려됨, 쓰지 말 것"
         type: boolean
         default: false
+      lunar:
+        description: 설날 한정 앱 내 이벤트(2027-02-01~14) 초안 만들기
+        type: boolean
+        default: false
       weeks:
         description: 앱 내 이벤트 기간(주, 최대 4)
         default: "4"
@@ -38,4 +42,5 @@ jobs:
           args=(--bundle-id com.slotdefense.game --weeks "${{ inputs.weeks }}")
           [ "${{ inputs.achievements }}" = "false" ] && args+=(--no-achievements)
           [ "${{ inputs.event }}" = "false" ] && args+=(--no-event)
+          [ "${{ inputs.lunar }}" = "true" ] && args+=(--lunar)
           python3 scripts/liveops.py "${args[@]}"

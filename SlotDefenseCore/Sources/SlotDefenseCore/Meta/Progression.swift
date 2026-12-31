@@ -9,6 +9,8 @@ public struct RewardSummary: Equatable, Sendable {
     public var newBest = false
     /// 이번 판에 받은 주간 이벤트 마일스톤 웨이브
     public var eventMilestones: [Int] = []
+    /// 이번 판에 새로 받은 한정 이벤트 스킨
+    public var eventSkins: [String] = []
 
     public init() {}
 }

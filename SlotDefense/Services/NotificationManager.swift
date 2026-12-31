@@ -26,7 +26,13 @@ final class NotificationManager {
         center.removeAllPendingNotificationRequests()
         center.setBadgeCount(0)
         guard enabled else { return }
-        let plan = progression.plannedNotifications(now: Date())
+        let events = progression.data.events
+        let plan = progression.plannedNotifications(now: Date()).filter { item in
+            // 한정 이벤트가 2주 이어질 때 둘째 주엔 '새 이벤트' 알림을 보내지 않는다
+            guard item.kind == .weeklyEvent else { return true }
+            let week = EventTable.weekIndex(for: item.date)
+            return events.event(week: week)?.id != events.event(week: week - 1)?.id
+        }
         center.getNotificationSettings { settings in
             guard settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional else { return }
             for item in plan {
@@ -41,8 +47,14 @@ final class NotificationManager {
                         ? String(localized: "성이 위험해요! 슬롯을 돌려 몬스터를 막아 주세요.")
                         : String(localized: "출석 보상과 일일 미션 보석이 쌓여 있어요.")
                 case .weeklyEvent:
-                    content.title = String(localized: "새 주간 이벤트 시작!")
-                    content.body = String(localized: "이번 주 특별 규칙으로 도전하고 마일스톤 보석을 받으세요.")
+                    let event = events.event(week: EventTable.weekIndex(for: item.date))
+                    if let event, event.isLimited {
+                        content.title = String(localized: "한정 이벤트 시작! \(event.localizedName)")
+                        content.body = String(localized: "기간 한정 규칙으로 도전하고 한정 보상을 받으세요.")
+                    } else {
+                        content.title = String(localized: "새 주간 이벤트 시작!")
+                        content.body = String(localized: "이번 주 특별 규칙으로 도전하고 마일스톤 보석을 받으세요.")
+                    }
                 }
                 content.sound = .default
                 let components = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: item.date)

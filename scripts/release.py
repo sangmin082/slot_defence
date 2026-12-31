@@ -37,6 +37,7 @@ LOCALES = {
         "subtitle": '랜덤 디펜스 · 합성 · 운빨 전략',
         # 업데이트할 때마다 바꾼다 (첫 버전에는 쓰이지 않음)
         "whatsNew": """1.0.2 업데이트
+- 설날 한정 이벤트 '새해 복 축제'(2월 1일~14일): 20웨이브 돌파 시 한정 스킨 '설빔 궁수'
 - iCloud 동기화: 같은 Apple 계정의 다른 기기에서도 진행 상황이 이어져요
 - 주간 이벤트 순위: 이번 주 최고 웨이브로 Game Center 순위 경쟁
 - 일본어·중국어(번체) 지원
@@ -100,6 +101,7 @@ LOCALES = {
         "name": 'Slot Defense: Merge & Spin',
         "subtitle": 'Random Defense · Merge · Luck',
         "whatsNew": """Version 1.0.2
+- Lunar New Year Festival (Feb 1–14): clear wave 20 for the limited Hanbok Archer skin
 - iCloud sync: continue your progress on any device with the same Apple Account
 - Weekly Event leaderboard: compete for the best wave each week on Game Center
 - Japanese and Traditional Chinese support

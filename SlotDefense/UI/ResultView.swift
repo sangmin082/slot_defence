@@ -74,6 +74,15 @@ struct ResultView: View {
                             .font(.display(15)).foregroundStyle(Theme.brass)
                     }
                 }
+                ForEach(outcome.reward.eventSkins, id: \.self) { id in
+                    if let skin = app.data.skin(id) {
+                        HStack(spacing: 8) {
+                            ArtImage(ArtName.skin(skin.id), size: 40)
+                            Text("한정 스킨 획득! \(skin.localizedName)")
+                                .font(.display(16)).foregroundStyle(Theme.brass).inkOutline(1)
+                        }
+                    }
+                }
                 if outcome.reward.endlessUnlocked {
                     HStack(spacing: 6) {
                         ArtImage("ic_endless", size: 28)

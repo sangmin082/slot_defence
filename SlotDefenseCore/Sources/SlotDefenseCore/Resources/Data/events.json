@@ -183,6 +183,48 @@
           "gems": 100
         }
       ]
+    },
+    {
+      "id": "lunarNewYear2027",
+      "nameKo": "새해 복 축제",
+      "nameEn": "Lunar New Year Festival",
+      "descKo": "설날 2주 한정! 골드를 30% 더 받고 황금 고블린이 자주 나와요. 20웨이브를 넘으면 한정 스킨 '설빔 궁수'를 드려요.",
+      "descEn": "Two weeks only for Lunar New Year! Earn 30% more gold and meet golden goblins often. Clear wave 20 to get the limited Hanbok Archer skin.",
+      "icon": "unit_archer_hanbok",
+      "symbolWeights": {
+        "archer": 32
+      },
+      "enemyHp": 1.0,
+      "enemySpeed": 1.0,
+      "gold": 1.3,
+      "startGold": 40,
+      "blessingChoices": 4,
+      "composition": {
+        "goblin": 4,
+        "goldGoblin": 1,
+        "wolf": 2,
+        "bat": 2,
+        "orc": 2
+      },
+      "milestones": [
+        {
+          "wave": 10,
+          "gems": 50
+        },
+        {
+          "wave": 20,
+          "gems": 50,
+          "skin": "archer_hanbok"
+        },
+        {
+          "wave": 30,
+          "gems": 150
+        }
+      ],
+      "weeks": [
+        5,
+        6
+      ]
     }
   ]
 }

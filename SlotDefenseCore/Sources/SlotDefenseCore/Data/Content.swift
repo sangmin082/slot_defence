@@ -28,6 +28,8 @@ public struct AchievementDef: Codable, Sendable, Equatable, Identifiable {
 public struct EventMilestone: Codable, Sendable, Equatable {
     public var wave: Int
     public var gems: Int
+    /// 한정 이벤트 보상 스킨 (skins.json 의 eventOnly 스킨)
+    public var skin: String? = nil
 }
 
 public struct EventDef: Codable, Sendable, Equatable, Identifiable {
@@ -47,6 +49,10 @@ public struct EventDef: Codable, Sendable, Equatable, Identifiable {
     /// 등장 적 구성 (적 id → 가중치)
     public var composition: [String: Double]
     public var milestones: [EventMilestone]
+    /// 기간 한정 이벤트: 이 주 번호들에는 순환 대신 이 이벤트가 열린다 (예: 설날)
+    public var weeks: [Int]? = nil
+
+    public var isLimited: Bool { weeks != nil }
 }
 
 public struct EventTable: Codable, Sendable, Equatable {
@@ -70,11 +76,27 @@ public struct EventTable: Codable, Sendable, Equatable {
         return days >= 0 ? days / 7 : (days - 6) / 7
     }
 
-    /// 주 번호 → 이벤트 (순환)
+    /// 주 번호 → 이벤트. 기간 한정 이벤트가 있으면 그것, 아니면 일반 이벤트 순환
     public func event(week: Int) -> EventDef? {
-        guard !events.isEmpty else { return nil }
-        let count = events.count
-        return events[((week % count) + count) % count]
+        if let limited = events.first(where: { $0.weeks?.contains(week) == true }) { return limited }
+        let regular = events.filter { !$0.isLimited }
+        guard !regular.isEmpty else { return nil }
+        let count = regular.count
+        return regular[((week % count) + count) % count]
+    }
+
+    /// 주 번호의 시작 시각 (월요일 0시)
+    public static func weekStart(_ week: Int, calendar: Calendar = .current) -> Date {
+        var components = DateComponents()
+        components.year = 2026; components.month = 12; components.day = 28
+        let origin = calendar.startOfDay(for: calendar.date(from: components) ?? Date())
+        return calendar.date(byAdding: .day, value: week * 7, to: origin) ?? origin
+    }
+
+    /// 한정 이벤트가 끝나는 시각 (마지막 주 다음 월요일 0시). 일반 이벤트는 다음 주 시작
+    public func endDate(of event: EventDef, after date: Date, calendar: Calendar = .current) -> Date {
+        if let last = event.weeks?.max() { return Self.weekStart(last + 1, calendar: calendar) }
+        return Self.nextWeekStart(after: date, calendar: calendar)
     }
 
     /// 다음 주 이벤트가 시작되는 시각 (다음 월요일 0시)
@@ -95,6 +117,10 @@ public struct SkinDef: Codable, Sendable, Equatable, Identifiable {
     public var nameKo: String
     public var nameEn: String
     public var price: Int
+    /// 한정 이벤트 보상으로만 얻는다 (팔지 않음)
+    public var eventOnly: Bool? = nil
+
+    public var isEventOnly: Bool { eventOnly == true }
 }
 
 // MARK: - 리뷰 요청·알림 규칙 (features.json)

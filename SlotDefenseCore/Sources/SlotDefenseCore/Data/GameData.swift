@@ -436,8 +436,11 @@ extension GameData {
             if event.composition.isEmpty || event.blessingChoices < 1 {
                 throw GameDataError.invalid("이벤트 \(event.id) 설정이 잘못되었습니다")
             }
+            for id in event.milestones.compactMap(\.skin) where skin(id)?.isEventOnly != true {
+                throw GameDataError.invalid("이벤트 \(event.id) 의 보상 스킨 \(id) 이 없습니다")
+            }
         }
-        for skin in skins where unit(skin.unitId) == nil || skin.price <= 0 {
+        for skin in skins where unit(skin.unitId) == nil || (skin.price <= 0 && !skin.isEventOnly) {
             throw GameDataError.invalid("스킨 \(skin.id) 설정이 잘못되었습니다")
         }
         for unit in units where unit.role == .mythicChain && (unit.skillInterval == nil || (unit.skillTargets ?? 0) < 1) {

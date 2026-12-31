@@ -55,6 +55,14 @@
       "nameKo": "왕실 포병",
       "nameEn": "Royal Gunner",
       "price": 200
+    },
+    {
+      "id": "archer_hanbok",
+      "unitId": "archer",
+      "nameKo": "설빔 궁수",
+      "nameEn": "Hanbok Archer",
+      "price": 0,
+      "eventOnly": true
     }
   ]
 }
