@@ -60,6 +60,18 @@
 - App Store 앱 내 이벤트: `liveops.yml` 의 lunar 옵션 → 'Lunar New Year 2027' 초안(SPECIAL_EVENT, 노출 1월 18일부터), 그림 docs/app_event/lunar_new_year. 1.0.2 와 같은 심사 제출에 들어간다
 - 1.0.2 가 2월 1일 전에 출시돼야 한다 (이벤트 데이터가 앱 안에 있음)
 
+## 1.1.0
+
+- 익명 통계: TelemetryDeck (`Services/Analytics.swift`). `TELEMETRYDECK_APP_ID`(xcconfig/CI)가 비어 있으면 아무것도 보내지 않는다. 신호: battle.finished, ad.rewarded, iap.purchased, unit.awakened
+- 보스 러시: 챕터 5 클리어 시 해금, 매 웨이브 보스(`stages.json` `bossRush`), 보스당 보석 5, 리더보드 `boss_rush`
+- 각성: 최대 레벨 유닛을 보석으로 3단계 더 (`upgrades.json` `unit.awakening`)
+- 오늘의 시드: 로비 일일 타일 → 설명 화면, 리더보드 `daily_seed`(매일 초기화)
+- 시즌 한정 이벤트(`events.json` `weeks`): 설날 5–6주, 벚꽃 14–15주, 여름 30–31주, 할로윈 43–44주, 겨울 51–52주 (2027년 기준). 각각 한정 스킨(`eventOnly`, 팔지 않음)
+  - App Store 앱 내 이벤트 초안: `liveops.yml` seasonal 입력(spring,summer,halloween,winter) — 시작 2주 전쯤 만들어 앱 업데이트 없이 따로 심사에 내면 된다. 그림 docs/app_event/<키>
+- 영웅 스킨 팩 `com.slotdefense.game.skin_pack_1` (₩3,300, 비소모성, 꾸미기 전용 스킨 3종). 보석·스핀은 계속 현금 판매 안 함
+- 업적 30개(990점), 독일어·프랑스어·스페인어·포르투갈어(브라질) 추가. 이 언어들과 일·중은 게임 글꼴에 글자가 없어 시스템 글꼴을 쓴다
+- 하지 않은 것: 새 챕터 11–15 (배경·보스·밸런스가 필요해 다음 업데이트로)
+
 ## 심사 기록 (앱 내 이벤트)
 
 - 2026-12-31 '주간 이벤트'(Weekly Events) 앱 내 이벤트 반려 — 가이드라인 2.3.13: 매주 반복되는 이벤트는 새 기능·콘텐츠가 아니고 너무 자주 반복됨. 앱 1.0.1 은 승인.
@@ -68,7 +80,7 @@
 ## 컴플라이언스 체크
 
 - Debug 빌드·저장소 파일에는 Google 테스트 광고 ID 만 있다. 실 ID 는 CI 시크릿 → Release 빌드에서만.
-- 심볼은 판타지(⚔️🏹🔮💣⭐ WILD, 7) — 칩·카드·현금 이미지 없음. 스핀·보석은 현금 판매하지 않음(유일한 IAP: 광고 제거).
+- 심볼은 판타지(⚔️🏹🔮💣⭐ WILD, 7) — 칩·카드·현금 이미지 없음. 스핀·보석은 현금 판매하지 않음(IAP: 광고 제거, 꾸미기 전용 스킨 팩).
 - 순서: UMP 동의(EEA/UK) → ATT → 광고 SDK 시작. (2026-12-16 심사 2.1 지적으로 ATT 를 튜토리얼 후 → 첫 실행 직후로 옮김)
 - 연령 등급은 보수적으로 "모의 도박: 드물게/약하게" 신고(`docs/store_listing.md`).
 

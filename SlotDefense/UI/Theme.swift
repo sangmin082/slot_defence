@@ -267,14 +267,22 @@ struct IconButton: View {
 
 /// 한국어/영어 선택 (데이터 JSON 의 nameKo/nameEn)
 enum Lang {
-    /// 앱이 고른 언어: ko, en, ja, zh-Hant
+    /// 앱이 고른 언어: ko, en, ja, zh-Hant, de, fr, es, pt-BR
     static let code: String = Bundle.main.preferredLocalizations.first ?? "ko"
     static let isKorean = code.hasPrefix("ko")
-    static let usesSystemFont = code.hasPrefix("ja") || code.hasPrefix("zh")
+    /// 게임 글꼴(Jua·Black Han Sans)은 한글·영문 기본 글자만 있다: 그 밖의 언어는 시스템 글꼴
+    static let usesSystemFont = !(isKorean || code.hasPrefix("en"))
 
-    /// 게임 데이터(JSON)의 일본어·중국어: 영어 문장 → 번역 (Resources/data_l10n.json)
+    /// data_l10n.json 의 언어 키
+    static let dataKey: String = {
+        for (prefix, key) in [("ja", "ja"), ("zh", "zh-Hant"), ("de", "de"), ("fr", "fr"), ("es", "es"), ("pt", "pt-BR")]
+        where code.hasPrefix(prefix) { return key }
+        return ""
+    }()
+
+    /// 게임 데이터(JSON)의 다른 언어: 영어 문장 → 번역 (Resources/data_l10n.json)
     private static let table: [String: String] = {
-        let key = code.hasPrefix("ja") ? "ja" : code.hasPrefix("zh") ? "zh-Hant" : ""
+        let key = dataKey
         guard !key.isEmpty, let url = Bundle.main.url(forResource: "data_l10n", withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let all = try? JSONDecoder().decode([String: [String: String]].self, from: data) else { return [:] }

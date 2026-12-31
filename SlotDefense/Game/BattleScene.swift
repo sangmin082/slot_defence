@@ -662,7 +662,8 @@ final class BattleScene: SKScene {
     private func damageNumber(at point: CGPoint, amount: Double, critical: Bool) {
         guard activeLabels < 18, let label = labelPool.popLast() else { return }
         activeLabels += 1
-        let font = UIFont(name: "BlackHanSans-Regular", size: critical ? 15 : 11) ?? UIFont.boldSystemFont(ofSize: critical ? 15 : 11)
+        let custom = Lang.usesSystemFont ? nil : UIFont(name: "BlackHanSans-Regular", size: critical ? 15 : 11)
+        let font = custom ?? UIFont.boldSystemFont(ofSize: critical ? 15 : 11)
         let color = critical ? UIColor(Theme.brass) : UIColor.white
         label.attributedText = NSAttributedString(string: formatDamage(amount), attributes: [
             .font: font, .foregroundColor: color, .strokeColor: UIColor(Theme.ink), .strokeWidth: -6.0,

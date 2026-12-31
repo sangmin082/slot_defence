@@ -15,7 +15,8 @@ SCENES = [("battle", 9), ("merge", 7), ("jackpot", 6), ("stagemap", 4), ("upgrad
 # docs/screenshots/store 와 같은 순서
 STORE_SCENES = ["battle", "event", "blessing", "merge", "fever", "codexenemies", "skins", "boss", "jackpot", "lobby"]
 # (AppleLanguages, AppleLocale, App Store Connect 언어 폴더)
-LANGS = [("en", "en_US", "en-US"), ("ja", "ja_JP", "ja"), ("zh-Hant", "zh_TW", "zh-Hant")]
+LANGS = [("en", "en_US", "en-US"), ("ja", "ja_JP", "ja"), ("zh-Hant", "zh_TW", "zh-Hant"),
+         ("de", "de_DE", "de-DE"), ("fr", "fr_FR", "fr-FR"), ("es", "es_ES", "es-ES"), ("pt-BR", "pt_BR", "pt-BR")]
 
 
 

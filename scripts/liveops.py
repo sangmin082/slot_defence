@@ -103,8 +103,8 @@ def ensure_achievement(detail_id, bundle_id, spec, existing):
     have_locales = {item["attributes"]["locale"]: item for item in have}
     badge = BADGES / f"{spec['id']}.png"
     texts = [("ko", spec["nameKo"], spec["descKo"]), ("en-US", spec["nameEn"], spec["descEn"])]
-    for locale in ("ja", "zh-Hant"):
-        table = DATA_L10N.get(locale, {})
+    for locale, key in (("ja", "ja"), ("zh-Hant", "zh-Hant"), ("de-DE", "de"), ("fr-FR", "fr"), ("es-ES", "es"), ("pt-BR", "pt-BR")):
+        table = DATA_L10N.get(key, {})
         texts.append((locale, table.get(spec["nameEn"], spec["nameEn"]), table.get(spec["descEn"], spec["descEn"])))
     for locale, name, desc in texts:
         localization = have_locales.get(locale)
