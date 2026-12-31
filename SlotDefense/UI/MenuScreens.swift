@@ -341,6 +341,48 @@ struct UpgradeButton: View {
 
 // MARK: - 상점
 
+/// 영웅 스킨 팩 (현금 인앱결제, 꾸미기 전용 — 능력치는 그대로)
+struct SkinPackCard: View {
+    @EnvironmentObject private var app: AppState
+    @ObservedObject private var iap = IAPManager.shared
+
+    var body: some View {
+        let skins = app.progression.skins(inPack: IAPManager.skinPackID)
+        let owned = !skins.isEmpty && skins.allSatisfy { app.progression.ownsSkin($0.id) }
+        VStack(spacing: 10) {
+            HStack(spacing: 6) {
+                ForEach(skins) { skin in
+                    VStack(spacing: 2) {
+                        ArtImage(ArtName.skin(skin.id), size: 62)
+                        Text(skin.localizedName).font(.game(11)).lineLimit(1).minimumScaleFactor(0.6)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+            }
+            Text("영웅 스킨 팩").font(.display(24)).inkOutline(1.2)
+            Text("한정 스킨 3종을 바로 받아요. 모습만 바뀌고 능력치는 그대로예요.")
+                .font(.game(14)).multilineTextAlignment(.center).foregroundStyle(Theme.parchment.opacity(0.75))
+            if owned {
+                HStack(spacing: 6) {
+                    ArtImage("ic_check", size: 24)
+                    Text("구매 완료").font(.display(18)).foregroundStyle(Theme.good)
+                }
+            } else {
+                Button {
+                    Task { await iap.buySkinPack() }
+                } label: {
+                    Text(iap.skinPackProduct.map { String(localized: "구매 \($0.displayPrice)") } ?? String(localized: "구매"))
+                }
+                .buttonStyle(GameButtonStyle())
+                .disabled(iap.isPurchasing)
+            }
+        }
+        .foregroundStyle(Theme.parchment)
+        .padding(18)
+        .panel()
+    }
+}
+
 struct ShopView: View {
     @EnvironmentObject private var app: AppState
     @ObservedObject private var iap = IAPManager.shared
@@ -375,6 +417,8 @@ struct ShopView: View {
                     }
                     .padding(18)
                     .panel()
+
+                    SkinPackCard()
 
                     VStack(spacing: 10) {
                         ArtImage("ic_gem", size: 70)

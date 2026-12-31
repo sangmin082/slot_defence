@@ -359,4 +359,34 @@ struct LiveOpsTests {
         p.save.unitLevels["mage"] = max
         #expect(throws: UpgradeError.notEnoughGems) { try p.awaken("mage") }
     }
+
+    @Test func seasonalEventsDoNotOverlapAndRewardEventSkins() throws {
+        let limited = gameData.events.events.filter(\.isLimited)
+        #expect(limited.count >= 5)
+        let weeks = limited.flatMap { $0.weeks ?? [] }
+        #expect(Set(weeks).count == weeks.count)
+        for event in limited {
+            let skins = event.milestones.compactMap(\.skin)
+            #expect(skins.count == 1)
+            for id in skins { #expect(gameData.skin(id)?.isEventOnly == true) }
+            for week in event.weeks ?? [] { #expect(gameData.events.event(week: week)?.id == event.id) }
+        }
+    }
+
+    @Test func skinPackGrantsAndRevokesOnlyItsSkins() throws {
+        let pack = "com.slotdefense.game.skin_pack_1"
+        var p = progression { $0.gems = 9999; $0.ownedSkins = ["sword_gold"] }
+        let skins = p.skins(inPack: pack)
+        #expect(skins.count == 3)
+        #expect(throws: SkinError.inPack) { try p.buySkin(skins[0].id) }
+        let first = p.setPack(pack, owned: true)
+        let second = p.setPack(pack, owned: true)
+        #expect(first && !second)
+        for skin in skins { #expect(p.ownsSkin(skin.id)) }
+        try p.equipSkin(skins[0].id, unitId: skins[0].unitId)
+        p.setPack(pack, owned: false)
+        #expect(p.save.ownedSkins == ["sword_gold"])
+        #expect(p.equippedSkin(for: skins[0].unitId) == nil)
+        #expect(p.save.gems == 9999)
+    }
 }

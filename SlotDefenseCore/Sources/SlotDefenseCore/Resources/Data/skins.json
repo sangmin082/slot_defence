@@ -63,6 +63,62 @@
       "nameEn": "Hanbok Archer",
       "price": 0,
       "eventOnly": true
+    },
+    {
+      "id": "sword_sakura",
+      "unitId": "sword",
+      "nameKo": "벚꽃 검사",
+      "nameEn": "Blossom Swordsman",
+      "price": 0,
+      "eventOnly": true
+    },
+    {
+      "id": "bomber_summer",
+      "unitId": "bomber",
+      "nameKo": "바캉스 폭탄병",
+      "nameEn": "Beach Bomber",
+      "price": 0,
+      "eventOnly": true
+    },
+    {
+      "id": "mage_pumpkin",
+      "unitId": "mage",
+      "nameKo": "호박 마법사",
+      "nameEn": "Pumpkin Mage",
+      "price": 0,
+      "eventOnly": true
+    },
+    {
+      "id": "sword_santa",
+      "unitId": "sword",
+      "nameKo": "산타 검사",
+      "nameEn": "Santa Swordsman",
+      "price": 0,
+      "eventOnly": true
+    },
+    {
+      "id": "archer_phoenix",
+      "unitId": "archer",
+      "nameKo": "불사조 궁수",
+      "nameEn": "Phoenix Archer",
+      "price": 0,
+      "pack": "com.slotdefense.game.skin_pack_1"
+    },
+    {
+      "id": "mage_crystal",
+      "unitId": "mage",
+      "nameKo": "수정 마법사",
+      "nameEn": "Crystal Mage",
+      "price": 0,
+      "pack": "com.slotdefense.game.skin_pack_1"
+    },
+    {
+      "id": "bomber_steam",
+      "unitId": "bomber",
+      "nameKo": "태엽 폭탄병",
+      "nameEn": "Clockwork Bomber",
+      "price": 0,
+      "pack": "com.slotdefense.game.skin_pack_1"
     }
   ]
 }

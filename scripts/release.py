@@ -475,8 +475,11 @@ def find_iaps(app_id, bundle_id):
     for spec in asc.IAPS:
         product = found.get(bundle_id + spec["suffix"])
         if product is None:
-            raise ApiError(f"{spec['name']} 인앱결제가 없습니다 (iOS TestFlight 워크플로가 만든다)")
+            print(f"::warning::{spec['name']} 인앱결제가 아직 없습니다 (iOS TestFlight 워크플로가 만든다)")
+            continue
         ids.append((spec, product["id"]))
+    if not ids:
+        raise ApiError("인앱결제가 하나도 없습니다")
     return ids
 
 
@@ -620,17 +623,22 @@ def report_media(localization_id):
             print(f"{child}: {states}")
 
 
-IAP_NAMES = {
-    "en-US": {"name": "Remove Ads", "description": "Removes interstitial and banner ads"},
-    **{locale: text["iap"] for locale, text in
-       json.loads((pathlib.Path(__file__).resolve().parent / "store_l10n.json").read_text()).items()},
+_STORE_L10N = json.loads((pathlib.Path(__file__).resolve().parent / "store_l10n.json").read_text())
+IAP_EN = {
+    "iap": {"name": "Remove Ads", "description": "Removes interstitial and banner ads"},
+    "iap_skinpack": {"name": "Hero Skin Pack", "description": "3 exclusive skins (cosmetic only)"},
 }
 
 
-def set_iap_localizations(iap):
+def iap_names(spec):
+    key = spec.get("l10n_key", "iap")
+    return {"en-US": IAP_EN[key], **{locale: text[key] for locale, text in _STORE_L10N.items() if key in text}}
+
+
+def set_iap_localizations(spec, iap):
     have = {loc["attributes"]["locale"] for loc in
             call("GET", f"/v2/inAppPurchases/{iap}/inAppPurchaseLocalizations", {"limit": 50})["data"]}
-    for locale, text in IAP_NAMES.items():
+    for locale, text in iap_names(spec).items():
         if locale in have:
             continue
         call("POST", "/v1/inAppPurchaseLocalizations", body={"data": {
@@ -726,7 +734,7 @@ def main():
     iaps = step("인앱결제 찾기", lambda: find_iaps(app_id, args.bundle_id)) or []
     for spec, iap in iaps:
         step(f"인앱결제 심사 메모·스크린샷({spec['name']})", lambda spec=spec, iap=iap: set_iap_review(spec, iap))
-        step(f"인앱결제 이름(언어별, {spec['name']})", lambda iap=iap: set_iap_localizations(iap))
+        step(f"인앱결제 이름(언어별, {spec['name']})", lambda spec=spec, iap=iap: set_iap_localizations(spec, iap))
 
     localizations = {}
     if version:

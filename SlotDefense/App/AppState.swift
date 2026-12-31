@@ -155,8 +155,8 @@ final class AppState: ObservableObject {
         }
         mutate { $0.refreshMissions(day: today) }
         let iap = IAPManager.shared
-        iap.onEntitlementChange = { [weak self] removed in
-            Task { @MainActor in self?.setAdsRemoved(removed) }
+        iap.onEntitlementChange = { [weak self] owned in
+            Task { @MainActor in self?.applyEntitlements(owned) }
         }
         iap.start(cachedAdsRemoved: progression.save.adsRemoved)
         AdManager.shared.adsRemoved = progression.save.adsRemoved
@@ -166,6 +166,16 @@ final class AppState: ObservableObject {
         Analytics.start(enabled: screenshot == nil)
         AudioManager.shared.playMusic(.lobby)
         if let screenshot { screenshot.apply(to: self) }
+    }
+
+    /// 스토어 구매 상태 반영. 스킨 팩은 받기만 한다 (오프라인·로그아웃 때 빈 목록으로 지우지 않게)
+    func applyEntitlements(_ owned: Set<String>) {
+        setAdsRemoved(owned.contains(IAPManager.removeAdsID))
+        if owned.contains(IAPManager.skinPackID) {
+            var changed = false
+            mutate { changed = $0.setPack(IAPManager.skinPackID, owned: true) }
+            if changed { checkAchievements() }
+        }
     }
 
     func setAdsRemoved(_ removed: Bool) {

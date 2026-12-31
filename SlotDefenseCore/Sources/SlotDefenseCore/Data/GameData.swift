@@ -475,7 +475,8 @@ extension GameData {
                 throw GameDataError.invalid("이벤트 \(event.id) 의 보상 스킨 \(id) 이 없습니다")
             }
         }
-        for skin in skins where unit(skin.unitId) == nil || (skin.price <= 0 && !skin.isEventOnly) {
+        for skin in skins where unit(skin.unitId) == nil || (skin.price <= 0 && !skin.isEventOnly && skin.pack == nil)
+            || (skin.isEventOnly && skin.pack != nil) {
             throw GameDataError.invalid("스킨 \(skin.id) 설정이 잘못되었습니다")
         }
         for unit in units where unit.role == .mythicChain && (unit.skillInterval == nil || (unit.skillTargets ?? 0) < 1) {

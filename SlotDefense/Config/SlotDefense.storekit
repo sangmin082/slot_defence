@@ -13,6 +13,18 @@
       "productID" : "com.slotdefense.game.no_ads",
       "referenceName" : "광고 제거",
       "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "3300",
+      "familyShareable" : false,
+      "internalID" : "6739000002",
+      "localizations" : [
+        {"description" : "한정 스킨 3종 (꾸미기 전용, 능력치 변화 없음)", "displayName" : "영웅 스킨 팩", "locale" : "ko"},
+        {"description" : "3 exclusive skins (cosmetic only, no stat changes)", "displayName" : "Hero Skin Pack", "locale" : "en_US"}
+      ],
+      "productID" : "com.slotdefense.game.skin_pack_1",
+      "referenceName" : "영웅 스킨 팩",
+      "type" : "NonConsumable"
     }
   ],
   "settings" : {"_locale" : "ko", "_storefront" : "KOR"},

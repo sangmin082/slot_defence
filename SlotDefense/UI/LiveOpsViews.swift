@@ -354,7 +354,13 @@ struct SkinPicker: View {
                            price: nil) { app.equipSkin(nil, unitId: unitId) }
                     ForEach(skins) { skin in
                         let owned = app.progression.ownsSkin(skin.id)
-                        if skin.isEventOnly && !owned {
+                        if skin.pack != nil && !owned {
+                            option(name: skin.localizedName, art: ArtName.skin(skin.id), on: false, price: nil,
+                                   note: String(localized: "스킨 팩")) {
+                                app.go(.shop)
+                            }
+                            .opacity(0.6)
+                        } else if skin.isEventOnly && !owned {
                             option(name: skin.localizedName, art: ArtName.skin(skin.id), on: false, price: nil,
                                    note: String(localized: "한정 이벤트 보상")) {
                                 app.showToast(String(localized: "한정 이벤트에서 받을 수 있어요"))

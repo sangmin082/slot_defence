@@ -139,6 +139,9 @@ def ensure_internal_testers(app_id):
 IAPS = [
     {"suffix": ".no_ads", "ref": "광고 제거", "krw": 5500,
      "name": "광고 제거", "description": "전면·배너 광고 제거 + 광고 없는 무료 스핀"},
+    # 꾸미기 전용 (보석·스핀은 현금으로 팔지 않는다)
+    {"suffix": ".skin_pack_1", "ref": "영웅 스킨 팩", "krw": 3300, "l10n_key": "iap_skinpack",
+     "name": "영웅 스킨 팩", "description": "한정 스킨 3종 (꾸미기 전용, 능력치 변화 없음)"},
 ]
 # 팔지 않는 지역 (중국 본토: 게임 판호가 필요)
 EXCLUDED_TERRITORIES = {"CHN"}
